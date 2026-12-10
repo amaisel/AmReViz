@@ -137,5 +137,7 @@ it before re-litigating a decision.
 The source material is drawn from US federal government publications and
 public-history organisations; follow the link on each event or chart for the
 provenance of a specific figure. Event images come from Wikipedia and each
-carries its own credit link. No licence has been chosen for the code in this
-repository yet, so treat it as all rights reserved until one is added.
+carries its own credit link; those images keep the terms set on Wikimedia
+Commons, not this repository's licence.
+
+The code is MIT licensed — see [LICENSE](LICENSE).
