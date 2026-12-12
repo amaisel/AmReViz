@@ -185,7 +185,7 @@ export const events = [
     "lng": -75.15,
     "type": "political",
     "side": "american",
-    "description": "Delegates reconvened in Philadelphia just weeks after Lexington and Concord. On June 14, they voted to create the Continental Army, and on June 15, unanimously elected George Washington as Commander-in-Chief. Peyton Randolph presided at first; John Hancock succeeded him on May 24, 1775, and served until 1777.",
+    "description": "Delegates reconvened in Philadelphia just weeks after Lexington and Concord. On June 14, they voted to create the Continental Army, and on June 15, unanimously elected George Washington as Commander-in-Chief. Peyton Randolph presided at first; John Hancock succeeded him on May 24, 1775.",
     "significance": "Created the Continental Army and unified military command; established the governing body that would declare independence.",
     "source": {
       "label": "National Park Service — American Revolution Overview",
