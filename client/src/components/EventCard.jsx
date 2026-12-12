@@ -44,16 +44,17 @@ export default function EventCard({ event, darkMode, timelineOpen, onPrev, onNex
       >
         {imageSrc && (
           <div className="event-card-image">
-            <img src={imageSrc} alt={event.title} loading="lazy" />
+            <img src={imageSrc} alt={event.imageAlt ?? event.title} loading="lazy" />
             {imageCredit && (
               <a
                 className="event-card-image-credit"
-                href={imageCredit}
+                href={imageCredit.href}
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
+                aria-label={`Image source: ${imageCredit.label} (opens in a new tab)`}
               >
-                Wikipedia
+                {imageCredit.label}
               </a>
             )}
           </div>
