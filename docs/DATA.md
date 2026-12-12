@@ -189,7 +189,7 @@ Earth](https://www.naturalearthdata.com/), pulled through `us-atlas`,
 `client/src/data/geo/` by `client/scripts/build-geo-data.mjs`. Do not
 hand-edit those files; rerun the script.
 
-Two deliberate choices are recorded in `ROADMAP.md` and worth repeating here.
+Two deliberate choices are recorded in [`ENGINEERING-LOG.md`](ENGINEERING-LOG.md) and worth repeating here.
 European geometry comes from the coarse 110m set and is **not** run through a
 second simplification pass — that shredded the Channel and the Breton and
 Iberian coasts into loose triangles. And the land silhouette is generated on

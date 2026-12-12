@@ -95,7 +95,7 @@ Honest list. These are real and not yet fixed.
   key repeat outruns it, so below about 150ms between presses a meaningful
   share of presses never land. Single presses and rapid reversals are correct;
   it is sustained key repeat that suffers. The cause is the marker layer
-  rebuilding on every step. Tracked as item 3 in `ROADMAP.md`.
+  rebuilding on every step. Tracked as item 3 in [`ENGINEERING-LOG.md`](ENGINEERING-LOG.md).
 - **Line length below 1600px.** The story column runs to about 80 characters at
   1440px, above the comfortable 45–75. Screens at 1600px and above scale the
   type and cap the column; narrower ones do not yet, because there is no

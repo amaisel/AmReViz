@@ -4,7 +4,7 @@ The whole application. There is no backend — events and metrics are static
 modules and the build output is a static site.
 
 Start at the [root README](../README.md) for what this project is, and
-[`ROADMAP.md`](../ROADMAP.md) for the state of the work and the decisions
+[`docs/ENGINEERING-LOG.md`](../docs/ENGINEERING-LOG.md) for the state of the work and the decisions
 already taken.
 
 ## Commands
@@ -15,7 +15,7 @@ npm run dev           # vite, port 5173
 npm run lint          # eslint, must be clean
 npm run build         # must be clean
 npm run preview       # serve the production build
-npm test              # the whole suite, 193 tests; boots its own server on 5174
+npm test              # the whole suite, 202 tests; boots its own server on 5174
 npm run walkthrough   # just the end-to-end walk through the app
 ```
 

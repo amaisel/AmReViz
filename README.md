@@ -101,7 +101,7 @@ npm run dev        # http://localhost:5173
 ```bash
 npm run lint       # eslint, must be clean
 npm run build      # must be clean
-npm test           # 193 tests; boots its own server on 5174
+npm test           # 202 tests; boots its own server on 5174
 npm run walkthrough   # the end-to-end walk through the whole app
 ```
 
@@ -141,9 +141,10 @@ client/
 
 Two files are worth knowing about before changing anything visual.
 `src/constants/palette.js` is the single source of truth for colour, and each
-entry records the contrast ratio it was chosen for. `ROADMAP.md` is a running
-account of what has been measured, what was tried and reverted, and why — read
-it before re-litigating a decision.
+entry records the contrast ratio it was chosen for.
+[`docs/ENGINEERING-LOG.md`](docs/ENGINEERING-LOG.md) is a running account of
+what has been measured, what was tried and reverted, and why — read it before
+re-litigating a decision.
 
 ## Reuse
 
