@@ -45,7 +45,10 @@ All text meets AA — 4.5:1, or 3:1 for large text — in both themes. Graphics 
 carry meaning meet 3:1 per WCAG 1.4.11.
 
 This is verified two ways, because one is not enough. axe runs over every view
-in both themes at both widths (32 page states, all impact levels). Separately, a
+in both themes at both widths, 28 page states with every impact level counted,
+plus 8 more states where serious and critical violations fail the test. Every
+scan also turns on axe's `target-size` rule, its one automated check for a WCAG
+2.2 criterion, which axe ships switched off. Separately, a
 sweep walks every rendered text node, composites the translucent layers behind
 it, and measures the real ratio — which catches what axe skips: anything over a
 gradient, and anything the charting library draws. When that sweep was first

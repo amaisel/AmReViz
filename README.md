@@ -74,7 +74,9 @@ it does and does not cover.
 ## Accessibility
 
 The app targets WCAG 2.2 AA and is tested against it rather than assumed to
-meet it: axe runs over every view in both themes at both widths, and a sweep
+meet it, though no automated suite can show full conformance: axe (with its
+WCAG 2.2 target-size rule on) runs over every view in both themes at both
+widths, and a sweep
 measures the contrast of every rendered text node, since axe skips anything
 over a gradient or drawn by the charting library — which is exactly where the
 failures were.
