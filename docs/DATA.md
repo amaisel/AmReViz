@@ -162,10 +162,12 @@ Casualty counts for this period mix killed, wounded, missing and captured, and
 different sources draw those lines differently. A "casualty" figure is not a
 death toll.
 
-Ten events carry a "reading the numbers" note for exactly this reason, and they
-are the ones where the raw figure misleads most. More than 5,000 of the American
-total at Charleston were troops captured at the surrender. The Crown total at
-Yorktown includes the army that surrendered on 19 October. Nobody was killed at
+Eleven events carry a "reading the numbers" note for exactly this reason, and
+they are the ones where the raw figure misleads most. More than 5,000 of the
+American total at Charleston were troops captured at the surrender. The Crown
+total at Yorktown includes the army that surrendered on 19 October; at
+Saratoga it counts only the two battles, not the roughly 6,000 men who
+surrendered on 17 October. Nobody was killed at
 all in the capture of Fort Ticonderoga — the Crown "casualties" are its 48-man
 garrison, taken prisoner. Known Crown casualties at Oriskany omit many
 Indigenous losses. At Kings Mountain, with one exception, Americans fought
