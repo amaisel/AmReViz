@@ -5,7 +5,7 @@
  *
  *   npm run fetch:images
  *
- * Writes public/events/manifest.json with the source file and attribution
+ * Writes src/data/eventImages.json with the source file and attribution
  * for every image. Events whose image can't be resolved are reported and
  * fall back to in-browser resolution at runtime.
  */
@@ -39,7 +39,7 @@ async function fetchJson(url) {
   return res.json();
 }
 
-const manifestPath = join(outDir, 'manifest.json');
+const manifestPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'eventImages.json');
 const manifest = existsSync(manifestPath)
   ? JSON.parse(readFileSync(manifestPath, 'utf8'))
   : {};

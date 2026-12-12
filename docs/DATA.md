@@ -25,7 +25,7 @@ Clinton campaign, the two evacuations and the Spanish Gulf campaign are army
 activity spread over weeks or months with no single engagement to count.
 
 23 of the 47 carry force and casualty estimates. 18 carry a period image, each
-credited to its Wikipedia source. Five happen in Europe — the Proclamation of
+linked to its Wikimedia Commons file page. Five happen in Europe — the Proclamation of
 Rebellion, Franklin's arrival at Passy, the Treaty of Alliance, the Commons
 vote against the war, and the Treaty of Paris — and the map widens to reach
 them rather than pretending the war was fought only on the seaboard.

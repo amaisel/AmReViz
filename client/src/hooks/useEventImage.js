@@ -1,4 +1,24 @@
 import { useState, useEffect } from 'react';
+import manifest from '../data/eventImages.json';
+
+// The Commons page for a bundled image, which carries its licence and author.
+// The manifest records the upload URL; a thumbnail URL names the file one
+// segment before its last ("…/thumb/a/ab/Name.jpg/1200px-Name.jpg").
+function commonsPage(uploadUrl) {
+  if (!uploadUrl) return null;
+  const parts = uploadUrl.split('/');
+  const name = parts.includes('thumb') ? parts[parts.length - 2] : parts[parts.length - 1];
+  return name ? `https://commons.wikimedia.org/wiki/File:${name}` : null;
+}
+
+// Credit for a locally bundled image: its Commons file page when the manifest
+// has it, otherwise the Wikipedia article it was taken from.
+function bundledCredit(image, wiki) {
+  const entry = manifest[image?.split('/').pop()];
+  const href = commonsPage(entry?.source)
+    ?? (wiki ? `https://en.wikipedia.org/wiki/${wiki}` : null);
+  return href ? { href, label: entry?.source ? 'Wikimedia Commons' : 'Wikipedia' } : null;
+}
 
 // Module-level cache so each event's image is resolved once per session
 const resolved = new Map();
@@ -13,8 +33,9 @@ const resolved = new Map();
  *    18th-century subjects) and hotlink it.
  * 3. If both fail, returns null and the card renders without an image.
  *
- * Returns { src, credit } — credit is the Wikipedia article URL when
- * hotlinking, null when serving the bundled copy.
+ * Returns { src, credit } — credit is { href, label }: the image's Wikimedia
+ * Commons page for a bundled copy, the Wikipedia article when hotlinking, or
+ * null when there is no image.
  */
 export default function useEventImage(event) {
   const key = event?.id;
@@ -40,7 +61,7 @@ export default function useEventImage(event) {
     };
 
     const probe = new Image();
-    probe.onload = () => settle({ src: event.image, credit: null, probing: false });
+    probe.onload = () => settle({ src: event.image, credit: bundledCredit(event.image, event.wiki), probing: false });
     probe.onerror = async () => {
       // Without a slug there is no article to fall back to.
       if (!event.wiki) { settle({ src: null, credit: null, probing: false }); return; }
@@ -57,7 +78,7 @@ export default function useEventImage(event) {
           : thumb ?? null;
         settle({
           src,
-          credit: src ? `https://en.wikipedia.org/wiki/${event.wiki}` : null,
+          credit: src ? { href: `https://en.wikipedia.org/wiki/${event.wiki}`, label: 'Wikipedia' } : null,
           probing: false,
         });
       } catch {
