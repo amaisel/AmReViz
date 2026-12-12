@@ -22,6 +22,9 @@ test.describe('axe across every view and theme', () => {
     ['explore diplomatic', '#/explore/127'],
     ['explore military', '#/explore/7'],
     ['explore interlude', '#/explore/5'],
+    // Boston's markers sit closest together, which is where WCAG 2.2's
+    // target-size check (on below) would fail first on a phone.
+    ['explore clustered', '#/explore/battle-of-bunker-hill'],
     ['data', '#/data'],
   ];
 
@@ -56,7 +59,11 @@ test.describe('axe across every view and theme', () => {
               .length), { timeout: 15_000 })
             .toBe(0);
 
-          const { violations } = await new AxeBuilder({ page }).analyze();
+          // axe ships target-size (WCAG 2.2, SC 2.5.8) switched off; it is
+          // the one automated check for a 2.2 criterion, so turn it on.
+          const { violations } = await new AxeBuilder({ page })
+            .options({ rules: { 'target-size': { enabled: true } } })
+            .analyze();
           const found = violations.map(
             ({ id, impact, nodes }) => `${id} (${impact}) on ${nodes[0].target.join(' ')}`,
           );
