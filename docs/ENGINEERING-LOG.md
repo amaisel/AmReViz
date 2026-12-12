@@ -1,10 +1,10 @@
-# State of play
+# Engineering log
 
-Last updated: 2026-08-21
+Last full update: 2026-08-21, with stale entries corrected in December 2026.
 
-A living note on where AmReViz stands and what is worth doing next. Every claim
-here was measured rather than estimated; where a number appears, the method is
-given so it can be re-checked when it goes stale.
+A running record of what was measured, what was tried and reverted, and what is
+worth doing next. Where a number appears, the method is given so it can be
+re-checked; numbers older than the last update may have drifted.
 
 ## Public docs
 
@@ -26,7 +26,7 @@ cd client
 npm run dev            # vite, port 5173
 npm run lint           # eslint, must be clean
 npm run build          # must be clean
-npm test               # 193 tests; boots its own server on 5174
+npm test               # 202 tests; boots its own server on 5174
 npm run walkthrough    # the end-to-end walk, on its own (~1 min)
 ```
 
@@ -231,14 +231,15 @@ real fix is canvas rendering for the markers, or holding icon instances stable
 across steps so only the active/previous pair is touched. This is a genuine
 piece of work, not a tidy-up.
 
-### 4. The `metrics` chunk is 381.92 kB (112.58 kB gzip)
+### 4. The `metrics` chunk is 391.04 kB (116.13 kB gzip)
 
-Recharts, pulled in whole. It is the largest asset in the build by some margin
-and it only serves the data view. Splitting the chart components behind the
+Recharts, pulled in whole. It is the largest asset in the build by some margin.
+It is not only the data view's: the story's interludes draw charts too, so the
+explore route imports it and every explore deep link downloads it. Splitting the chart components behind the
 existing lazy-route boundary, or moving to a lighter chart library, would take
 it off the initial path for anyone who never opens that view.
 
-### 5. Unmerged parallel direction on `cursor/fix-review-findings-39f3`
+### 5. Unmerged parallel direction on the `cursor/fix-review-findings-39f3` branch
 
 Seven commits from 2026-07-20 redesigning the visualisation as editorial
 scrollytelling. It forked from `6ab6c3f` on 2026-07-08 and was never merged;
@@ -734,16 +735,13 @@ sample failed under four workers on the tall tablet, in mid-air.
 - The mobile sticky-map redesign (route 2 under item 1).
 - Holding an arrow key still drops steps (item 3) — the marker layer, untouched
   here.
-- The `metrics` chunk (item 4), now 385.86 kB after the chart work.
+- The `metrics` chunk (item 4).
 - Line length below 1600px: about 80 characters at 1440. See item 11 for why
   the fix stops where it does.
-- `@reduxjs/toolkit` is a declared dependency that nothing imports.
-- `cursor/fix-review-findings-39f3` (item 5).
-- `HorizontalTimeline.jsx` and `Map.jsx`'s `MapLegend` are both dead — defined,
-  never rendered. `MapLegend` now reads from the palette so it cannot drift
-  again; `HorizontalTimeline` still carries its own copy of the four colours,
-  including the `#44A06A` that no other file uses. Deleting both is the honest
-  fix and was left alone as out of scope.
+- The `cursor/fix-review-findings-39f3` branch (item 5).
+
+The unused `@reduxjs/toolkit` dependency and the dead `HorizontalTimeline.jsx`
+and `MapLegend` listed here in August have since been removed.
 
 ## Decisions already taken
 

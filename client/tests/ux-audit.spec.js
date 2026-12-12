@@ -409,7 +409,7 @@ test.describe('AmReViz UX & Accessibility Audit', () => {
     const start = await index();
 
     // Reversing direction needs the previous step to land first — pressing
-    // right then left inside ~300ms drops the second press. See ROADMAP.md.
+    // right then left inside ~300ms drops the second press. See docs/ENGINEERING-LOG.md.
     await page.keyboard.press('ArrowRight');
     await expect.poll(index).toBe(start + 1);
     await page.waitForTimeout(400);
