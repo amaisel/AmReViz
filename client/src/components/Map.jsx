@@ -81,14 +81,28 @@ const getSymbolSvg = (type, color) => {
   }
 };
 
-// Which side prevailed is drawn on the map as a fill colour and nothing else.
-// Navy against crimson survives most colour vision, but it sits at 64 in RGB
-// distance under protanopia, and a reader using a screen reader has no access
-// to it at all. Saying it in the marker's accessible name costs nothing and
-// removes the dependence on colour outright.
-const SIDE_LABELS = {
-  american: 'American-held',
-  british: 'British-held',
+// Which side an event belongs to is drawn on the map as a fill colour and
+// nothing else. Navy against crimson survives most colour vision, but it sits
+// at 64 in RGB distance under protanopia, and a reader using a screen reader
+// has no access to it at all. Saying it in the marker's accessible name costs
+// nothing and removes the dependence on colour outright. Only a battle has a
+// winner or a field someone held; a treaty or an act of Parliament just has
+// a side.
+const SIDE_NAMES = { american: 'American', british: 'British' };
+const VICTORY_LABELS = {
+  american: 'American victory',
+  british: 'British victory',
+  allied: 'Franco-American victory',
+};
+const HELD_THE_FIELD = { american: 'Americans', british: 'the British' };
+
+const sideLabel = ({ type, side, outcome }) => {
+  if (!SIDE_NAMES[side]) return '';
+  if (type === 'battle') {
+    if (VICTORY_LABELS[outcome]) return VICTORY_LABELS[outcome];
+    if (outcome === 'indecisive') return `indecisive; ${HELD_THE_FIELD[side]} held the field`;
+  }
+  return `${SIDE_NAMES[side]} side`;
 };
 
 const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => {
@@ -140,7 +154,7 @@ const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => 
         <div
           role="button"
           tabindex="0"
-          aria-label="${event.title}${event.date ? `, ${new Date(event.date).getUTCFullYear()}` : ''}${SIDE_LABELS[side] ? `, ${SIDE_LABELS[side]}` : ''}"
+          aria-label="${event.title}${event.date ? `, ${new Date(event.date).getUTCFullYear()}` : ''}${sideLabel(event) ? `, ${sideLabel(event)}` : ''}"
           style="
           width: ${size}px;
           height: ${size}px;
