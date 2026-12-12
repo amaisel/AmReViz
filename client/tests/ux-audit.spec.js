@@ -836,3 +836,21 @@ test.describe('AmReViz UX & Accessibility Audit', () => {
     expect(proseBottom).toBeLessThanOrEqual(667);
   });
 });
+
+test.describe('Page metadata', () => {
+  test('the tab has an icon of its own', async ({ page, request }) => {
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    const href = await page.locator('link[rel="icon"]').getAttribute('href');
+    expect(href).toBeTruthy();
+    const res = await request.get(new URL(href, baseUrl).href);
+    expect(res.ok()).toBe(true);
+  });
+
+  // Open Graph wants absolute URLs; LinkedIn and others drop a relative image.
+  test('the social preview image is an absolute URL', async ({ page }) => {
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+    for (const sel of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      expect(await page.locator(sel).getAttribute('content')).toMatch(/^https:\/\//);
+    }
+  });
+});
