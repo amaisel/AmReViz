@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import manifest from '../../public/events/manifest.json';
+import manifest from '../data/eventImages.json';
 
 // The Commons page for a bundled image, which carries its licence and author.
 // The manifest records the upload URL; a thumbnail URL names the file one
@@ -13,10 +13,10 @@ function commonsPage(uploadUrl) {
 
 // Credit for a locally bundled image: its Commons file page when the manifest
 // has it, otherwise the Wikipedia article it was taken from.
-function bundledCredit(event) {
-  const entry = manifest[event.image?.split('/').pop()];
+function bundledCredit(image, wiki) {
+  const entry = manifest[image?.split('/').pop()];
   const href = commonsPage(entry?.source)
-    ?? (event.wiki ? `https://en.wikipedia.org/wiki/${event.wiki}` : null);
+    ?? (wiki ? `https://en.wikipedia.org/wiki/${wiki}` : null);
   return href ? { href, label: entry?.source ? 'Wikimedia Commons' : 'Wikipedia' } : null;
 }
 
@@ -61,7 +61,7 @@ export default function useEventImage(event) {
     };
 
     const probe = new Image();
-    probe.onload = () => settle({ src: event.image, credit: bundledCredit(event), probing: false });
+    probe.onload = () => settle({ src: event.image, credit: bundledCredit(event.image, event.wiki), probing: false });
     probe.onerror = async () => {
       // Without a slug there is no article to fall back to.
       if (!event.wiki) { settle({ src: null, credit: null, probing: false }); return; }
