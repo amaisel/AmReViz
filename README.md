@@ -49,7 +49,7 @@ above, the Battle of Long Island card in a bottom sheet below" width="320">
 ## Why I built this
 
 I wanted to see how much a static site could carry when the history is told
-through place and every number is sourced, in the run-up to the Revolution's
+through place and every event is sourced, in the run-up to the Revolution's
 250th anniversary. The parts that took the most work are the ones a quick demo
 skips: tracing each figure to a public source, saying what it does not cover,
 and making the map and charts usable from a keyboard or a screen reader.
@@ -83,7 +83,7 @@ It is fully keyboard operable, honours `prefers-reduced-motion` down to the
 map's flights between events, announces each step to screen readers, gives
 every chart a data table, and carries no meaning in colour alone: event types
 have distinct symbols, chart series have stroke patterns, and a marker's
-accessible name says which side held the place.
+accessible name says which side won a battle, or which side an event was on.
 
 **[docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)** records what is committed
 to, how it is verified, and what is still open.

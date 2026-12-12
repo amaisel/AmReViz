@@ -351,10 +351,14 @@ test.describe('Focus', () => {
 });
 
 test.describe('Colour is never the only signal', () => {
-  // Which side held a place is drawn as a fill colour and nothing else. Navy
-  // against crimson survives most colour vision but sits close under
-  // protanopia, and a screen reader cannot see a fill at all.
-  test('a map marker says which side held the place', async ({ page }) => {
+  // Which side a marker belongs to is drawn as a fill colour and nothing
+  // else. Navy against crimson survives most colour vision but sits close
+  // under protanopia, and a screen reader cannot see a fill at all. The name
+  // says it in words that are true for the event: who won a battle, and only
+  // "side" for a treaty, a protest or an act of Parliament.
+  const SIDE_IN_NAME = /(American victory|British victory|Franco-American victory|indecisive; (Americans|the British) held the field|American side|British side)$/;
+
+  test('a map marker says which side it belongs to', async ({ page }) => {
     await page.goto(`${baseUrl}#/explore/5`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.custom-marker [role="button"]').first()).toBeVisible();
 
@@ -362,11 +366,24 @@ test.describe('Colour is never the only signal', () => {
       .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
 
     expect(labels.length).toBeGreaterThan(2);
-    const silent = labels.filter((l) => !/(American|British)-held$/.test(l || ''));
+    const silent = labels.filter((l) => !SIDE_IN_NAME.test(l || ''));
     expect(silent, 'markers with no side in their name').toEqual([]);
     // Both sides are actually represented by this point in the story.
-    expect(labels.some((l) => l.endsWith('American-held'))).toBe(true);
-    expect(labels.some((l) => l.endsWith('British-held'))).toBe(true);
+    expect(labels.some((l) => /American (victory|side)$/.test(l))).toBe(true);
+    expect(labels.some((l) => /British (victory|side)$/.test(l))).toBe(true);
+  });
+
+  test('a marker only calls a place held when there was a battle for it', async ({ page }) => {
+    await page.goto(`${baseUrl}#/explore/treaty-of-paris-signed`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.custom-marker [role="button"]').first()).toBeVisible();
+
+    const labels = await page.locator('.custom-marker [role="button"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
+
+    expect(labels.filter((l) => /-held/.test(l || ''))).toEqual([]);
+    expect(labels).toContain('Treaty of Paris Signed, 1783, American side');
+    expect(labels).toContain('British Surrender at Saratoga, 1777, American victory');
+    expect(labels).toContain('Battle of Monmouth, 1778, indecisive; Americans held the field');
   });
 
   // The four event types are told apart by a symbol as well as a hue — red and
