@@ -1,0 +1,249 @@
+/* ===== MOBILE BOTTOM SHEET ===== */
+/* Opaque, and no backdrop-filter. The blur drew a dark seam across the full
+   width where the scrolling content container meets the header — it is a
+   compositing artifact, not a border, and no element there paints anything.
+   At 0.96 alpha the frosted effect was almost invisible anyway, so going fully
+   opaque costs nothing and the seam goes with it. */
+.bottom-sheet {
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bottom-sheet.dark {
+  background: #12161e;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.bottom-sheet-handle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 8px;
+  cursor: grab;
+  flex-shrink: 0;
+  /* The sheet allows pan-y so cards can scroll; the handle must not, or a
+     drag on it scrolls the card instead of moving the sheet. */
+  touch-action: none;
+  /* Rendered as a real <button> so it is keyboard reachable */
+  flex: 1;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* The handle spans the sheet, so any ring on the button itself is a full-width
+   rectangle — and since the sheet clips its children, it survived only as a
+   dark line along the bottom edge. Move the indicator onto the chevron, the
+   part that actually looks like the control, and leave the button bare. */
+.bottom-sheet-handle:focus-visible {
+  outline: none;
+}
+
+.bottom-sheet-handle:focus-visible .bottom-sheet-chevron {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.bottom-sheet-handle:active {
+  cursor: grabbing;
+}
+
+.bottom-sheet-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+  padding: 4px;
+}
+
+.bottom-sheet-chevron.flipped {
+  transform: rotate(180deg);
+}
+
+.bottom-sheet.dark .bottom-sheet-chevron {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.bottom-sheet.dark .bottom-sheet-bar {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bottom-sheet-content {
+  flex: 1;
+  min-height: 0;
+  padding: 0 1rem;
+}
+
+.bottom-sheet-content .event-card-fixed {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* At peek the sheet has ~404px of content budget on a 390x844 and ~307px on a
+   375x667. The hero costs 147-153px of that, which is the difference between
+   the opening paragraph clearing the fold and sitting below it. The painting
+   is one drag away, and it leads the expanded view. */
+.bottom-sheet-content.peek .event-card-image {
+  display: none;
+}
+
+/* The card pulls its hero up by 4px, which the old control row absorbed in its
+   bottom padding. The header row has none, so the overhang put a sliver of the
+   painting across the header and read as a stray dark line. */
+.bottom-sheet-content .event-card-image {
+  margin-top: 0;
+}
+
+/* Four controls in one 60px strip: step back, the drag handle, step forward,
+   and the controls disclosure. A grid rather than absolute positioning, so
+   adding the step buttons could not push the toggle on top of them. */
+.bottom-sheet-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px 44px;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+/* Prev / next, always reachable at both snap points. */
+.sheet-step-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  /* The sheet's own drag is claimed on the handle; a press here is a tap. */
+  touch-action: manipulation;
+}
+
+.sheet-step-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.sheet-step-btn:not(:disabled):active {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.bottom-sheet.dark .sheet-step-btn {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.bottom-sheet.dark .sheet-step-btn:not(:disabled):active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sheet-panel-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.sheet-panel-toggle.active {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.bottom-sheet.dark .sheet-panel-toggle {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bottom-sheet.dark .sheet-panel-toggle.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* The card carries its own Prev/Next for the desktop panel. Inside the sheet
+   the header now owns stepping, so this pair is a second control with the
+   same accessible name — ambiguous to a screen reader, and it never earned
+   its keep here anyway: at peek the card cannot scroll, so it sat below the
+   fold on every event. */
+.bottom-sheet-content .event-card-nav {
+  display: none;
+}
+
+.sheet-controls-panel {
+  flex-shrink: 0;
+  padding: 0.25rem 1rem 0.7rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.bottom-sheet.dark .sheet-controls-panel {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.sheet-panel-playback {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.bottom-sheet-timeline {
+  flex-shrink: 0;
+  max-height: 160px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.bottom-sheet.dark .bottom-sheet-timeline {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Filters panel embedded in the bottom sheet */
+.sheet-filters-panel {
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.bottom-sheet.dark .sheet-filters-panel {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.scrolly-map-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}

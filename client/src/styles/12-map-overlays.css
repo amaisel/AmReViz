@@ -1,0 +1,171 @@
+/* ===== MARKER PULSE ANIMATION ===== */
+/* The marker's pulse ring and the animated troop dashes loop for as long as
+   the page is open. `animation: none` is not enough for the ring: it is set
+   inline on a div Leaflet builds as an HTML string, so it needs the weight to
+   win. The active marker keeps its size and colour, so nothing that carried
+   meaning is lost — only the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .marker-pulse-ring {
+    animation: none !important;
+    opacity: 0.55;
+  }
+
+  .troop-line-animated {
+    animation: none;
+  }
+
+  .leaflet-fade-anim .leaflet-tile,
+  .leaflet-zoom-anim .leaflet-zoom-animated {
+    transition: none !important;
+  }
+}
+
+@keyframes markerPulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.custom-marker { background: none !important; border: none !important; }
+
+/* Touch hit area for the event markers.
+   The dot is sized by the depth-of-field rule in Map.jsx — an inactive marker
+   comes out around 31px, which reads correctly on a chart but is under the
+   touch minimum, and these dots are the primary way into an event from the
+   map. A centred pseudo-element grows the area a finger has to land in
+   without touching the drawn size, so the chart's sense of depth survives.
+   Pointer-events only; it is not painted and not in the accessibility tree. */
+@media (hover: none) and (pointer: coarse) {
+  .custom-marker [role='button'] {
+    position: relative;
+  }
+
+  .custom-marker [role='button']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+}
+
+/* ===== TROOP MOVEMENT LINES ===== */
+.troop-line-animated {
+  animation: dashMove 20s linear infinite;
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -100; }
+}
+
+/* ===== TRAIL YEAR MARKERS ===== */
+.trail-year-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.trail-year-marker span {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-american);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1px 5px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.trail-year-marker span.dark {
+  color: #C5A02F;
+  background: rgba(13, 17, 23, 0.8);
+}
+
+/* ===== MAP LEGEND ===== */
+.map-legend {
+  position: absolute;
+  bottom: 70px;
+  left: 20px;
+  right: auto;
+  z-index: 500;
+  background: var(--color-surface-light);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  transition: bottom 0.3s ease;
+}
+
+.map-legend.timeline-open {
+  bottom: 240px;
+}
+
+.map-legend.dark {
+  background: var(--color-surface-dark);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.map-legend h4 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.legend-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid;
+  font-size: 11px;
+  background: var(--color-bg-light);
+  flex-shrink: 0;
+}
+
+.dark .legend-symbol {
+  background: var(--color-bg-dark);
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  font-size: 0.78rem;
+  color: var(--color-ink);
+}
+
+.dark .legend-label {
+  color: var(--color-text-dark);
+}
+
+.legend-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+  margin: 0.5rem 0;
+}
+
+.dark .legend-divider {
+  background: rgba(255, 255, 255, 0.08);
+}
