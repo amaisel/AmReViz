@@ -1,0 +1,419 @@
+/* The scroll lives on the full-width container and the column is centred
+   inside it. Capping the scroller itself at 900px put its scrollbar 150px in
+   from the right edge of a 1215px window — a bar floating in the middle of the
+   parchment, scrolling a box that was not the page.
+
+   The column then grows with the viewport rather than stopping at 900px
+   whatever the screen, the same way the story panel does above 1600px. Charts
+   are the reason: they are the whole point of this view and they were reading
+   in a third of a wide display. Running text is capped in `ch` further down so
+   the prose does not stretch with them. */
+.data-view-container {
+  width: 100%;
+  padding: 2rem;
+  overflow-y: auto;
+  height: 100%;
+  --data-column: 900px;
+}
+
+.data-view-container > .data-view {
+  width: 100%;
+  max-width: var(--data-column);
+  margin: 0 auto;
+}
+
+@media (min-width: 1200px) {
+  .data-view-container {
+    --data-column: clamp(900px, 84vw, 1120px);
+    padding: 2rem 2.5rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .data-view-container {
+    --data-column: clamp(1120px, 78vw, 1400px);
+    padding: 2.25rem 3rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .data-view-container {
+    --data-column: clamp(1400px, 72vw, 1760px);
+    padding: 2.5rem 3.5rem;
+  }
+}
+
+/* An ultrawide left the column at half the screen, which is the complaint this
+   whole block answers. The cap keeps climbing, slower than the viewport. */
+@media (min-width: 3000px) {
+  .data-view-container {
+    --data-column: clamp(1760px, 66vw, 2200px);
+    padding: 3rem 4rem;
+  }
+}
+
+/* The type climbs with the column, on the same reasoning as the story panel's
+   above 1600px: a wider card at the same 12.8px is a longer line of the same
+   small text. What Recharts draws inside the plot is scaled in Charts.jsx,
+   where those sizes are set as props; this is the half that lives in the DOM.
+
+   Running text is not here — the measure caps above keep the paragraphs
+   where they are, and growing them would only lengthen the line. */
+.data-view-container {
+  --data-title: 1.1rem;
+  --data-takeaway: 0.82rem;
+  --data-insight: 2.5rem;
+  --data-insight-label: 0.85rem;
+  --data-group-title: 1.4rem;
+}
+
+.data-view-container .chart-title { font-size: var(--data-title); }
+.data-view-container .chart-takeaway { font-size: var(--data-takeaway); }
+.data-view-container .insight-value { font-size: var(--data-insight); }
+.data-view-container .insight-card h3,
+.data-view-container .insight-card p { font-size: var(--data-insight-label); }
+.data-view-container .data-group-title { font-size: var(--data-group-title); }
+
+@media (min-width: 1600px) {
+  .data-view-container {
+    --data-title: 1.3rem;
+    --data-takeaway: 0.92rem;
+    --data-insight: 3rem;
+    --data-insight-label: 0.95rem;
+    --data-group-title: 1.7rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .data-view-container {
+    --data-title: 1.5rem;
+    --data-takeaway: 1.02rem;
+    --data-insight: 3.6rem;
+    --data-insight-label: 1.05rem;
+    --data-group-title: 2rem;
+  }
+}
+
+@media (min-width: 3000px) {
+  .data-view-container {
+    --data-title: 1.7rem;
+    --data-takeaway: 1.12rem;
+    --data-insight: 4.2rem;
+    --data-insight-label: 1.15rem;
+    --data-group-title: 2.3rem;
+  }
+}
+
+/* A measure is a property of a paragraph, not of the view: the charts take the
+   width, the prose stops where it stays readable. */
+@media (min-width: 1200px) {
+  .data-subtitle {
+    max-width: 64ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .data-method-note p {
+    max-width: 90ch;
+  }
+}
+
+/* Wider than that, one capped paragraph per column rather than one column of
+   text against half a card of nothing. The heading and the source links span
+   both, so the note still reads top to bottom. */
+@media (min-width: 1400px) {
+  .data-method-note {
+    display: grid;
+    /* Columns sized by the measure, not by the card: two 1fr columns put the
+       slack between the paragraphs, which read as two texts either side of a
+       void. Centred, the slack splits evenly to the outer edges instead. */
+    grid-template-columns: repeat(2, minmax(0, 62ch));
+    justify-content: center;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .data-method-note > strong,
+  .data-method-note .data-method-links {
+    grid-column: 1 / -1;
+  }
+
+  .data-method-note p + p {
+    margin-top: 0;
+  }
+}
+
+.view-loading {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  color: var(--color-american);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.dark .view-loading {
+  color: #d6c8a8;
+}
+
+.view-loading p {
+  margin: 0;
+}
+
+.view-loading-mark {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: view-loading-spin 0.8s linear infinite;
+}
+
+@keyframes view-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-loading-mark {
+    animation: none;
+    border-right-color: currentColor;
+  }
+}
+
+.data-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.data-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.data-group-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-american);
+  border-bottom: 2px solid rgba(10, 36, 74, 0.1);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.dark .data-group-title {
+  color: #8ba3c4;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.data-grid > *,
+.data-stack > *,
+.chart-container {
+  min-width: 0;
+}
+
+.data-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.data-stack--shared-time {
+  gap: 1rem;
+}
+
+/* Recharts still paints a cursor/active rect on some ticks even with
+   cursor={false}. Those boxes were the extra squares on a few rows. */
+.casualties-chart .recharts-tooltip-cursor,
+.casualties-chart .recharts-activeBar,
+.casualties-chart .recharts-rectangle.recharts-tooltip-cursor {
+  display: none;
+}
+
+/* A bar click focuses Recharts' z-index <g tabindex="-1">. Chromium then
+   draws its UA :focus ring around that group's plot-sized box. The app
+   only styles :focus-visible, so the ring survived every earlier pass. */
+.chart-container .recharts-surface:focus,
+.chart-container .recharts-surface *:focus,
+.chart-container .recharts-surface:focus-visible,
+.chart-container .recharts-surface *:focus-visible {
+  outline: none;
+}
+
+.chart-scroll-frame {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chart-scroll-frame--y {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.data-section {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.data-section h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-american);
+  margin-bottom: 0.5rem;
+}
+
+.dark .data-section h2 {
+  color: #e5e5e5;
+}
+
+.data-subtitle {
+  color: #666;
+}
+
+.dark .data-subtitle {
+  color: #a0a0a0;
+}
+
+.chart-container {
+  background: var(--color-surface-light);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.dark .chart-container {
+  background: var(--color-surface-dark);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-american);
+  margin-bottom: 0.35rem;
+}
+
+.dark .chart-title {
+  color: #e5e5e5;
+}
+
+.chart-takeaway {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #666;
+  margin-bottom: 0.75rem;
+  max-width: 600px;
+}
+
+.dark .chart-takeaway {
+  color: #a0a0a0;
+}
+
+.data-insights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.insight-card {
+  background: var(--color-surface-light);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
+}
+
+.dark .insight-card {
+  background: var(--color-surface-dark);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.insight-card h3 {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dark .insight-card h3 {
+  color: #a0a0a0;
+}
+
+.insight-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-american);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.dark .insight-value {
+  color: #8ba3c4;
+}
+
+.insight-card p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.dark .insight-card p {
+  color: #a0a0a0;
+}
+
+.app-footer {
+  padding: 1rem 2rem;
+  text-align: center;
+  background: var(--color-parchment);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .app-footer {
+  background: #1a1a2e;
+  border-color: #333;
+}
+
+.app-footer p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.dark .app-footer p {
+  color: #a0a0a0;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--color-white);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-tip {
+  background: var(--color-white);
+}

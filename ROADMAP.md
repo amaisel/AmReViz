@@ -26,9 +26,12 @@ cd client
 npm run dev            # vite, port 5173
 npm run lint           # eslint, must be clean
 npm run build          # must be clean
-npm test               # 191 tests; boots its own server on 5174
+npm test               # 193 tests; boots its own server on 5174
 npm run walkthrough    # the end-to-end walk, on its own (~1 min)
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint, build and the whole suite on every
+pull request and every push to `main`.
 
 The suite starts its own dev server on port 5174 so a `npm run dev` on 5173 can
 keep running alongside it. Set `AMREVIZ_TEST_URL` to point the suite at a

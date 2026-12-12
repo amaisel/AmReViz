@@ -1,0 +1,123 @@
+/* ===== KEYBOARD SHORTCUTS ===== */
+.shortcuts-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.shortcuts-panel {
+  background: var(--color-bg-light);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.dark .shortcuts-panel {
+  background: var(--color-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.shortcuts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.shortcuts-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-american);
+}
+
+/* A visible way out. The dialog previously closed on Esc or a backdrop click
+   only — neither of which is discoverable, and neither of which exists on a
+   phone, where `?` cannot be typed at all. */
+.shortcuts-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin: -8px -8px -8px 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-ink-light);
+  cursor: pointer;
+}
+
+.shortcuts-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--color-ink);
+}
+
+.dark .shortcuts-close {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-muted-dark);
+}
+
+.dark .shortcuts-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-text-dark);
+}
+
+.dark .shortcuts-panel h3 {
+  color: #8ba3c4;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.dark .shortcut-row {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.shortcut-row kbd {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  min-width: 36px;
+  text-align: center;
+}
+
+.dark .shortcut-row kbd {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-dark);
+}
+
+.shortcut-row span {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.dark .shortcut-row span {
+  color: #a0a0a0;
+}
+
+/* ===== SCROLL SNAP ===== */
+.scrolly-sections {
+  scroll-snap-type: y mandatory;
+}
+
+.story-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

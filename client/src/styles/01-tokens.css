@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@400;600&display=swap');
+
+:root {
+  /* Layout */
+  --header-height: 64px;
+
+  /* -- Palette: Sleek & Deep -- */
+
+  /* Primary Forces */
+  --color-american: #0A244A;
+  /* Deep Navy */
+  --color-american-light: #2C4B7A;
+  /* Softer Blue */
+  --color-british: #7A1212;
+  /* Deep Crimson */
+  --color-british-light: #A33030;
+  /* Bright Red */
+
+  /* Accents */
+  --color-gold: #C5A02F;
+  /* Muted Gold */
+  --color-gold-light: #E0C060;
+  /* Highlight Gold */
+
+  /* Backgrounds & Surfaces */
+  /* Referenced by eight rules and never defined, so every one of them —
+     including the end-of-timeline card — was painting a transparent box
+     with a shadow around it. */
+  --color-white: #FFFFFF;
+  --color-bg-light: #F2F0E9;
+  /* Alabaster / Premium Paper */
+  --color-bg-dark: #0D1117;
+  /* Deep Slate */
+
+  --color-surface-light: rgba(255, 255, 255, 0.75);
+  --color-surface-dark: rgba(22, 27, 34, 0.75);
+
+  /* Text */
+  --color-ink: #1A1A1A;
+  /* Soft Black */
+  --color-ink-light: #4A5568;
+  /* Warm Grey */
+  /* Secondary text. `#888` was pasted into fourteen rules and measures 3.54:1
+     on white and 3.11:1 on the parchment — under AA everywhere it appeared,
+     including the story's own progress counter. This clears 4.5:1 on white,
+     on the parchment card and on the sheet. */
+  --color-ink-muted: #5C6472;
+  --color-text-dark: #E6EDF5;
+  /* Off-white Blue */
+  --color-text-muted-dark: #8B949E;
+  /* Its dark-theme counterpart, 7.16:1 on the dark card. */
+  --color-ink-muted-dark: #9BA6B4;
+
+  /* Depth & Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Source Sans Pro', sans-serif;
+
+  /* Animation */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

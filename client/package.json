@@ -1,7 +1,7 @@
 {
-  "name": "client",
+  "name": "amreviz",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,10 +15,8 @@
     "walkthrough:headed": "playwright test walkthrough.spec.js --headed"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "^2.11.2",
     "framer-motion": "^12.23.25",
     "leaflet": "^1.9.4",
-    "motion-dom": "^12.38.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-leaflet": "^5.0.0",
@@ -39,5 +37,7 @@
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",
     "vite": "^7.2.4"
-  }
+  },
+  "description": "Map-led interactive history of the American Revolution",
+  "license": "MIT"
 }

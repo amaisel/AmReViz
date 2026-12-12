@@ -1,0 +1,946 @@
+/* ===== LANDSCAPE SHORT VIEWPORT ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .desktop-event-card {
+    max-height: max(48vh, 200px);
+    padding: 10px 16px 8px;
+  }
+
+  .explore-controls {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .explore-btn span,
+  .checkbox-label span {
+    display: none;
+  }
+
+  /* Right-aligned on touch. The zoom buttons own the top-left corner and are
+     now 44px, which overlapped a chip anchored at left: 50px. */
+  .explore-status-chip {
+    top: 10px;
+    left: auto;
+    right: 10px;
+    padding: 0.35rem 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .status-chip-year {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .app-header {
+    padding: 0.5rem 1rem;
+    height: 56px;
+  }
+
+  .header-content {
+    min-width: 0;
+  }
+
+  .header-content h1 {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-content p {
+    display: none;
+  }
+
+  .header-controls {
+    flex-shrink: 0;
+  }
+
+  /* Keyboard shortcuts are meaningless on touch devices */
+  .help-toggle {
+    display: none;
+  }
+
+  /* The zoom buttons measured 30x30 on a phone — the one map control a touch
+     reader has, and smaller than the markers beside them. The `.leaflet-touch`
+     prefix is not decoration: Leaflet's own `.leaflet-touch .leaflet-bar a`
+     rule has the same specificity as a bare `.map-container ...` selector and
+     loads after App.css, so it won on source order. */
+  .map-container .leaflet-touch .leaflet-control-zoom a,
+  .map-container .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+  }
+
+  .map-container .leaflet-control-zoom {
+    margin-top: 16px !important;
+    margin-left: 12px !important;
+  }
+
+  /* Keep the hint visible above the bottom sheet */
+  .explore-onboarding-hint {
+    bottom: calc(55vh + 12px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Show the end-of-timeline actions over the map, not the event card */
+  .story-end {
+    bottom: auto;
+    top: 84px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    transform: none;
+    padding: 1rem 1.5rem;
+  }
+
+  /* The toggle measured 60x22 and 42x22 on a 390px phone. The row is the
+     primary way between the two views, so it gets a real target: the height
+     comes from min-height rather than padding so the two buttons stay the
+     same size whatever their label length. */
+  .view-toggle button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 56px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  /* Timeline view */
+  .timeline-view {
+    flex-direction: column;
+  }
+
+  .timeline-controls {
+    flex-wrap: wrap;
+    padding: 0.4rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .filter-btn {
+    min-height: 40px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .filter-icon {
+    font-size: 0.85rem;
+  }
+
+  .search-bar-wrapper {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .map-area {
+    flex: 1;
+    min-height: 50vh;
+  }
+
+  /* Hide desktop absolute-positioned elements on mobile */
+  .desktop-event-card,
+  .desktop-controls,
+  .desktop-timeline {
+    display: none !important;
+  }
+
+  .explore-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .explore-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .speed-indicator {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .controls-divider {
+    display: none;
+  }
+
+  .search-bar-wrapper {
+    flex-basis: 100%;
+  }
+
+  /* Hide legend on mobile to avoid overlap with bottom sheet */
+  .map-legend {
+    display: none;
+  }
+
+  .horizontal-timeline {
+    max-height: 30vh;
+    overflow-y: auto;
+  }
+
+  .h-timeline-event {
+    width: 120px;
+  }
+
+  .h-timeline-event.active {
+    width: 220px;
+  }
+
+  /* Data view */
+  .data-insights {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    padding: 1rem;
+    margin: 0.75rem 0;
+  }
+
+  .data-stack--shared-time > .chart-container {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .comparison-vs {
+    transform: none;
+  }
+
+  /* Welcome screen */
+  .welcome-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .welcome-description p {
+    font-size: 1rem;
+  }
+
+  .welcome-begin-btn {
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+  }
+
+  .welcome-stat-strip {
+    gap: 0.75rem;
+  }
+
+  .welcome-stat {
+    padding: 0.5rem 0.75rem;
+    min-width: 70px;
+  }
+
+  .welcome-stat-value {
+    font-size: 1.2rem;
+  }
+
+  .welcome-modes {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcome-mode-card {
+    width: 100%;
+    max-width: 280px;
+    padding: 1rem;
+  }
+
+  /* Scrollytelling */
+  .scrolly-event-card {
+    max-width: 90%;
+    padding: 1.25rem;
+    right: 5%;
+    left: 5%;
+  }
+
+  .scrolly-timeline-dots {
+    right: 20px;
+  }
+
+  .explore-status-chip {
+    top: 10px;
+    left: auto;
+    right: 10px;
+    padding: 0.35rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .status-chip-year {
+    font-size: 1.2rem;
+  }
+
+  .status-chip-progress {
+    min-width: 70px;
+  }
+
+  .scrolly-controls {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  /* Shortcuts panel */
+  .shortcuts-panel {
+    width: 90%;
+    max-width: 320px;
+  }
+
+  .map-event-list {
+    width: 200px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --header-height: 48px;
+  }
+
+  .app-header {
+    padding: 0.4rem 0.75rem;
+    height: 48px;
+  }
+
+  /* Sized to the room the controls leave. At 1.1rem the title needs 214px
+     and had 173 on a 375px phone, 158 on a 360: it read "The American
+     Revolu…" on every phone narrower than 430px. */
+  .header-content h1 {
+    font-size: clamp(0.75rem, 3.6vw, 1.1rem);
+    letter-spacing: 0;
+  }
+
+  .view-toggle {
+    gap: 0;
+  }
+
+  .view-toggle button {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  /* 32px was below every touch-target guideline. 40px is the largest circle
+     that clears the 56px mobile header with breathing room. */
+  .mode-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .filter-btn .filter-icon {
+    display: none;
+  }
+
+  .welcome-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .welcome-description p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .welcome-stat-strip {
+    gap: 0.5rem;
+  }
+
+  .welcome-stat {
+    padding: 0.4rem 0.6rem;
+    min-width: 60px;
+  }
+
+  .welcome-stat-value {
+    font-size: 1rem;
+  }
+
+  .welcome-stat-label {
+    font-size: 0.6rem;
+  }
+
+  .welcome-years {
+    gap: 1rem;
+  }
+
+  .year-start,
+  .year-end {
+    font-size: 1rem;
+  }
+
+  .year-line {
+    width: 80px;
+  }
+
+  .insight-card {
+    padding: 1rem;
+  }
+
+  .insight-value {
+    font-size: 2rem;
+  }
+
+  .battle-select {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== DESKTOP SPLIT STORY VIEW ===== */
+@media (min-width: 900px) {
+  .scrollytelling-view {
+    --desktop-story-panel-width: clamp(390px, 40vw, 640px);
+    --desktop-controls-height: 120px;
+    /* One knob per breakpoint. `--story-text` scales the card's prose and
+       everything sized against it; `--story-measure` caps the text column so
+       widening the panel adds margin rather than line length. */
+    --story-text: 0.8rem;
+    --story-measure: none;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .scrolly-map-container {
+    right: var(--desktop-story-panel-width);
+    width: auto;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card {
+    top: 0;
+    right: 0;
+    bottom: var(--desktop-controls-height);
+    left: auto;
+    width: var(--desktop-story-panel-width);
+    max-height: none;
+    padding: clamp(1.4rem, 2.2vw, 2rem);
+    background: rgba(242, 240, 233, 0.97);
+    border-top: 0;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.1);
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    transition: none;
+  }
+
+  .scrollytelling-view.dark:not(.view-mode-cards) .desktop-event-card {
+    background: rgba(13, 17, 23, 0.97);
+    border-top: 0;
+    border-left-color: rgba(255, 255, 255, 0.08);
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card:has(.data-interlude-card) {
+    max-height: none;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-fixed {
+    display: block;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-title {
+    font-size: clamp(1.45rem, 1.8vw, 1.8rem);
+    line-height: 1.2;
+    margin-bottom: 0.65rem;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-location-row {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .scrollytelling-view.dark:not(.view-mode-cards) .desktop-event-card .event-card-location-row {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-image {
+    width: 100%;
+    max-height: 240px;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1rem;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-description {
+    margin-bottom: 0.8rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-significance {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border-left: 3px solid var(--color-american);
+  }
+
+  .scrollytelling-view.dark:not(.view-mode-cards) .desktop-event-card .event-card-significance {
+    border-left-color: #8ba3c4;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-nav {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .scrollytelling-view.dark:not(.view-mode-cards) .desktop-event-card .event-card-nav {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .data-interlude-card .interlude-chart-wrap {
+    margin-top: 1rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .explore-controls.desktop-controls {
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: var(--desktop-story-panel-width);
+    height: var(--desktop-controls-height);
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    grid-template-areas:
+      "play speed filter focus"
+      "search search search search";
+    align-content: center;
+    gap: 0.5rem 0.6rem;
+    padding: 0.75rem 1rem;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .scrollytelling-view.dark:not(.view-mode-cards) .explore-controls.desktop-controls {
+    border-left-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .playback-btn {
+    grid-area: play;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .speed-indicator {
+    grid-area: speed;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .filter-toggle-btn {
+    grid-area: filter;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .view-mode-toggle-btn {
+    grid-area: focus;
+    justify-self: end;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .explore-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .controls-divider {
+    display: none;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .search-bar-wrapper {
+    grid-area: search;
+    width: 100%;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .search-input-container,
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .search-input,
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .search-input:focus {
+    width: 100%;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .filters-panel {
+    right: 1rem;
+    bottom: calc(var(--desktop-controls-height) + 0.5rem);
+    left: auto;
+    width: calc(var(--desktop-story-panel-width) - 2rem);
+    /* Fit the content, and only scroll when the window is genuinely too short
+       for it. The old min(55vh, 520px) put a scrollbar on a six-row panel at
+       every ordinary window height. */
+    max-height: calc(100vh - var(--desktop-controls-height) - 2rem);
+    overflow-y: auto;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .explore-onboarding-hint {
+    right: var(--desktop-story-panel-width);
+    bottom: 1.25rem;
+  }
+
+  /* Over the map, not the story panel: centred over the card it covered the
+     last event's "Why This Matters" and its source link half a second after
+     the reader arrived. Above the onboarding hint's row, should it still be
+     showing. */
+  .scrollytelling-view:not(.view-mode-cards) .story-end {
+    left: calc((100% - var(--desktop-story-panel-width)) / 2);
+    right: auto;
+    bottom: 4.5rem;
+    width: min(320px, calc(100% - var(--desktop-story-panel-width) - 3rem));
+    padding: 1.25rem 1.5rem;
+    transform: translateX(-50%);
+  }
+
+/* Focus mode becomes a spacious reading canvas instead of a shallow strip. */
+  .scrollytelling-view.view-mode-cards {
+    --desktop-focus-controls-height: 70px;
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card {
+    bottom: var(--desktop-focus-controls-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card .event-card-fixed {
+    flex: 0 1 1180px;
+    width: min(100%, 1180px);
+    min-height: min(520px, calc(100% - 1rem));
+    align-content: center;
+    column-gap: clamp(2.5rem, 4vw, 4.5rem);
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image) {
+    grid-template-columns: minmax(300px, 0.9fr) minmax(420px, 1.1fr);
+    grid-template-rows: auto auto auto auto auto auto;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-image {
+    grid-column: 1;
+    grid-row: 1 / 7;
+    align-self: center;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-topline,
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-title,
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-location-row,
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-description,
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-significance,
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-nav {
+    grid-column: 2;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-topline {
+    grid-row: 1;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-title {
+    grid-row: 2;
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.08;
+    margin-bottom: 0.8rem;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-location-row {
+    grid-row: 3;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .scrollytelling-view.dark.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-location-row {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-description {
+    grid-row: 4;
+    align-self: start;
+    padding-left: 0;
+    margin-bottom: 1rem;
+    border-left: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-significance {
+    grid-row: 5;
+    padding: 1rem;
+    margin-top: 0;
+    border-left: 3px solid var(--color-american);
+  }
+
+  .scrollytelling-view.dark.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-significance {
+    border-left-color: #8ba3c4;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-nav {
+    grid-row: 6;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .scrollytelling-view.dark.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-nav {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card .data-interlude-card {
+    grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):not(:has(.event-card-image)) {
+    display: block;
+    max-width: 760px;
+    min-height: auto;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image) {
+    grid-template-rows: repeat(11, auto);
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-image {
+    grid-row: 1 / 12;
+  }
+
+  .scrollytelling-view.view-mode-cards .event-card-battle-meta,
+  .scrollytelling-view.view-mode-cards .event-card-stats-table,
+  .scrollytelling-view.view-mode-cards .event-card-facts,
+  .scrollytelling-view.view-mode-cards .event-card-stat-note,
+  .scrollytelling-view.view-mode-cards .event-card-source {
+    grid-column: 2;
+  }
+
+  .scrollytelling-view.view-mode-cards .event-card-battle-meta {
+    grid-row: 5;
+  }
+
+  .scrollytelling-view.view-mode-cards .event-card-stats-table {
+    grid-row: 6;
+  }
+
+  .scrollytelling-view.view-mode-cards .event-card-facts {
+    grid-row: 7;
+  }
+
+  .scrollytelling-view.view-mode-cards .event-card-stat-note {
+    grid-row: 8;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-significance {
+    grid-row: 9;
+  }
+
+  .scrollytelling-view.view-mode-cards .event-card-source {
+    grid-row: 10;
+  }
+
+  .scrollytelling-view.view-mode-cards
+    .desktop-event-card
+    .event-card-fixed:not(.data-interlude-card):has(.event-card-image)
+    .event-card-nav {
+    grid-row: 11;
+  }
+}
+
+/* ===== LARGE SCREENS =====
+ Past about 1600px the story panel stopped growing: `clamp(…, 40vw, 640px)`
+ caps out, so on a 2560 display the panel was 25% of the width and on a 3440
+ it was 19% — a strip of 12.8px text beside an enormous map, with 362px of
+ dead parchment under the card.
+
+ Three things move together, and they have to. Widening the panel alone makes
+ the line length worse: the measure was already 80 characters at 1440 and 90
+ at 1920, against a comfortable 45-75. So the type grows, the panel grows, and
+ the text column is capped in `ch` — a unit defined in terms of the font's own
+ character width, which is the only way to state "keep the measure" that stays
+ true when the font size changes underneath it. The cap applies to the
+ paragraphs, not the card: the image, the stats table and the badges use the
+ full panel width, and only the running text stops at a readable measure.
+
+ Everything below 1600px is deliberately untouched. */
+@media (min-width: 1600px) {
+.scrollytelling-view {
+  --desktop-story-panel-width: clamp(640px, 36vw, 940px);
+  --desktop-controls-height: 132px;
+  --story-text: 0.95rem;
+  --story-measure: 64ch;
+}
+}
+
+@media (min-width: 2200px) {
+.scrollytelling-view {
+  --desktop-story-panel-width: clamp(800px, 33vw, 1120px);
+  --desktop-controls-height: 148px;
+  --story-text: 1.0625rem;
+  --story-measure: 62ch;
+}
+}
+
+@media (min-width: 3000px) {
+.scrollytelling-view {
+  --desktop-story-panel-width: clamp(1000px, 31vw, 1320px);
+  --story-text: 1.1875rem;
+  --story-measure: 60ch;
+}
+}
+
+@media (min-width: 1600px) {
+/* The card fills the panel; only running text is capped. Capping the whole
+   card and centring it left the image, the stats table and the badges
+   floating in a narrow column with parchment on both sides — the panel was
+   wider but nothing used the width. A measure is a property of a paragraph,
+   so the cap goes on the paragraphs, flush with the title above them. */
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-description,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-significance p,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-stat-note {
+  max-width: var(--story-measure);
+}
+
+/* A short entry on a tall screen was pinned to the top with a third of the
+   panel empty beneath it. Centring is only safe with `align-content`: a
+   flex/grid centre on a scroll container puts overflow above the scrollport
+   where it cannot be reached. */
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card {
+  display: block;
+  align-content: safe center;
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-description,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-significance p,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-stat-note {
+  font-size: var(--story-text);
+  line-height: 1.62;
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-title {
+  font-size: calc(var(--story-text) * 2.15);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-date-inline,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-location,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-source,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-campaign,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-nav-btn {
+  font-size: calc(var(--story-text) * 0.92);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-type-badge,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-outcome,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-significance strong {
+  font-size: calc(var(--story-text) * 0.82);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-stats-row,
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-fact span {
+  font-size: calc(var(--story-text) * 0.86);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-fact strong {
+  font-size: calc(var(--story-text) * 1.35);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-significance {
+  padding: calc(var(--story-text) * 0.95);
+}
+
+/* The hero image is capped at 240px, which reads as a postage stamp once the
+   panel is 900px wide. Let it keep the card's proportions instead. */
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-image {
+  max-height: none;
+}
+
+/* The controls row grows with the panel it sits under. */
+.scrollytelling-view:not(.view-mode-cards) .desktop-controls .explore-btn,
+.scrollytelling-view:not(.view-mode-cards) .desktop-controls .speed-indicator,
+.scrollytelling-view:not(.view-mode-cards) .desktop-controls .search-input {
+  font-size: calc(var(--story-text) * 0.92);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-controls .explore-btn {
+  min-height: 46px;
+}
+
+/* An interlude is mostly chart, and a chart fixed at 200px in a panel 1200px
+   tall is a strip with the rest of the panel empty around it. The chart takes
+   a share of the viewport's height instead, capped so a line chart does not
+   turn square. The pair variant stacks two charts and splits the room. */
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .interlude-chart-wrap {
+  --compact-chart-height: clamp(220px, 38vh, 560px);
+}
+
+.scrollytelling-view:not(.view-mode-cards) .desktop-event-card .interlude-chart-wrap--pair {
+  --compact-chart-height: clamp(200px, 26vh, 380px);
+}
+}

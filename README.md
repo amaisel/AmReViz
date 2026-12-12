@@ -1,5 +1,7 @@
 # The American Revolution — an interactive history
 
+[![CI](https://github.com/amaisel/AmReViz/actions/workflows/ci.yml/badge.svg)](https://github.com/amaisel/AmReViz/actions/workflows/ci.yml)
+
 A map-led walk through the American Revolution, from the Stamp Act Congress in
 1765 to the Treaty of Paris in 1783. Forty-seven events, each one pinned to
 where it happened and linked to the source it came from, plus a data view for
@@ -43,6 +45,14 @@ drag the sheet up to read the rest.
 
 <img src="docs/screenshots/explore-mobile.jpg" alt="The mobile layout: the map
 above, the Battle of Long Island card in a bottom sheet below" width="320">
+
+## Why I built this
+
+I wanted to see how much a static site could carry when the history is told
+through place and every number is sourced, in the run-up to the Revolution's
+250th anniversary. The parts that took the most work are the ones a quick demo
+skips: tracing each figure to a public source, saying what it does not cover,
+and making the map and charts usable from a keyboard or a screen reader.
 
 ## The sourcing
 
@@ -89,7 +99,7 @@ npm run dev        # http://localhost:5173
 ```bash
 npm run lint       # eslint, must be clean
 npm run build      # must be clean
-npm test           # 191 tests; boots its own server on 5174
+npm test           # 193 tests; boots its own server on 5174
 npm run walkthrough   # the end-to-end walk through the whole app
 ```
 
@@ -120,7 +130,8 @@ modules, and the whole thing deploys as a static site.
 client/
   src/components/   Explore view, map, cards, charts, mobile sheet
   src/constants/    palette.js — every colour, with its measured contrast
-  src/data/         events, interludes, metrics, generated geometry
+  src/styles/       the stylesheets, one per area, imported in order by App.css
+  src/data/         events, interludes, metrics, image credits, generated geometry
   src/hooks/        hash routing, reduced motion, event images
   tests/            Playwright: UX, accessibility, colour
   scripts/          regenerate map geometry and event images
@@ -136,8 +147,8 @@ it before re-litigating a decision.
 
 The source material is drawn from US federal government publications and
 public-history organisations; follow the link on each event or chart for the
-provenance of a specific figure. Event images come from Wikipedia and each
-carries its own credit link; those images keep the terms set on Wikimedia
-Commons, not this repository's licence.
+provenance of a specific figure. Event images come from Wikimedia Commons and
+each links to its Commons file page, which states its author and licence; those
+images keep the terms set there, not this repository's licence.
 
 The code is MIT licensed — see [LICENSE](LICENSE).

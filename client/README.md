@@ -15,7 +15,7 @@ npm run dev           # vite, port 5173
 npm run lint          # eslint, must be clean
 npm run build         # must be clean
 npm run preview       # serve the production build
-npm test              # the whole suite, 191 tests; boots its own server on 5174
+npm test              # the whole suite, 193 tests; boots its own server on 5174
 npm run walkthrough   # just the end-to-end walk through the app
 ```
 
@@ -38,7 +38,8 @@ browser.
 src/
   components/   ExploreView, Map, EventCard, Charts, MobileBottomSheet, …
   constants/    palette.js (colour, with measured contrast), layout.js
-  data/         events.js, interludes.js, metrics.js, geo/ (generated)
+  data/         events.js, interludes.js, metrics.js, eventImages.json, geo/ (generated)
+  styles/       stylesheets by area; App.css imports them in cascade order
   hooks/        useHashRouter, useReducedMotion, useEventImage
 tests/
   helpers.js                what the specs share: navigation, waits, colour

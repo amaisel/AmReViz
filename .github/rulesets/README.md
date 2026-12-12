@@ -24,12 +24,14 @@ already have write access, and there is no setting here that can grant it. A
 contributor with no write access is stopped before the ruleset is consulted.
 
 Write access comes from the collaborator list, deploy keys, GitHub Apps, and
-workflow tokens — as of July 2026 that is one admin, `@amaisel`, with no
-invitations, no deploy keys and no workflows. Anyone else may fork, clone, open
+workflow tokens — as of December 2026 that is one admin, `@amaisel`, with no
+invitations, no deploy keys, and one workflow (`ci.yml`) whose token is
+read-only. Anyone else may fork, clone, open
 issues and pull requests, comment, and submit reviews; none of that can change
 `main`.
 
-If CI is added later, note that the realistic way a public repository leaks
+CI runs on `pull_request`, not `pull_request_target`, with `contents: read`.
+Keep it that way: the realistic way a public repository leaks
 write access is a workflow with `contents: write` triggered by
 `pull_request_target`, which runs with repository credentials in a context a
 fork's pull request can influence. Prefer `pull_request` for anything that

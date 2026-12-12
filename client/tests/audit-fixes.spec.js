@@ -1031,3 +1031,28 @@ test.describe('Phones', () => {
     }
   }
 });
+
+test.describe('Event images', () => {
+  // The 18 bundled images were served with no credit at all: the credit link
+  // only rendered for the Wikipedia fallback, though the docs promised one on
+  // every image. A bundled image now links to its Commons file page.
+  test('a bundled image credits its Commons file page', async ({ page }) => {
+    await openEvent(page, 'boston-tea-party');
+    const credit = page.locator('.event-card-image-credit').first();
+    await expect(credit).toBeVisible();
+    await expect(credit).toHaveAttribute(
+      'href',
+      'https://commons.wikimedia.org/wiki/File:Boston_Tea_Party_w.jpg',
+    );
+    await expect(credit).toHaveText('Wikimedia Commons');
+  });
+
+  test('every bundled image has alt text that describes the picture', () => {
+    const withImages = events.filter((e) => e.image);
+    expect(withImages).toHaveLength(18);
+    for (const e of withImages) {
+      expect(e.imageAlt, e.title).toBeTruthy();
+      expect(e.imageAlt, e.title).not.toBe(e.title);
+    }
+  });
+});
