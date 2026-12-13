@@ -9,7 +9,7 @@ can say something the site later decided to soften.
 
 1. Splits each event into the claims a reader sees: the date, each fact, the
    force and casualty figures, the outcome, and each sentence of the account,
-   the note on the figures and the significance. 329 claims in all.
+   the note on the figures and the significance. 332 claims in all.
 2. Fetches each cited page once (robots.txt honoured, three seconds between
    requests to a host, cached in `.cache/`, which is not committed).
 3. Sends one event at a time to a model with the parts of the page that bear on
