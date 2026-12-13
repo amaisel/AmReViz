@@ -19,3 +19,7 @@ client/playwright-report/
 
 # OS
 .DS_Store
+
+# Claim checker: cached source pages (publisher text) and local run output
+tools/claim-check/.cache/
+tools/claim-check/results/
