@@ -62,13 +62,32 @@
       "sourceSays": "his fleet of 37 ships, including 28 ships-of-the-line / left New York on August 31 with 19 ships-of-the-line"
     },
     {
-      "id": "chesapeake-reinforcement-current",
+      "id": "chesapeake-reinforcement-before",
       "event": "battle-of-the-chesapeake",
-      "version": "current",
+      "version": "before",
       "claim": "De Barras added eight more after the battle, giving the French 36 by the time Graves returned.",
       "expected": "partly",
       "sourceSays": "another French fleet of eight ships-of-the-line / De Barras' fleet had arrived in the bay during the battle, and now the French had 36 ships-of-the-line",
-      "labelNote": "Was 'supported' until 2026-12-13. The cited page puts De Barras's arrival during the battle, not after it, so the timing is not supported. Changed after the Terra run pointed it out."
+      "labelNote": "Was 'supported' until 2026-12-13. The cited page puts De Barras's arrival during the battle, not after it, so the timing is not supported. Changed after the Terra run pointed it out. Other sources put his arrival about September 10, so the site kept 'after' and states the timing plainly in af16441; the cited page is the one that is loose.",
+      "changedIn": "af16441"
+    },
+    {
+      "id": "chesapeake-reinforcement-current",
+      "event": "battle-of-the-chesapeake",
+      "version": "current",
+      "claim": "De Barras's eight ships reached the bay about five days after the battle, giving the French 36 ships of the line there.",
+      "expected": "partly",
+      "sourceSays": "another French fleet of eight ships-of-the-line / De Barras' fleet had arrived in the bay during the battle, and now the French had 36 ships-of-the-line",
+      "labelNote": "The page supports the eight ships and the 36, and puts the arrival during the battle. The site is right on the timing (National Museum of the U.S. Army quotes Rochambeau: arrived on the 10th), so this flag is expected to stay."
+    },
+    {
+      "id": "treaty-count-current",
+      "event": "treaty-of-alliance-signed-with-france",
+      "version": "current",
+      "claim": "Treaties signed: 2",
+      "expected": "partly",
+      "sourceSays": "The American Colonies and France signed this military treaty on February 6, 1778. / having this Day concluded a Treaty of amity and Commerce",
+      "labelNote": "Added after the Terra run, whose quote silently dropped two states from the preamble and was thrown out. The page names both treaties concluded that day but only records signatures on the alliance."
     },
     {
       "id": "pensacola-surrender-day-before",

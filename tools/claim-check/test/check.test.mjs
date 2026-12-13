@@ -118,3 +118,17 @@ test('a backend failure is not retried as a parse error', async () => {
   assert.match(r.model_error, /timed out/);
   assert.equal(failing.calls.length, 1);
 });
+
+// From the 2026-12-13 Terra run: the treaty quote dropped "Delaware, Maryland,"
+// without marking the gap, so a fair verdict was thrown out.
+test('a quote with a silent gap fails, and the same quote with "..." passes', () => {
+  const page = 'Connecticut, New York, New Jersey, Pennsylvania, Delaware, Maryland, Virginia, North Carolina';
+  assert.equal(evidenceInSource('New Jersey, Pennsylvania, Virginia, North Carolina', page), false);
+  assert.equal(evidenceInSource('New Jersey, Pennsylvania, ... Virginia, North Carolina', page), true);
+});
+
+test('the prompt asks for marked gaps and separates period quotations from the page', () => {
+  assert.match(SYSTEM_PROMPT, /mark each gap with "\.\.\."/);
+  assert.match(SYSTEM_PROMPT, /period letter, diary, speech or document are that writer's words/);
+  assert.match(SYSTEM_PROMPT, /do not set "conflict" from such a quote alone/);
+});

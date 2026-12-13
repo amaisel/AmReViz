@@ -66,9 +66,9 @@ July pass that corrected the chronology (pull request #9) was done with Claude
 Code, and the December fixes likewise, so their answers are a model's answers.
 Two things stand in until hand labels exist:
 
-- **`cases/regressions.json`**: 15 claims with a reference answer. Ten are the
-  site's old wording from git history, each corrected in a named commit; five are
-  current wording. The answers record what the cited page said on 2026-12-13,
+- **`cases/regressions.json`**: 17 claims with a reference answer. Eleven are
+  the site's old wording from git history, each corrected in a named commit; six
+  are current wording. The answers record what the cited page said on 2026-12-13,
   with the passage quoted. They were read through a web reader while building
   this, so treat them as provisional until a person confirms them.
   `node src/cli.mjs regressions` runs them and prints agreement, and
@@ -101,3 +101,52 @@ on agent-vm:
   returns 404): 143 supported, 110 partly, 72 not supported, 8 contradicted by
   the page. `triage.md` ranks what to look at; most of the 72 come from events
   whose cited page barely covers them.
+
+## What the first run found, and what changed
+
+Every flag in `triage.md` sections 1 and 2 was checked against other sources
+(NPS, American Battlefield Trust, National Archives, Mount Vernon, the National
+Museum of the U.S. Army). The table and links are in
+`runs/2026-12-13-terra/source-review.md`.
+
+- **The site was wrong in 3 places**: Camden casualties (1,050, found in no
+  source; now 1,900 with the breakdown), the "integrated" 1st Rhode Island
+  Regiment, and the Siege of Savannah end date (now October 18).
+- **Good sources disagree in 2**: the British force at Guilford Courthouse (1,900
+  to 2,385) and the Oriskany outcome. The site now shows the range and calls
+  Oriskany inconclusive.
+- **The cited page was wrong in 1**: the Chesapeake page puts De Barras's arrival
+  during the battle; he arrived about five days later. That flag is expected to
+  stay, and the regression case says so.
+- **2 dead citations** were replaced (First Continental Congress, Washington's
+  resignation).
+- **The checker was wrong in 2** of the triage's likely false alarms. On the
+  Boston evacuation it read a 1776 letter's "ten tedious months" as the page's own
+  figure, and on the French treaties it quoted the preamble with two states left
+  out and no gap marked, so its answer was thrown out. The prompt now separates
+  period quotations from the page's own words and asks for gaps to be marked with
+  "...". The third, the Sullivan-Clinton end date, was a fair call: the page does
+  not give it.
+
+In all six differing claims the checker read its page correctly; for Savannah,
+Guilford Courthouse and Oriskany the page's summary box and its narrative
+disagree with each other.
+
+### Rerun after the fixes
+
+Not yet run: this needs the `llm` models on agent-vm. On agent-vm, from a
+checkout of this branch:
+
+```bash
+cd amreviz/tools/claim-check
+node src/cli.mjs fetch --refresh
+node src/cli.mjs regressions --backend llm --model terra
+node src/cli.mjs check --backend llm --model terra
+node src/cli.mjs report --results results/<check file>.json > results/report.md
+```
+
+Then copy the two results files and the report into `runs/<date>-terra-rerun/`
+and compare with `runs/2026-12-13-terra/`: claims checked (325 before, 47 events
+now readable), supported / partly / not supported (143 / 110 / 72), contradicted
+(8), and regression agreement (80% exact, kappa 0.67, on 15 cases).
+
