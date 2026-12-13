@@ -254,7 +254,7 @@ export default function App() {
             transition={{ duration: reduceMotion ? 0.15 : 0.3 }}
           >
             <div className="header-content">
-              <h1>The American Revolution</h1>
+              <h1><span className="header-title-prefix">The American </span>Revolution</h1>
               <p>An Interactive Journey Through Independence</p>
             </div>
             <div className="header-controls">
