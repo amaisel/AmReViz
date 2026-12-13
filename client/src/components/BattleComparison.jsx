@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import AnimatedCounter from './AnimatedCounter';
-import { outcomeTheme, outcomeLabel as outcomeLabelFor, chartSeries } from '../constants/palette';
+import { outcomeTheme, outcomeLabel, chartSeries } from '../constants/palette';
 
 export default function BattleComparison({ battles, darkMode, selectedId: selectedIdProp, onSelect, onOpenStory }) {
   const [internalId, setInternalId] = useState(battles[0]?.id);
@@ -74,7 +74,7 @@ export default function BattleComparison({ battles, darkMode, selectedId: select
                 display: 'inline-block'
               }}
             >
-              {selected.outcomeLabel || outcomeLabelFor(selected.outcome)}
+              {outcomeLabel(selected)}
             </div>
             <p className="comparison-meta-line">
               {selected.location} • {new Date(selected.date).toLocaleDateString(undefined, {

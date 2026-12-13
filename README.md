@@ -85,7 +85,7 @@ It is fully keyboard operable, honours `prefers-reduced-motion` down to the
 map's flights between events, announces each step to screen readers, gives
 every chart a data table, and carries no meaning in colour alone: event types
 have distinct symbols, chart series have stroke patterns, and a marker's
-accessible name says which side won a battle, or which side an event was on.
+accessible name includes the event’s side or the battle’s outcome.
 
 **[docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)** records what is committed
 to, how it is verified, and what is still open.
@@ -101,7 +101,7 @@ npm run dev        # http://localhost:5173
 ```bash
 npm run lint       # eslint, must be clean
 npm run build      # must be clean
-npm test           # 202 tests; boots its own server on 5174
+npm test           # runs the suite with its own server on 5174
 npm run walkthrough   # the end-to-end walk through the whole app
 ```
 
@@ -151,7 +151,7 @@ re-litigating a decision.
 The source material is drawn from US federal government publications and
 public-history organisations; follow the link on each event or chart for the
 provenance of a specific figure. Event images come from Wikimedia Commons and
-each links to its Commons file page, which states its author and licence; those
-images keep the terms set there, not this repository's licence.
+each links to its Commons file page. The [image manifest](client/src/data/eventImages.json)
+records individual credits and rights for the bundled files.
 
 The code is MIT licensed — see [LICENSE](LICENSE).

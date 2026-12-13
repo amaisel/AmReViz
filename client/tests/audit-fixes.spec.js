@@ -1045,6 +1045,7 @@ test.describe('Event images', () => {
       'https://commons.wikimedia.org/wiki/File:Boston_Tea_Party_w.jpg',
     );
     await expect(credit).toHaveText('Wikimedia Commons');
+    await expect(credit).toHaveAccessibleName(/Artist unidentified · Public domain/);
   });
 
   test('every bundled image has alt text that describes the picture', () => {

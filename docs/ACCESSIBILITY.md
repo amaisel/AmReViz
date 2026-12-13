@@ -34,7 +34,7 @@ gone; tabbing through the map now reaches events only.
 
 Each step announces itself through a polite live region, naming the event, its
 position in the sequence, its year and its location. Map markers carry an
-accessible name that includes the year and which side held the place. Every
+accessible name that includes the year and the event’s side or battle outcome. Every
 chart has a visually hidden data table carrying the same numbers, because an SVG
 in a labelled region otherwise announces that a chart exists and then offers
 nothing.

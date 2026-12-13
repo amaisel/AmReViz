@@ -358,12 +358,8 @@ test.describe('Focus', () => {
 });
 
 test.describe('Colour is never the only signal', () => {
-  // Which side a marker belongs to is drawn as a fill colour and nothing
-  // else. Navy against crimson survives most colour vision but sits close
-  // under protanopia, and a screen reader cannot see a fill at all. The name
-  // says it in words that are true for the event: who won a battle, and only
-  // "side" for a treaty, a protest or an act of Parliament.
-  const SIDE_IN_NAME = /(American victory|British victory|Franco-American victory|indecisive; (Americans|the British) held the field|American side|British side)$/;
+  // Include specific outcomes alongside the two broad colour categories.
+  const SIDE_IN_NAME = /((American|British|Franco-American|Patriot|French strategic|British tactical) victory|Patriot capture|Spanish-led coalition|American side|British side)$/;
 
   test('a map marker says which side it belongs to', async ({ page }) => {
     await page.goto(`${baseUrl}#/explore/5`, { waitUntil: 'domcontentloaded' });
@@ -380,7 +376,7 @@ test.describe('Colour is never the only signal', () => {
     expect(labels.some((l) => /British (victory|side)$/.test(l))).toBe(true);
   });
 
-  test('a marker only calls a place held when there was a battle for it', async ({ page }) => {
+  test('markers describe outcomes without inferring territorial control', async ({ page }) => {
     await page.goto(`${baseUrl}#/explore/treaty-of-paris-signed`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.custom-marker [role="button"]').first()).toBeVisible();
 
@@ -390,7 +386,25 @@ test.describe('Colour is never the only signal', () => {
     expect(labels.filter((l) => /-held/.test(l || ''))).toEqual([]);
     expect(labels).toContain('Treaty of Paris Signed, 1783, American side');
     expect(labels).toContain('British Surrender at Saratoga, 1777, American victory');
-    expect(labels).toContain('Battle of Monmouth, 1778, indecisive; Americans held the field');
+    expect(labels).toContain('Battle of Monmouth, 1778, Inconclusive, American side');
+    expect(labels).toContain('Battle of Eutaw Springs, 1781, British tactical victory');
+    expect(labels).toContain('Siege of Yorktown, 1781, Franco-American victory');
+    expect(labels).toContain('Spanish Gulf Campaign Culminates at Pensacola, 1781, Spanish-led coalition');
+  });
+
+  test('the Chesapeake marker and card credit the French fleet', async ({ page }) => {
+    await page.goto(`${baseUrl}#/explore/battle-of-the-chesapeake`, { waitUntil: 'domcontentloaded' });
+    const result = 'French strategic victory';
+    await expect(page.getByRole('button', {
+      name: `Battle of the Chesapeake, 1781, ${result}`, exact: true,
+    })).toBeAttached();
+    await expect(page.locator('.event-card-outcome')).toHaveText(result);
+  });
+
+  test('the Yorktown comparison credits both allies', async ({ page }) => {
+    await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.battle-select').selectOption({ label: 'Siege of Yorktown (1781)' });
+    await expect(page.locator('.outcome-badge')).toHaveText('Franco-American victory');
   });
 
   // The four event types are told apart by a symbol as well as a hue — red and
