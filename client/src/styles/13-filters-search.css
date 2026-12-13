@@ -247,6 +247,24 @@
   border-color: rgba(255, 255, 255, 0.05);
 }
 
+/* The desktop search field lives against the bottom of the viewport. */
+.desktop-controls .search-results {
+  top: auto;
+  bottom: calc(100% + 4px);
+  max-height: min(28rem, 100dvh - var(--header-height) - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+
+.dark .desktop-controls .search-results {
+  background: #161b22;
+}
+
+.scrollytelling-view .explore-controls.desktop-controls:has(.search-results) {
+  z-index: 710;
+}
+
 .search-result-item {
   display: flex;
   align-items: center;

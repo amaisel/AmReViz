@@ -354,7 +354,7 @@ export default function ExploreView({
     const LOCKOUT_MS = 350;
 
     const handleWheel = (e) => {
-      if (viewMode === 'cards') return;
+      if (viewMode === 'cards' || e.target.closest?.('.search-results, .sheet-controls-panel')) return;
 
       const isVerticalGesture = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
 
@@ -530,42 +530,12 @@ export default function ExploreView({
   const handleMapEventClick = jumpToEvent;
   const handleSearchSelect = jumpToEvent;
 
-  // --- Prev/Next handlers ---
-  const handlePrevEvent = useCallback(() => {
-    setIsPlaying(false);
-    setCurrentIndex(prev => Math.max(prev - 1, 0));
-  }, []);
-
-  const handleNextEvent = useCallback(() => {
-    setIsPlaying(false);
-    setCurrentIndex(prev => Math.min(prev + 1, storyItems.length - 1));
-  }, [storyItems.length]);
-
-  // --- Replay handler ---
-  const handleReplay = useCallback(() => {
-    setCurrentIndex(0);
-    setIsPlaying(true);
-  }, []);
-
   // --- Onboarding hint (first visit) ---
   const [showHint, setShowHint] = useState(() => {
     try {
       return !sessionStorage.getItem('amreviz-hint-dismissed');
     } catch { return true; }
   });
-
-  useEffect(() => {
-    if (!showHint) return;
-    const timer = setTimeout(() => {
-      setShowHint(false);
-      try {
-        sessionStorage.setItem('amreviz-hint-dismissed', '1');
-      } catch {
-        // Session storage can be unavailable in privacy-restricted contexts.
-      }
-    }, 6000);
-    return () => clearTimeout(timer);
-  }, [showHint]);
 
   const dismissHint = useCallback(() => {
     setShowHint(false);
@@ -574,6 +544,30 @@ export default function ExploreView({
     } catch {
       // Session storage can be unavailable in privacy-restricted contexts.
     }
+  }, []);
+
+  useEffect(() => {
+    if (!showHint) return;
+    const timer = setTimeout(dismissHint, 6000);
+    return () => clearTimeout(timer);
+  }, [showHint, dismissHint]);
+
+  // --- Prev/Next handlers ---
+  const handlePrevEvent = useCallback(() => {
+    dismissHint();
+    setIsPlaying(false);
+    setCurrentIndex(prev => Math.max(prev - 1, 0));
+  }, [dismissHint]);
+
+  const handleNextEvent = useCallback(() => {
+    dismissHint();
+    setIsPlaying(false);
+    setCurrentIndex(prev => Math.min(prev + 1, storyItems.length - 1));
+  }, [dismissHint, storyItems.length]);
+
+  const handleReplay = useCallback(() => {
+    setCurrentIndex(0);
+    setIsPlaying(true);
   }, []);
 
   // Rebuilt only when the step changes, so an unrelated re-render cannot make
@@ -700,6 +694,8 @@ export default function ExploreView({
 
   const filterToggleButton = (
     <button
+      aria-label="Filter"
+      aria-expanded={filtersOpen}
       className={`explore-btn filter-toggle-btn ${filtersOpen ? 'active' : ''}`}
       onClick={() => setFiltersOpen(prev => !prev)}
     >
@@ -877,6 +873,7 @@ export default function ExploreView({
           hasNext={hasNext}
           isPlaying={isPlaying}
           onTogglePlayback={togglePlayback}
+          onInteract={dismissHint}
           panelContent={sheetPanelContent}
         >
           {cardContent}

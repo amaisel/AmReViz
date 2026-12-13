@@ -8,8 +8,8 @@
   background: #fff;
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -76,7 +76,7 @@
 }
 
 .bottom-sheet-content {
-  flex: 1;
+  grid-area: 2 / 1;
   min-height: 0;
   padding: 0 1rem;
 }
@@ -198,15 +198,31 @@
   display: none;
 }
 
-.sheet-controls-panel {
-  flex-shrink: 0;
-  padding: 0.25rem 1rem 0.7rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  overflow: hidden;
+.bottom-sheet-content[inert] {
+  visibility: hidden;
 }
 
-.bottom-sheet.dark .sheet-controls-panel {
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+.sheet-controls-panel {
+  grid-area: 2 / 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1rem max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.sheet-controls-panel .search-bar-wrapper {
+  margin-bottom: 0.75rem;
+}
+
+.sheet-controls-panel .search-input,
+.sheet-controls-panel .search-input:focus {
+  width: 100%;
+  font-size: 1rem;
+}
+
+/* Keep the whole list in the panel's scroll flow, above the filters. */
+.sheet-controls-panel .search-results {
+  position: static;
 }
 
 .sheet-panel-playback {

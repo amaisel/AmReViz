@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback, useEffect, useMemo } from 'react';
-import { motion as Motion, AnimatePresence, useAnimation, useDragControls } from 'framer-motion';
+import { motion as Motion, useAnimation, useDragControls } from 'framer-motion';
 import { mobileSheetPeek } from '../constants/layout';
 import useReducedMotion from '../hooks/useReducedMotion';
 
@@ -41,6 +41,7 @@ export default function MobileBottomSheet({
   hasNext,
   isPlaying = false,
   onTogglePlayback,
+  onInteract,
 }) {
   const reduceMotion = useReducedMotion();
   const snapTransition = reduceMotion ? snapDirect : snapSpring;
@@ -114,15 +115,17 @@ export default function MobileBottomSheet({
   }, [vh, snaps, snapName, sheetControls, snapTransition]);
 
   const snapTo = useCallback((name) => {
+    onInteract();
     userMovedSheet.current = true;
     setSnapName(name);
     sheetControls.start({ y: snaps[name], transition: snapTransition });
-  }, [snaps, sheetControls, snapTransition]);
+  }, [onInteract, snaps, sheetControls, snapTransition]);
 
   const handleDragStart = useCallback(() => {
+    onInteract();
     userMovedSheet.current = true;
     dragStartY.current = snaps[snapName];
-  }, [snaps, snapName]);
+  }, [onInteract, snaps, snapName]);
 
   // Handle-only drag → snap the sheet
   const handleDragEnd = useCallback((_e, info) => {
@@ -147,8 +150,8 @@ export default function MobileBottomSheet({
     let start = null;
 
     const onTouchStart = (e) => {
-      // Gestures that begin on the handle belong to the sheet drag
-      if (e.target.closest('.bottom-sheet-handle')) {
+      // Swiping a control or selecting search text must not change the story.
+      if (e.target.closest('.bottom-sheet-handle, .sheet-controls-panel')) {
         start = null;
         return;
       }
@@ -283,7 +286,13 @@ export default function MobileBottomSheet({
           <button
             type="button"
             className={`sheet-panel-toggle ${panelOpen ? 'active' : ''}`}
-            onClick={() => setPanelOpen(prev => !prev)}
+            onClick={() => {
+              onInteract();
+              // Finish a bounce already in flight before freezing its offset.
+              if (!userMovedSheet.current) sheetControls.set({ y: snaps[snapName] });
+              userMovedSheet.current = true;
+              setPanelOpen(prev => !prev);
+            }}
             aria-expanded={panelOpen}
             aria-label="Story controls"
           >
@@ -297,22 +306,23 @@ export default function MobileBottomSheet({
         )}
       </div>
 
-      <AnimatePresence>
-        {panelOpen && (
-          <Motion.div
-            className="sheet-controls-panel"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            {panelContent}
-          </Motion.div>
-        )}
-      </AnimatePresence>
+      {panelOpen && (
+        <Motion.div
+          className="sheet-controls-panel"
+          // The sheet extends below the fold by exactly its snap offset.
+          // Share the card's grid cell and scroll only the visible part.
+          style={{ marginBottom: snaps[snapName] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.15 }}
+        >
+          {panelContent}
+        </Motion.div>
+      )}
 
       <div
         className={`bottom-sheet-content ${isFullOpen ? 'expanded' : 'peek'}`}
+        inert={panelOpen}
         ref={contentRef}
         style={{
           // Still tied to the snap: at peek the sheet is taller than its
