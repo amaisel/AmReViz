@@ -27,7 +27,7 @@ export function decodeEntities(s) {
 const BLOCK = /<\/?(p|div|section|article|li|ul|ol|h[1-6]|tr|td|th|table|br|blockquote|dd|dt|figcaption|header|footer)\b[^>]*>/gi;
 
 /** Plain text of an HTML page, one paragraph per line, page chrome removed where it is marked up as such. */
-const NOT_FOUND = /\b(page|file|content)\s+(was\s+)?not\s+found\b|\b404\b|page (you requested )?(cannot|can't|could not) be found|no longer (exists|available)/i;
+const NOT_FOUND = /\b(page|file|content)\s+(was\s+)?not\s+found\b|\b404\s*(error|not found)|page (you requested )?(cannot|can't|could not) be found|no longer (exists|available)/i;
 
 /**
  * Some sites answer a missing page with HTTP 200 and an error page. Treat it as
@@ -35,7 +35,7 @@ const NOT_FOUND = /\b(page|file|content)\s+(was\s+)?not\s+found\b|\b404\b|page (
  */
 export function looksLikeNotFound(html, text) {
   const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '';
-  if (NOT_FOUND.test(title)) return true;
+  if (NOT_FOUND.test(title) || /^\s*404\b/.test(title)) return true;
   return text.length < 1500 && NOT_FOUND.test(text);
 }
 
@@ -149,11 +149,13 @@ export class SourceFetcher {
     // Offline, a cached failure (a 404, say) is more useful than "not cached".
     if (this.offline) return hit ? { ...hit, cached: true } : { url, ok: false, error: 'not cached (--offline)', fetchedAt: new Date().toISOString(), cached: false };
     const result = await this.download(url);
-    // Never let a failed refetch replace a good copy.
-    if (result.ok || !hit?.ok) {
-      await mkdir(this.cacheDir, { recursive: true });
-      await writeFile(path, JSON.stringify(result));
+    // A failed refetch neither replaces nor hides a good copy.
+    if (!result.ok && hit?.ok) {
+      this.log(`  refetch of ${url} failed (${result.error}); using the cached copy`);
+      return { ...hit, cached: true, refresh_error: result.error };
     }
+    await mkdir(this.cacheDir, { recursive: true });
+    await writeFile(path, JSON.stringify(result));
     return { ...result, cached: false };
   }
 

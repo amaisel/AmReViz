@@ -98,6 +98,8 @@ test('an error page served with HTTP 200 counts as unavailable', async () => {
   assert.match(res.error, /not found/);
   assert.equal(looksLikeNotFound(PAGE_HTML, htmlToText(PAGE_HTML)), false);
   assert.equal(looksLikeNotFound('<title>History</title>', 'The page you requested cannot be found.'), true);
+  assert.equal(looksLikeNotFound('<title>Battle</title>', 'Around 404 men took part in the raid.'), false);
+  assert.equal(looksLikeNotFound('<title>404 | Example</title>', 'x'), true);
 });
 
 test('a failed refetch keeps the good cached copy, and offline shows a cached failure', async () => {
@@ -110,7 +112,9 @@ test('a failed refetch keeps the good cached copy, and offline shows a cached fa
   await f.get('https://example.org/gone');
   up = false;
   const refresh = new SourceFetcher({ cacheDir: dir, fetchImpl: async () => new Response('', { status: 404 }), minIntervalMs: 0, refresh: true });
-  assert.equal((await refresh.get('https://example.org/page')).ok, false);
+  const kept = await refresh.get('https://example.org/page');
+  assert.equal(kept.ok, true);
+  assert.match(kept.refresh_error, /404/);
   const offline = new SourceFetcher({ cacheDir: dir, offline: true });
   assert.equal((await offline.get('https://example.org/page')).ok, true);
   const gone = await offline.get('https://example.org/gone');
