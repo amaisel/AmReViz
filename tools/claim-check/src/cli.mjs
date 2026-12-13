@@ -9,7 +9,7 @@ import { createBackend } from './backends.mjs';
 import { checkEvent, tally } from './check.mjs';
 import { extractClaims } from './claims.mjs';
 import { parseCsv, toCsv } from './csv.mjs';
-import { agreement, formatAgreement, joinLabels } from './score.mjs';
+import { agreement, formatAgreement, joinLabels, joinRegressions } from './score.mjs';
 import { SourceFetcher } from './source.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -168,10 +168,8 @@ async function cmdRegressions(opts) {
   const events = pickEvents([...bySlug.keys()].join(','));
   const claimsFor = (e) => bySlug.get(e.slug).map((c) => ({ id: c.id, field: c.version, text: c.claim }));
   const { run, out } = await runChecks(events, claimsFor, opts, 'regressions');
-  const got = new Map(run.events.flatMap((e) => e.claims.map((c) => [c.id, c.verdict])));
-  const rows = cases.map((c) => ({ key: c.id, expected: c.expected, got: got.get(c.id) ?? 'missing' }));
-  const a = agreement(rows);
-  run.score = { ...a, disagreements: a.disagreements };
+  const a = agreement(joinRegressions(run, cases));
+  run.score = a;
   await save(out, run);
   console.log(formatAgreement(`Regression cases (${run.backend})`, a));
   console.log(`\nwrote ${out}`);

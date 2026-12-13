@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { events } from '../../../client/src/data/events.js';
-import { VERDICTS } from '../src/check.mjs';
+import { reconcile, VERDICTS } from '../src/check.mjs';
 import { extractClaims } from '../src/claims.mjs';
 import { parseCsv, toCsv } from '../src/csv.mjs';
-import { agreement, cohenKappa, joinLabels } from '../src/score.mjs';
+import { agreement, cohenKappa, formatAgreement, joinLabels, joinRegressions } from '../src/score.mjs';
 
 test('agreement counts exact and supported-vs-flagged matches, and flag recall and precision', () => {
   const a = agreement([
@@ -40,6 +40,42 @@ test('labels join results by event slug and claim id, leaving out blanks and ski
     { event: 'e', claim_id: 'fact.1', label: 'skip' },
   ]);
   assert.deepEqual(rows.map((r) => [r.expected, r.got]), [['partly', 'partly'], ['supported', 'missing']]);
+});
+
+test('a missing answer earns no credit even when the human label is not_supported', () => {
+  const claims = reconcile([{ id: 'date.1' }], { claims: [] }, 'source');
+  const rows = joinLabels({ events: [{ slug: 'e', claims }] }, [
+    { event: 'e', claim_id: 'date.1', label: 'not_supported' },
+  ]);
+  const score = agreement(rows);
+  assert.equal(score.compared, 0);
+  assert.equal(score.skipped, 1);
+  assert.equal(score.missing, 1);
+  assert.equal(score.exact_agreement, null);
+  assert.equal(score.flag_recall, null);
+  assert.equal(score.confusion.not_supported.not_supported, 0);
+  assert.match(formatAgreement('Test', score), /1 missing/);
+});
+
+test('regressions skip missing and invalid answers but score evidence downgrades', () => {
+  const cases = ['omitted', 'invalid', 'downgraded', 'answered', 'unavailable'].map((id) => ({
+    id, event: 'e', expected: 'not_supported',
+  }));
+  const claims = reconcile(cases.slice(0, 4), {
+    claims: [
+      { id: 'invalid', verdict: 'unknown' },
+      { id: 'downgraded', verdict: 'supported', evidence: 'invented' },
+      { id: 'answered', verdict: 'supported', evidence: 'source' },
+    ],
+  }, 'source');
+  const rows = joinRegressions({ events: [{ slug: 'e', claims }] }, cases);
+  assert.deepEqual(rows.map((r) => r.got), ['missing', 'missing', 'not_supported', 'supported', 'missing']);
+  const score = agreement(rows);
+  assert.equal(score.compared, 2);
+  assert.equal(score.missing, 3);
+  assert.equal(score.exact_agreement, 0.5);
+  assert.equal(score.flag_recall, 0.5);
+  assert.deepEqual(score.disagreements.map((r) => r.key), ['answered']);
 });
 
 test('the label sheet survives a CSV round trip with commas, quotes and line breaks', () => {

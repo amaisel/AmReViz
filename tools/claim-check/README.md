@@ -52,6 +52,12 @@ worth keeping.
 
 ## Scoring
 
+Both scoring commands report missing answers separately and exclude them from
+agreement metrics. This includes unavailable sources and omitted or invalid
+model verdicts. The checker still flags unanswered claims for review. When a
+model supplies a verdict but its quote fails validation, the score uses the
+checker’s downgraded verdict.
+
 There is no record of a hand fact-check of these events to score against. The
 July pass that corrected the chronology (pull request #9) was done with Claude
 Code, and the December fixes likewise, so their answers are a model's answers.

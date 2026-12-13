@@ -31,6 +31,7 @@ export function agreement(rows) {
   return {
     compared: n,
     skipped: rows.length - n,
+    missing: rows.filter((r) => r.got === 'missing').length,
     exact_agreement: n ? exact / n : null,
     binary_agreement: n ? binary / n : null,
     kappa: cohenKappa(usable.map((r) => [r.expected, r.got])),
@@ -41,10 +42,26 @@ export function agreement(rows) {
   };
 }
 
+function scoredVerdicts(results) {
+  const got = new Map();
+  for (const ev of results.events) {
+    for (const c of ev.claims) {
+      // A missing answer has a conservative fallback for review only.
+      // Keep real verdicts, including those downgraded by the evidence check.
+      if (c.flag !== 'no_answer') got.set(`${ev.slug}#${c.id}`, c.verdict);
+    }
+  }
+  return got;
+}
+
+export function joinRegressions(results, cases) {
+  const got = scoredVerdicts(results);
+  return cases.map((c) => ({ key: c.id, expected: c.expected, got: got.get(`${c.event}#${c.id}`) ?? 'missing' }));
+}
+
 /** Joins a results file with labels keyed by event slug and claim id. */
 export function joinLabels(results, labels) {
-  const got = new Map();
-  for (const ev of results.events) for (const c of ev.claims) got.set(`${ev.slug}#${c.id}`, c.verdict);
+  const got = scoredVerdicts(results);
   return labels
     .filter((l) => l.label && l.label !== 'skip')
     .map((l) => ({ key: `${l.event}#${l.claim_id}`, expected: l.label, got: got.get(`${l.event}#${l.claim_id}`) ?? 'missing' }));
@@ -55,7 +72,7 @@ const pct = (x) => (x == null ? 'n/a' : `${(x * 100).toFixed(0)}%`);
 export function formatAgreement(title, a) {
   const lines = [
     `${title}`,
-    `  compared ${a.compared}${a.skipped ? ` (skipped ${a.skipped} without a usable verdict)` : ''}`,
+    `  compared ${a.compared}${a.skipped ? ` (skipped ${a.skipped}, ${a.missing} missing)` : ''}`,
     `  exact agreement ${pct(a.exact_agreement)}, supported-vs-flagged agreement ${pct(a.binary_agreement)}, kappa ${a.kappa == null ? 'n/a' : a.kappa.toFixed(2)}`,
     `  flags: caught ${pct(a.flag_recall)} of the claims the labels flag; ${pct(a.flag_precision)} of the checker's flags agree with a label`,
     '  confusion (rows = label, columns = checker):',
