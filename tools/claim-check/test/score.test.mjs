@@ -1,0 +1,67 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { events } from '../../../client/src/data/events.js';
+import { VERDICTS } from '../src/check.mjs';
+import { extractClaims } from '../src/claims.mjs';
+import { parseCsv, toCsv } from '../src/csv.mjs';
+import { agreement, cohenKappa, joinLabels } from '../src/score.mjs';
+
+test('agreement counts exact and supported-vs-flagged matches, and flag recall and precision', () => {
+  const a = agreement([
+    { key: '1', expected: 'supported', got: 'supported' },
+    { key: '2', expected: 'partly', got: 'not_supported' },
+    { key: '3', expected: 'not_supported', got: 'not_supported' },
+    { key: '4', expected: 'not_supported', got: 'supported' },
+    { key: '5', expected: 'supported', got: 'missing' },
+  ]);
+  assert.equal(a.compared, 4);
+  assert.equal(a.skipped, 1);
+  assert.equal(a.exact_agreement, 2 / 4);
+  assert.equal(a.binary_agreement, 3 / 4);
+  assert.equal(a.flag_recall, 2 / 3);
+  assert.equal(a.flag_precision, 2 / 2);
+  assert.equal(a.confusion.partly.not_supported, 1);
+  assert.deepEqual(a.disagreements.map((d) => d.key), ['2', '4']);
+});
+
+test('kappa is 1 for perfect agreement and 0 for agreement no better than chance', () => {
+  assert.equal(cohenKappa([['supported', 'supported'], ['partly', 'partly']]), 1);
+  const chance = cohenKappa([['supported', 'supported'], ['supported', 'partly'], ['partly', 'supported'], ['partly', 'partly']]);
+  assert.ok(Math.abs(chance) < 1e-9);
+});
+
+test('labels join results by event slug and claim id, leaving out blanks and skips', () => {
+  const results = { events: [{ slug: 'e', claims: [{ id: 'description.1', verdict: 'partly' }] }] };
+  const rows = joinLabels(results, [
+    { event: 'e', claim_id: 'description.1', label: 'partly' },
+    { event: 'e', claim_id: 'description.2', label: 'supported' },
+    { event: 'e', claim_id: 'date.1', label: '' },
+    { event: 'e', claim_id: 'fact.1', label: 'skip' },
+  ]);
+  assert.deepEqual(rows.map((r) => [r.expected, r.got]), [['partly', 'partly'], ['supported', 'missing']]);
+});
+
+test('the label sheet survives a CSV round trip with commas, quotes and line breaks', () => {
+  const rows = [{ a: 'one, two', b: 'say "hi"', c: 'line\nbreak' }, { a: '', b: 'x', c: '' }];
+  assert.deepEqual(parseCsv(toCsv(rows, ['a', 'b', 'c'])), rows);
+});
+
+test('regression cases name real events, use known verdicts and unique ids', () => {
+  const { cases } = JSON.parse(readFileSync(new URL('../cases/regressions.json', import.meta.url), 'utf8'));
+  const slugs = new Set(events.map((e) => e.slug));
+  assert.ok(cases.length >= 10);
+  assert.equal(new Set(cases.map((c) => c.id)).size, cases.length);
+  for (const c of cases) {
+    assert.ok(slugs.has(c.event), `${c.id}: no event ${c.event}`);
+    assert.ok(VERDICTS.includes(c.expected), `${c.id}: bad expected ${c.expected}`);
+    assert.ok(['before', 'current'].includes(c.version));
+    if (c.version === 'before') assert.match(c.changedIn, /^[0-9a-f]{7}$/);
+  }
+});
+
+test('the hand label template has one row per claim', () => {
+  const total = events.reduce((n, e) => n + extractClaims(e).length, 0);
+  const sheet = parseCsv(readFileSync(new URL('../labels/human.csv', import.meta.url), 'utf8'));
+  assert.equal(sheet.length, total);
+});

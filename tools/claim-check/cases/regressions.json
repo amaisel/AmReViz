@@ -1,0 +1,135 @@
+{
+  "about": "Claims the site used to make and later corrected, plus some current wording, each paired with what the cited page says about it. The 'before' text comes from git history (the commit is in changedIn). Each 'expected' verdict and 'sourceSays' quote come from reading the live cited page on 2026-12-13 through a web reader during this tool's development: they are reference labels written with a model's help, not a hand fact-check, and should be confirmed by a person before anyone quotes a score. 'expected' is about what the cited page supports, not about what is true: a claim can be wrong and still be what its source says.",
+  "cases": [
+    {
+      "id": "boston-evacuation-before",
+      "event": "british-evacuation-of-boston",
+      "version": "before",
+      "changedIn": "24e6695",
+      "claim": "General Howe evacuated some 9,000 troops and 1,000 Loyalists on 120 ships to Halifax.",
+      "expected": "partly",
+      "sourceSays": "the British evacuated a total of '11,000 people including 8,906 troops, 1,100 loyalists and 553 children.' / A vast array of ships—Abigail Adams counted as many as 170"
+    },
+    {
+      "id": "boston-evacuation-current",
+      "event": "british-evacuation-of-boston",
+      "version": "current",
+      "claim": "General Howe evacuated some 8,900 troops and 1,100 Loyalists aboard a fleet of well over a hundred ships.",
+      "expected": "supported",
+      "sourceSays": "8,906 troops, 1,100 loyalists and 553 children / Abigail Adams counted as many as 170"
+    },
+    {
+      "id": "valley-forge-deaths-before",
+      "event": "valley-forge-winter-encampment",
+      "version": "before",
+      "changedIn": "24e6695",
+      "claim": "Despite losing nearly 2,000 men to cold, disease, and starvation, the army emerged stronger.",
+      "expected": "partly",
+      "sourceSays": "During the encampment, nearly 2,000 men died of disease."
+    },
+    {
+      "id": "valley-forge-deaths-current",
+      "event": "valley-forge-winter-encampment",
+      "version": "current",
+      "claim": "Nearly 2,000 men died, most of disease rather than cold or hunger, and two-thirds of them during the warmer months of spring.",
+      "expected": "supported",
+      "sourceSays": "two-thirds of the men who perished died during the warmer months of March, April, and May"
+    },
+    {
+      "id": "ticonderoga-force-before",
+      "event": "capture-of-fort-ticonderoga",
+      "version": "before",
+      "changedIn": "24e6695",
+      "claim": "Ethan Allen, Benedict Arnold, and 83 Green Mountain Boys surprised the small British garrison at dawn and took the fort without a firefight.",
+      "expected": "partly",
+      "sourceSays": "their force includes about 100 of Ethan Allen’s Green Mountain Boys and 50 other men"
+    },
+    {
+      "id": "ticonderoga-force-current",
+      "event": "capture-of-fort-ticonderoga",
+      "version": "current",
+      "claim": "Ethan Allen and Benedict Arnold, co-commanding 83 men — Green Mountain Boys alongside Massachusetts and Connecticut volunteers — surprised the small British garrison at dawn and took the fort without a firefight.",
+      "expected": "partly",
+      "sourceSays": "about 100 of Ethan Allen’s Green Mountain Boys and 50 other men / recruited throughout Connecticut and Massachusetts"
+    },
+    {
+      "id": "chesapeake-ships-before",
+      "event": "battle-of-the-chesapeake",
+      "version": "before",
+      "changedIn": "24e6695",
+      "claim": "Ships of the line: 24 French / 19 British",
+      "expected": "partly",
+      "sourceSays": "his fleet of 37 ships, including 28 ships-of-the-line / left New York on August 31 with 19 ships-of-the-line"
+    },
+    {
+      "id": "chesapeake-reinforcement-current",
+      "event": "battle-of-the-chesapeake",
+      "version": "current",
+      "claim": "De Barras added eight more after the battle, giving the French 36 by the time Graves returned.",
+      "expected": "supported",
+      "sourceSays": "another French fleet of eight ships-of-the-line / now the French had 36 ships-of-the-line"
+    },
+    {
+      "id": "pensacola-surrender-day-before",
+      "event": "spanish-gulf-campaign-culminates-at-pensacola",
+      "version": "before",
+      "changedIn": "24e6695",
+      "claim": "The British at Pensacola surrendered on May 8, 1781.",
+      "expected": "partly",
+      "sourceSays": "After two months of fighting, the British finally surrendered in May 1781."
+    },
+    {
+      "id": "long-island-largest-before",
+      "event": "battle-of-long-island",
+      "version": "before",
+      "changedIn": "0a4aebf",
+      "claim": "The Battle of Long Island was the largest battle of the Revolutionary War.",
+      "expected": "supported",
+      "sourceSays": "George Washington's efforts to fortify New York City from a British attack led to the Revolutionary War's biggest battle."
+    },
+    {
+      "id": "monmouth-longest-before",
+      "event": "battle-of-monmouth",
+      "version": "before",
+      "changedIn": "0a4aebf",
+      "claim": "The Continental Army engaged retreating British forces in the longest single-day battle of the war.",
+      "expected": "not_supported",
+      "sourceSays": ""
+    },
+    {
+      "id": "monmouth-longest-current",
+      "event": "battle-of-monmouth",
+      "version": "current",
+      "claim": "The Continental Army engaged retreating British forces in one of the longest single-day battles of the war.",
+      "expected": "not_supported",
+      "sourceSays": ""
+    },
+    {
+      "id": "hancock-president-before",
+      "event": "second-continental-congress-convenes",
+      "version": "before",
+      "changedIn": "0a4aebf",
+      "claim": "John Hancock served as president of this Congress.",
+      "expected": "not_supported",
+      "sourceSays": ""
+    },
+    {
+      "id": "common-sense-sales-before",
+      "event": "publication-of-common-sense",
+      "version": "before",
+      "changedIn": "0a4aebf",
+      "claim": "It sold an estimated 100,000 copies within months and as many as 500,000 over the course of the war.",
+      "expected": "not_supported",
+      "sourceSays": ""
+    },
+    {
+      "id": "new-york-departures-before",
+      "event": "british-evacuation-of-new-york",
+      "version": "before",
+      "changedIn": "24e6695",
+      "claim": "Over 29,000 Loyalists and 3,000 formerly enslaved people left with the British fleet.",
+      "expected": "not_supported",
+      "sourceSays": ""
+    }
+  ]
+}

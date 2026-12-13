@@ -71,6 +71,12 @@ because neither side was one nationality.
 **[docs/DATA.md](docs/DATA.md)** sets out where each figure comes from and what
 it does and does not cover.
 
+[`tools/claim-check`](tools/claim-check) checks the sourcing mechanically: it
+splits each event into its 329 separate claims, asks a model whether the page
+the event cites supports each one, and requires a word-for-word quote from that
+page for every verdict. It runs against a hosted model through the `llm` CLI or
+a local one, and scores itself against cases with reference answers.
+
 ## Accessibility
 
 The app targets WCAG 2.2 AA and is tested against it rather than assumed to

@@ -1,0 +1,15 @@
+{
+  "name": "amreviz-claim-check",
+  "private": true,
+  "type": "module",
+  "description": "Checks each event's claims against the source it cites, using a pluggable model backend.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "fetch": "node src/cli.mjs fetch",
+    "check": "node src/cli.mjs check",
+    "regressions": "node src/cli.mjs regressions",
+    "score": "node src/cli.mjs score",
+    "report": "node src/cli.mjs report"
+  }
+}
