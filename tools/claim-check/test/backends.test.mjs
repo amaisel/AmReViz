@@ -84,3 +84,38 @@ test('baseline runs end to end over a real event record', async () => {
 test('unknown backends are refused by name', () => {
   assert.throws(() => createBackend({ backend: 'openai' }), /unknown backend/);
 });
+
+test('llm exiting before it reads its input is reported, not a crash', async () => {
+  const impl = () => {
+    const child = new EventEmitter();
+    child.stdout = new PassThrough();
+    child.stderr = new PassThrough();
+    child.stdin = new PassThrough();
+    child.stdin.end = () => {
+      setImmediate(() => child.stdin.emit('error', Object.assign(new Error('write EPIPE'), { code: 'EPIPE' })));
+      setImmediate(() => child.emit('close', 2));
+    };
+    child.kill = () => {};
+    return child;
+  };
+  await assert.rejects(llmBackend({ model: 'nope', spawnImpl: impl }).complete({ system: '', user: 'x'.repeat(10) }), /exited 2/);
+});
+
+test('local backend sends only a key set for this tool', async () => {
+  const headers = [];
+  const fetchImpl = async (url, init) => {
+    headers.push(init.headers);
+    return new Response(JSON.stringify({ choices: [{ message: { content: 'ok' } }] }));
+  };
+  const saved = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = 'sk-general';
+  try {
+    await localBackend({ model: 'm', apiKey: undefined, fetchImpl }).complete({ system: 'S', user: 'U' });
+    await localBackend({ model: 'm', apiKey: 'tool-key', fetchImpl }).complete({ system: 'S', user: 'U' });
+  } finally {
+    if (saved === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = saved;
+  }
+  assert.equal(headers[0].authorization, undefined);
+  assert.equal(headers[1].authorization, 'Bearer tool-key');
+});

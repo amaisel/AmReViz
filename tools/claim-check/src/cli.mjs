@@ -10,6 +10,7 @@ import { checkEvent, tally } from './check.mjs';
 import { extractClaims } from './claims.mjs';
 import { parseCsv, toCsv } from './csv.mjs';
 import { agreement, formatAgreement, joinLabels, joinRegressions } from './score.mjs';
+import { parseArgs } from './args.mjs';
 import { SourceFetcher } from './source.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,22 +56,6 @@ Options
   --delay-ms N                   gap between requests to one host (default 3000)
 `;
 
-function parseArgs(argv) {
-  const [command = 'help', ...rest] = argv;
-  const opts = { command };
-  for (let i = 0; i < rest.length; i++) {
-    const a = rest[i];
-    if (!a.startsWith('--')) throw new Error(`unexpected argument ${a}`);
-    const key = a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-    const next = rest[i + 1];
-    if (next === undefined || next.startsWith('--')) opts[key] = true;
-    else {
-      opts[key] = next;
-      i++;
-    }
-  }
-  return opts;
-}
 
 function pickEvents(only) {
   if (!only) return allEvents;
@@ -227,7 +212,8 @@ async function cmdReport(opts) {
   if (flagged.length) {
     lines.push('', '## Claims the source does not fully support', '');
     for (const { ev, c } of flagged) {
-      const quote = c.evidence ? ` Source: "${c.evidence}"` : '';
+      // Print a quote only when it was found on the page; otherwise it may be the model's own words.
+      const quote = c.evidence && c.evidence_found !== false ? ` Source: "${c.evidence}"` : '';
       const why = c.flag === 'evidence_not_in_source' ? ' (the quoted evidence was not found on the page)' : '';
       lines.push(`- **${ev.title}** [${c.id}] ${c.verdict.replace('_', ' ')}${c.conflict ? ', conflicts' : ''}${why}: ${c.text}  ${c.note}${quote}`);
     }

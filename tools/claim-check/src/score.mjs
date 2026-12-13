@@ -59,10 +59,16 @@ export function joinRegressions(results, cases) {
   return cases.map((c) => ({ key: c.id, expected: c.expected, got: got.get(`${c.event}#${c.id}`) ?? 'missing' }));
 }
 
+/** "Not supported", " Partly " and "SUPPORTED" become the verdict names. */
+export function normalizeLabel(label) {
+  return String(label ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+}
+
 /** Joins a results file with labels keyed by event slug and claim id. */
 export function joinLabels(results, labels) {
   const got = scoredVerdicts(results);
   return labels
+    .map((l) => ({ ...l, label: normalizeLabel(l.label) }))
     .filter((l) => l.label && l.label !== 'skip')
     .map((l) => ({ key: `${l.event}#${l.claim_id}`, expected: l.label, got: got.get(`${l.event}#${l.claim_id}`) ?? 'missing' }));
 }

@@ -147,8 +147,15 @@ export async function checkEvent(event, claims, source, backend, { maxChars = 12
   let lastError;
   for (let attempt = 0; attempt < 2 && !reply; attempt++) {
     const prompt = attempt === 0 ? user : `${user}\n\nYour previous reply could not be parsed (${lastError}). Reply with only the JSON object.`;
+    let raw;
     try {
-      reply = parseModelJson(await backend.complete({ system: SYSTEM_PROMPT, user: prompt, context }));
+      raw = await backend.complete({ system: SYSTEM_PROMPT, user: prompt, context });
+    } catch (err) {
+      // The backend itself failed (timeout, missing binary, HTTP error): retrying won't help.
+      return { ...base, verdict: 'model_error', model_error: String(err?.message ?? err), claims: [] };
+    }
+    try {
+      reply = parseModelJson(raw);
     } catch (err) {
       lastError = String(err?.message ?? err);
     }

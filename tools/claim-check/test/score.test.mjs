@@ -38,8 +38,10 @@ test('labels join results by event slug and claim id, leaving out blanks and ski
     { event: 'e', claim_id: 'description.2', label: 'supported' },
     { event: 'e', claim_id: 'date.1', label: '' },
     { event: 'e', claim_id: 'fact.1', label: 'skip' },
+    { event: 'e', claim_id: 'fact.2', label: ' Not supported ' },
+    { event: 'e', claim_id: 'fact.3', label: 'SKIP' },
   ]);
-  assert.deepEqual(rows.map((r) => [r.expected, r.got]), [['partly', 'partly'], ['supported', 'missing']]);
+  assert.deepEqual(rows.map((r) => [r.expected, r.got]), [['partly', 'partly'], ['supported', 'missing'], ['not_supported', 'missing']]);
 });
 
 test('a missing answer earns no credit even when the human label is not_supported', () => {

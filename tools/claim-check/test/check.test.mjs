@@ -110,3 +110,11 @@ test('an unavailable source is reported as such and the model is not called', as
   assert.equal(r.source_error, 'HTTP 403');
   assert.equal(backend.calls.length, 0);
 });
+
+test('a backend failure is not retried as a parse error', async () => {
+  const failing = scriptedBackend([new Error('llm timed out after 300s'), 'never used']);
+  const r = await checkEvent(EVENT, claims, source, failing);
+  assert.equal(r.verdict, 'model_error');
+  assert.match(r.model_error, /timed out/);
+  assert.equal(failing.calls.length, 1);
+});

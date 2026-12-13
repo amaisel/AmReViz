@@ -76,7 +76,9 @@ export function robotsAllows(robotsTxt, path) {
   for (const rule of group.rules) {
     if (!rule.path) continue;
     const re = new RegExp('^' + rule.path.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$'));
-    if (re.test(path) && rule.path.length > best.len) best = { allow: rule.allow, len: rule.path.length };
+    if (!re.test(path)) continue;
+    // Longest match wins; on a tie, Allow wins (RFC 9309).
+    if (rule.path.length > best.len || (rule.path.length === best.len && rule.allow)) best = { allow: rule.allow, len: rule.path.length };
   }
   return best.allow;
 }
@@ -137,18 +139,21 @@ export class SourceFetcher {
   /** @returns {Promise<{url: string, ok: boolean, status?: number, text?: string, error?: string, fetchedAt: string, cached: boolean}>} */
   async get(url) {
     const path = this.cachePath(url);
-    if (!this.refresh) {
-      try {
-        const hit = JSON.parse(await readFile(path, 'utf8'));
-        if (hit.ok) return { ...hit, cached: true };
-      } catch {
-        // not cached yet
-      }
+    let hit = null;
+    try {
+      hit = JSON.parse(await readFile(path, 'utf8'));
+    } catch {
+      // not cached yet
     }
-    if (this.offline) return { url, ok: false, error: 'not cached (--offline)', fetchedAt: new Date().toISOString(), cached: false };
+    if (hit?.ok && !this.refresh) return { ...hit, cached: true };
+    // Offline, a cached failure (a 404, say) is more useful than "not cached".
+    if (this.offline) return hit ? { ...hit, cached: true } : { url, ok: false, error: 'not cached (--offline)', fetchedAt: new Date().toISOString(), cached: false };
     const result = await this.download(url);
-    await mkdir(this.cacheDir, { recursive: true });
-    await writeFile(path, JSON.stringify(result));
+    // Never let a failed refetch replace a good copy.
+    if (result.ok || !hit?.ok) {
+      await mkdir(this.cacheDir, { recursive: true });
+      await writeFile(path, JSON.stringify(result));
+    }
     return { ...result, cached: false };
   }
 

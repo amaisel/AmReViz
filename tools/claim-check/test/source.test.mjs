@@ -22,6 +22,7 @@ test('robots.txt rules: longest match wins, missing file allows', () => {
   assert.equal(robotsAllows(robots, '/private/x'), false);
   assert.equal(robotsAllows(robots, '/private/ok/page'), true);
   assert.equal(robotsAllows('', '/anything'), true);
+  assert.equal(robotsAllows('User-agent: *\nDisallow: /a\nAllow: /a\n', '/a/b'), true);
 });
 
 function fakeFetch(routes) {
@@ -97,4 +98,22 @@ test('an error page served with HTTP 200 counts as unavailable', async () => {
   assert.match(res.error, /not found/);
   assert.equal(looksLikeNotFound(PAGE_HTML, htmlToText(PAGE_HTML)), false);
   assert.equal(looksLikeNotFound('<title>History</title>', 'The page you requested cannot be found.'), true);
+});
+
+test('a failed refetch keeps the good cached copy, and offline shows a cached failure', async () => {
+  let up = true;
+  const { f, dir } = await fetcher({
+    'https://example.org/page': () => (up ? { body: PAGE_HTML } : { status: 404 }),
+    'https://example.org/gone': { status: 404 },
+  });
+  assert.equal((await f.get('https://example.org/page')).ok, true);
+  await f.get('https://example.org/gone');
+  up = false;
+  const refresh = new SourceFetcher({ cacheDir: dir, fetchImpl: async () => new Response('', { status: 404 }), minIntervalMs: 0, refresh: true });
+  assert.equal((await refresh.get('https://example.org/page')).ok, false);
+  const offline = new SourceFetcher({ cacheDir: dir, offline: true });
+  assert.equal((await offline.get('https://example.org/page')).ok, true);
+  const gone = await offline.get('https://example.org/gone');
+  assert.equal(gone.ok, false);
+  assert.equal(gone.status, 404);
 });

@@ -28,8 +28,11 @@ can say something the site later decided to soften.
 | `local` | an OpenAI-compatible server on this machine: `mlx_lm.server` (default `http://localhost:8080/v1`) or Ollama (`--base-url http://localhost:11434/v1`) | free |
 | `baseline` | no model: a claim passes when one sentence on the page holds all its numbers and most of its words | free |
 
-`local` refuses a server off this machine unless `--allow-remote` is passed. The
-tests use a scripted backend and make no network calls.
+`local` refuses a server off this machine unless `--allow-remote` is passed. If
+the server wants a key, set `CLAIM_CHECK_API_KEY`; the tool never sends a general
+`OPENAI_API_KEY`. Error pages that come back with HTTP 200 (such as a "page not
+found" page) count as unavailable sources, and a failed `--refresh` keeps the
+copy already cached. The tests use a scripted backend and make no network calls.
 
 ## Running it on agent-vm
 

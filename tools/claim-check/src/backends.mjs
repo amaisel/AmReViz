@@ -32,6 +32,9 @@ export function llmBackend({ model, extraArgs = [], bin = 'llm', timeoutMs = 300
           if (code === 0) resolve(out);
           else reject(new Error(`llm exited ${code}: ${err.trim().split('\n').slice(-3).join(' ')}`));
         });
+        // If llm exits before reading its input, the write fails with EPIPE; the
+        // close handler above reports the exit, so the write error is not fatal.
+        child.stdin.on('error', () => {});
         child.stdin.end(user);
       });
     },
@@ -40,7 +43,7 @@ export function llmBackend({ model, extraArgs = [], bin = 'llm', timeoutMs = 300
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 
-export function localBackend({ model, baseUrl = 'http://localhost:8080/v1', allowRemote = false, fetchImpl = fetch, timeoutMs = 600000 }) {
+export function localBackend({ model, baseUrl = 'http://localhost:8080/v1', allowRemote = false, apiKey = process.env.CLAIM_CHECK_API_KEY, fetchImpl = fetch, timeoutMs = 600000 }) {
   const url = new URL(baseUrl);
   if (!allowRemote && !LOCAL_HOSTS.has(url.hostname)) {
     throw new Error(`--base-url ${url.host} is not on this machine; pass --allow-remote if you mean to send source text there`);
@@ -52,7 +55,8 @@ export function localBackend({ model, baseUrl = 'http://localhost:8080/v1', allo
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          ...(process.env.OPENAI_API_KEY ? { authorization: `Bearer ${process.env.OPENAI_API_KEY}` } : {}),
+          // Only a key set for this tool; never a general OPENAI_API_KEY.
+          ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
         },
         body: JSON.stringify({
           model,
