@@ -438,7 +438,7 @@ export const events = [
     "outcome": "british",
     "campaign": "New York & New Jersey",
     "description": "One of the largest battles of the Revolutionary War, with some 30,000 troops engaged. British forces outflanked Washington's army, inflicting some 2,000 casualties, including over 1,000 captured. The Maryland 400 made a heroic stand at Gowanus Creek. Washington masterfully evacuated his entire army across the East River under cover of fog.",
-    "significance": "Largest battle of the war; British captured New York City for seven years, but Washington's army survived to fight on.",
+    "significance": "The defeat opened the way for Britain to occupy New York City for seven years. The retreat preserved Washington's army.",
     "source": {
       "label": "American Battlefield Trust — Brooklyn",
       "url": "https://www.battlefields.org/learn/revolutionary-war/battles/brooklyn"
@@ -865,7 +865,7 @@ export const events = [
     "outcome": "indecisive",
     "campaign": "Philadelphia",
     "description": "In extreme heat, the Continental Army engaged retreating British forces in one of the longest single-day battles of the war. Washington rallied his troops after General Charles Lee ordered a retreat. Legend holds that 'Molly Pitcher' manned a cannon after her husband fell.",
-    "significance": "Proved Valley Forge training had transformed the Continental Army; last major battle in the North.",
+    "significance": "The army put its Valley Forge training to the test and held its ground. The British continued their retreat to New York.",
     "outcomeLabel": "Inconclusive",
     "source": {
       "label": "American Battlefield Trust — Monmouth",
