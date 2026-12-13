@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { htmlToText, robotsAllows, SourceFetcher, USER_AGENT } from '../src/source.mjs';
+import { htmlToText, looksLikeNotFound, robotsAllows, SourceFetcher, USER_AGENT } from '../src/source.mjs';
 import { PAGE_HTML } from './helpers.mjs';
 
 test('page text keeps the article and drops scripts, navigation and footers', () => {
@@ -87,4 +87,14 @@ test('offline mode reads the cache and never touches the network or writes', asy
   assert.equal(r.ok, false);
   assert.equal(fake.calls.length, 0);
   assert.deepEqual(await readdir(dir), []);
+});
+
+test('an error page served with HTTP 200 counts as unavailable', async () => {
+  const soft404 = `<html><head><title>Page Not Found | Example</title></head><body><nav>${'Menu link. '.repeat(40)}</nav><main><h1>Requested Page Not Found (404)</h1><p>${'Try the search box or the site map to find what you were looking for. '.repeat(4)}</p></main></body></html>`;
+  const { f } = await fetcher({ 'https://example.org/moved': { body: soft404 } });
+  const res = await f.get('https://example.org/moved');
+  assert.equal(res.ok, false);
+  assert.match(res.error, /not found/);
+  assert.equal(looksLikeNotFound(PAGE_HTML, htmlToText(PAGE_HTML)), false);
+  assert.equal(looksLikeNotFound('<title>History</title>', 'The page you requested cannot be found.'), true);
 });

@@ -36,6 +36,9 @@ const HELP = `amreviz claim checker
   node src/cli.mjs score --results results/<file>.json --labels labels/human.csv
       Agreement between a run and hand labels (supported, partly, not_supported; blank or skip to leave out).
 
+  node src/cli.mjs score --results results/<regressions file>.json
+      Rescore a saved regressions run against cases/regressions.json, with no model calls.
+
   node src/cli.mjs report --results results/<file>.json
       Per-event table in Markdown.
 
@@ -189,8 +192,15 @@ async function loadLabels(path) {
 }
 
 async function cmdScore(opts) {
-  if (!opts.results || !opts.labels) throw new Error('score needs --results and --labels');
+  if (!opts.results) throw new Error('score needs --results');
   const results = JSON.parse(await readFile(opts.results, 'utf8'));
+  if (!opts.labels) {
+    if (results.kind !== 'regressions') throw new Error('score needs --labels unless --results is a regressions run');
+    // Rescore a saved regressions run against the current cases and scorer.
+    const { cases } = JSON.parse(await readFile(join(ROOT, 'cases', 'regressions.json'), 'utf8'));
+    console.log(formatAgreement(`Regression cases (${results.backend}, rescored)`, agreement(joinRegressions(results, cases))));
+    return;
+  }
   const labels = await loadLabels(opts.labels);
   const rows = joinLabels(results, labels);
   if (rows.length === 0) {

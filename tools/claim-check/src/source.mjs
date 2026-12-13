@@ -27,6 +27,18 @@ export function decodeEntities(s) {
 const BLOCK = /<\/?(p|div|section|article|li|ul|ol|h[1-6]|tr|td|th|table|br|blockquote|dd|dt|figcaption|header|footer)\b[^>]*>/gi;
 
 /** Plain text of an HTML page, one paragraph per line, page chrome removed where it is marked up as such. */
+const NOT_FOUND = /\b(page|file|content)\s+(was\s+)?not\s+found\b|\b404\b|page (you requested )?(cannot|can't|could not) be found|no longer (exists|available)/i;
+
+/**
+ * Some sites answer a missing page with HTTP 200 and an error page. Treat it as
+ * unavailable when the title says so, or when a short page says so.
+ */
+export function looksLikeNotFound(html, text) {
+  const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '';
+  if (NOT_FOUND.test(title)) return true;
+  return text.length < 1500 && NOT_FOUND.test(text);
+}
+
 export function htmlToText(html) {
   let s = html
     .replace(/<!--[\s\S]*?-->/g, ' ')
@@ -154,7 +166,9 @@ export class SourceFetcher {
           continue;
         }
         if (!res.ok) return { url, ok: false, status: res.status, error: `HTTP ${res.status}`, fetchedAt };
-        const text = htmlToText(await res.text());
+        const html = await res.text();
+        const text = htmlToText(html);
+        if (looksLikeNotFound(html, text)) return { url, ok: false, status: res.status, error: 'page says it was not found', fetchedAt };
         if (text.length < 200) return { url, ok: false, status: res.status, error: 'page has almost no text', fetchedAt };
         return { url, ok: true, status: res.status, text, fetchedAt };
       }
