@@ -15,7 +15,8 @@ For each claim give one verdict:
 - "not_supported": the source does not state the claim, or says something different.
 
 Set "conflict" to true only when the source states something that contradicts the claim, not when it is merely silent.
-"evidence" must be copied word for word from the source, at most 300 characters, and must be the passage your verdict rests on. Use "" when the source says nothing relevant.
+"evidence" must be copied word for word from the source, at most 300 characters, and must be the passage your verdict rests on. Use "" when the source says nothing relevant. If you leave out words inside the quote, mark each gap with "..."; every piece between the gaps must still be word for word, or the quote is rejected.
+Words the source quotes from a period letter, diary, speech or document are that writer's words, not the source's own statement. Do not treat a period writer's phrasing (for example "ten tedious months") as the source stating a figure, and do not set "conflict" from such a quote alone.
 "note" is one short sentence saying what matches or what differs.
 
 Reply with only this JSON object, no prose and no code fence:
