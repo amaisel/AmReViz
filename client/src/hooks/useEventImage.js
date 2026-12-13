@@ -17,7 +17,8 @@ function bundledCredit(image, wiki) {
   const entry = manifest[image?.split('/').pop()];
   const href = commonsPage(entry?.source)
     ?? (wiki ? `https://en.wikipedia.org/wiki/${wiki}` : null);
-  return href ? { href, label: entry?.source ? 'Wikimedia Commons' : 'Wikipedia' } : null;
+  const detail = [entry?.credit, entry?.rights].filter(Boolean).join(' · ');
+  return href ? { href, label: entry?.source ? 'Wikimedia Commons' : 'Wikipedia', detail } : null;
 }
 
 // Module-level cache so each event's image is resolved once per session
@@ -29,8 +30,7 @@ const resolved = new Map();
  * 1. Prefer the locally bundled file (public/events/…, populated by
  *    `npm run fetch:images`).
  * 2. If it's missing, resolve the event's Wikipedia article lead image
- *    in the browser (public-domain paintings/engravings for these
- *    18th-century subjects) and hotlink it.
+ *    in the browser. Do not apply the bundled file’s credit to that image.
  * 3. If both fail, returns null and the card renders without an image.
  *
  * Returns { src, credit } — credit is { href, label }: the image's Wikimedia

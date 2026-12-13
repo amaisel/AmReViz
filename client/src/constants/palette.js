@@ -141,4 +141,6 @@ export const outcomeTheme = (outcome, darkMode) =>
 
 export const typeLabel = (type) => EVENT_TYPES[type]?.label ?? '';
 
-export const outcomeLabel = (outcome) => OUTCOMES[outcome]?.label ?? '';
+// A specific result (e.g. a French naval victory) takes precedence over
+// the broad colour category everywhere the outcome appears.
+export const outcomeLabel = (event) => event.outcomeLabel || OUTCOMES[event.outcome]?.label || '';

@@ -4,7 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { landAreas, lakes, rivers, europeLand } from '../data/geo/baseMap';
 import { MOBILE_SHEET_PEEK_MAX, MOBILE_SHEET_PEEK_RATIO } from '../constants/layout';
-import { SIDES } from '../constants/palette';
+import { SIDES, outcomeLabel } from '../constants/palette';
 import useReducedMotion from '../hooks/useReducedMotion';
 
 // One renderer per pane, not one for the whole chart.
@@ -81,32 +81,24 @@ const getSymbolSvg = (type, color) => {
   }
 };
 
-// Which side an event belongs to is drawn on the map as a fill colour and
-// nothing else. Navy against crimson survives most colour vision, but it sits
-// at 64 in RGB distance under protanopia, and a reader using a screen reader
-// has no access to it at all. Saying it in the marker's accessible name costs
-// nothing and removes the dependence on colour outright. Only a battle has a
-// winner or a field someone held; a treaty or an act of Parliament just has
-// a side.
-const SIDE_NAMES = { american: 'American', british: 'British' };
-const VICTORY_LABELS = {
-  american: 'American victory',
-  british: 'British victory',
-  allied: 'Franco-American victory',
-};
-const HELD_THE_FIELD = { american: 'Americans', british: 'the British' };
+// A marker colour groups events into two camps. It cannot identify the
+// victor at sea, or tell us who held the field after an inconclusive battle.
+const SIDE_NAMES = { american: 'American side', british: 'British side' };
 
-const sideLabel = ({ type, side, outcome }) => {
-  if (!SIDE_NAMES[side]) return '';
-  if (type === 'battle') {
-    if (VICTORY_LABELS[outcome]) return VICTORY_LABELS[outcome];
-    if (outcome === 'indecisive') return `indecisive; ${HELD_THE_FIELD[side]} held the field`;
-  }
-  return `${SIDE_NAMES[side]} side`;
+const sideLabel = (event) => {
+  const side = event.sideLabel || SIDE_NAMES[event.side];
+  const result = outcomeLabel(event);
+  if (event.outcome === 'indecisive') return [result, side].filter(Boolean).join(', ');
+  return result || side;
 };
 
 const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => {
   const { type, side } = event;
+  const label = [
+    event.title,
+    event.date && new Date(event.date).getUTCFullYear(),
+    sideLabel(event),
+  ].filter(Boolean).join(', ');
 
   // Depth-of-field: markers far from active shrink and fade
   const depthScale = isActive ? 1 : (0.65 + 0.35 * proximity);
@@ -154,7 +146,7 @@ const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => 
         <div
           role="button"
           tabindex="0"
-          aria-label="${event.title}${event.date ? `, ${new Date(event.date).getUTCFullYear()}` : ''}${sideLabel(event) ? `, ${sideLabel(event)}` : ''}"
+          aria-label="${label.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"
           style="
           width: ${size}px;
           height: ${size}px;

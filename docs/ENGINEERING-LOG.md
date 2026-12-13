@@ -26,7 +26,7 @@ cd client
 npm run dev            # vite, port 5173
 npm run lint           # eslint, must be clean
 npm run build          # must be clean
-npm test               # 202 tests; boots its own server on 5174
+npm test               # runs the suite with its own server on 5174
 npm run walkthrough    # the end-to-end walk, on its own (~1 min)
 ```
 

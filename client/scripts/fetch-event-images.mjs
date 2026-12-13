@@ -1,11 +1,12 @@
 /**
- * Downloads a public-domain lead image for each event from Wikipedia /
+ * Downloads the lead image for each event from Wikipedia /
  * Wikimedia Commons into public/events/, so the app serves them locally
  * instead of hotlinking. Run once (and re-run after adding events):
  *
  *   npm run fetch:images
  *
- * Writes src/data/eventImages.json with the source file and attribution
+ * Review the Commons rights and add credit and rights fields manually
+ * for new images. Writes src/data/eventImages.json with the source URL
  * for every image. Events whose image can't be resolved are reported and
  * fall back to in-browser resolution at runtime.
  */
@@ -54,10 +55,13 @@ for (const event of events) {
     continue;
   }
   try {
-    const summary = await fetchJson(
+    // A missing local copy must be restored from the reviewed source.
+    // The current article thumbnail may be an entirely different work.
+    const existing = manifest[fileName];
+    const summary = existing?.source ? null : await fetchJson(
       `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(event.wiki)}`
     );
-    const original = summary.originalimage?.source;
+    const original = existing?.source ?? summary?.originalimage?.source;
     if (!original) throw new Error('article has no lead image');
 
     if (!existsSync(dest)) {
@@ -72,6 +76,7 @@ for (const event of events) {
     }
 
     manifest[fileName] = {
+      ...existing,
       event: event.title,
       article: `https://en.wikipedia.org/wiki/${event.wiki}`,
       source: original,
