@@ -68,7 +68,9 @@ Two things stand in until hand labels exist:
   current wording. The answers record what the cited page said on 2026-12-13,
   with the passage quoted. They were read through a web reader while building
   this, so treat them as provisional until a person confirms them.
-  `node src/cli.mjs regressions` runs them and prints agreement.
+  `node src/cli.mjs regressions` runs them and prints agreement, and
+  `node src/cli.mjs score --results <regressions file>` rescores a saved run
+  without calling a model.
 - **`labels/human.csv`**: every claim, one row each, with an empty `label`
   column. Fill it with `supported`, `partly` or `not_supported` (or `skip`),
   in a spreadsheet if easier, then:
@@ -80,3 +82,19 @@ Two things stand in until hand labels exist:
   It prints exact agreement, supported-versus-flagged agreement, Cohen's kappa,
   how many of the labelled problems the checker caught, and every disagreement.
   Rows left blank are ignored, so a partial sheet scores what it covers.
+
+## Results so far
+
+`runs/2026-12-13-terra/` holds the first real run, GPT-6.1 Terra through `llm`
+on agent-vm:
+
+- **Regression cases**: 73% exact agreement, kappa 0.58, and every claim the
+  reference answers flag was flagged. One reference answer was wrong: the
+  Chesapeake reinforcement claim was labelled supported, but the cited page puts
+  De Barras's arrival during the battle. With that label corrected, the same run
+  scores 80% exact, kappa 0.67. The other three disagreements are Terra calling
+  the Monmouth and New York claims partly where the label says not supported.
+- **Full check**: 325 claims from 46 events (the First Continental Congress page
+  returns 404): 143 supported, 110 partly, 72 not supported, 8 contradicted by
+  the page. `triage.md` ranks what to look at; most of the 72 come from events
+  whose cited page barely covers them.

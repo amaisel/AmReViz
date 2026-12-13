@@ -66,8 +66,9 @@
       "event": "battle-of-the-chesapeake",
       "version": "current",
       "claim": "De Barras added eight more after the battle, giving the French 36 by the time Graves returned.",
-      "expected": "supported",
-      "sourceSays": "another French fleet of eight ships-of-the-line / now the French had 36 ships-of-the-line"
+      "expected": "partly",
+      "sourceSays": "another French fleet of eight ships-of-the-line / De Barras' fleet had arrived in the bay during the battle, and now the French had 36 ships-of-the-line",
+      "labelNote": "Was 'supported' until 2026-12-13. The cited page puts De Barras's arrival during the battle, not after it, so the timing is not supported. Changed after the Terra run pointed it out."
     },
     {
       "id": "pensacola-surrender-day-before",
