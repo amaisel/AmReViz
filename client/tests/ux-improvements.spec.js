@@ -892,3 +892,39 @@ test.describe('Map markers stay clickable', () => {
     ).toBe('none');
   });
 });
+
+test.describe('Counting figures', () => {
+  // The data view's headline figures count up from zero. Under reduced motion
+  // they should simply be there, and whatever reads the page before they
+  // scroll into view (a screen reader's virtual cursor, find-in-page) should
+  // get the real figure, not "0".
+  const textsOver = (page, selector, ms) => page.evaluate(async ([sel, wait]) => {
+    const seen = new Set();
+    const end = performance.now() + wait;
+    while (performance.now() < end) {
+      document.querySelectorAll(sel).forEach((el) => seen.add(el.textContent));
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    return [...seen];
+  }, [selector, ms]);
+
+  test('under reduced motion the figures do not count up', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
+    const first = page.locator('.insight-card .insight-value').first();
+    await expect(first).toBeVisible();
+    const seen = await textsOver(page, '.insight-card:first-of-type .insight-value', 1200);
+    expect(seen.length, `figures shown: ${seen.join(' | ')}`).toBe(1);
+    expect(seen[0]).not.toMatch(/^0$/);
+  });
+
+  test('a figure that has not scrolled into view still reads as the real number', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.insight-card .insight-value').first()).toBeVisible();
+    const values = page.locator('.comparison-value');
+    await expect(values.first()).toBeAttached();
+    const texts = await values.evaluateAll((els) => els.map((el) => el.textContent));
+    expect(texts.filter((t) => /^\s*0\s*$/.test(t))).toEqual([]);
+  });
+});

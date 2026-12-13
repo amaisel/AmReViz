@@ -49,7 +49,7 @@ above, the Battle of Long Island card in a bottom sheet below" width="320">
 ## Why I built this
 
 I wanted to see how much a static site could carry when the history is told
-through place and every number is sourced, in the run-up to the Revolution's
+through place and every event is sourced, in the run-up to the Revolution's
 250th anniversary. The parts that took the most work are the ones a quick demo
 skips: tracing each figure to a public source, saying what it does not cover,
 and making the map and charts usable from a keyboard or a screen reader.
@@ -74,7 +74,9 @@ it does and does not cover.
 ## Accessibility
 
 The app targets WCAG 2.2 AA and is tested against it rather than assumed to
-meet it: axe runs over every view in both themes at both widths, and a sweep
+meet it, though no automated suite can show full conformance: axe (with its
+WCAG 2.2 target-size rule on) runs over every view in both themes at both
+widths, and a sweep
 measures the contrast of every rendered text node, since axe skips anything
 over a gradient or drawn by the charting library — which is exactly where the
 failures were.
@@ -83,7 +85,7 @@ It is fully keyboard operable, honours `prefers-reduced-motion` down to the
 map's flights between events, announces each step to screen readers, gives
 every chart a data table, and carries no meaning in colour alone: event types
 have distinct symbols, chart series have stroke patterns, and a marker's
-accessible name says which side held the place.
+accessible name includes the event’s side or the battle’s outcome.
 
 **[docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)** records what is committed
 to, how it is verified, and what is still open.
@@ -99,7 +101,7 @@ npm run dev        # http://localhost:5173
 ```bash
 npm run lint       # eslint, must be clean
 npm run build      # must be clean
-npm test           # 193 tests; boots its own server on 5174
+npm test           # runs the suite with its own server on 5174
 npm run walkthrough   # the end-to-end walk through the whole app
 ```
 
@@ -139,16 +141,17 @@ client/
 
 Two files are worth knowing about before changing anything visual.
 `src/constants/palette.js` is the single source of truth for colour, and each
-entry records the contrast ratio it was chosen for. `ROADMAP.md` is a running
-account of what has been measured, what was tried and reverted, and why — read
-it before re-litigating a decision.
+entry records the contrast ratio it was chosen for.
+[`docs/ENGINEERING-LOG.md`](docs/ENGINEERING-LOG.md) is a running account of
+what has been measured, what was tried and reverted, and why — read it before
+re-litigating a decision.
 
 ## Reuse
 
 The source material is drawn from US federal government publications and
 public-history organisations; follow the link on each event or chart for the
 provenance of a specific figure. Event images come from Wikimedia Commons and
-each links to its Commons file page, which states its author and licence; those
-images keep the terms set there, not this repository's licence.
+each links to its Commons file page. The [image manifest](client/src/data/eventImages.json)
+records individual credits and rights for the bundled files.
 
 The code is MIT licensed — see [LICENSE](LICENSE).

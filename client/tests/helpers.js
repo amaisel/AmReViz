@@ -154,7 +154,9 @@ export async function quietFirstVisit(page) {
 
 /** Serious/critical axe violations, formatted for a readable assertion message. */
 export async function seriousA11yViolations(page) {
-  const { violations } = await new AxeBuilder({ page }).analyze();
+  const { violations } = await new AxeBuilder({ page })
+    .options({ rules: { 'target-size': { enabled: true } } })
+    .analyze();
   return violations
     .filter(({ impact }) => impact === 'serious' || impact === 'critical')
     .map(({ id, impact, nodes }) => `${id} (${impact}) on ${nodes[0].target.join(' ')}`);

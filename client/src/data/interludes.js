@@ -39,6 +39,6 @@ export const interludes = [
     takeaway:
       'Six years of battle, tallied. The war swept from New England through the Mid-Atlantic to the decisive Southern theater, ending with Cornwallis trapped at Yorktown.',
     chart: 'fullLedger',
-    yearCutoff: 1783,
+    yearCutoff: 1781,
   },
 ];

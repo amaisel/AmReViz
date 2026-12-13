@@ -24,11 +24,25 @@ figures, while no Military event carries either. Valley Forge, the Sullivan–
 Clinton campaign, the two evacuations and the Spanish Gulf campaign are army
 activity spread over weeks or months with no single engagement to count.
 
-23 of the 47 carry force and casualty estimates. 18 carry a period image, each
+23 of the 47 carry force and casualty estimates. 18 carry an illustration or document, each
 linked to its Wikimedia Commons file page. Five happen in Europe — the Proclamation of
 Rebellion, Franklin's arrival at Passy, the Treaty of Alliance, the Commons
 vote against the war, and the Treaty of Paris — and the map widens to reach
 them rather than pretending the war was fought only on the seaboard.
+
+Three pins distinguish specific sites from nearby town centres or battlefields.
+
+| Event | Location used on the map |
+|---|---|
+| Saratoga surrender | The [NPS surrender site](https://www.nps.gov/places/saratoga-surrender-site.htm) south of Schuylerville, at the [monument](https://www.openstreetmap.org/node/8110023360) (© OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)). The September and October battles took place farther south. |
+| Camden | The [American Battlefield Trust’s battlefield location](https://www.battlefields.org/visit/battlefields/camden-battlefield) north of town. |
+| Treaty of Paris | The former [Hôtel d’York](https://en.wikipedia.org/wiki/Treaty_of_Paris_(1783)#Agreement), at [56 rue Jacob](https://data.geopf.fr/geocodage/search?q=56%20rue%20Jacob%2075006%20Paris&limit=1) in the French national address database. |
+
+The [image manifest](../client/src/data/eventImages.json) records the source,
+credit and rights for each bundled file. All 18 Commons file pages marked the
+images as public domain when checked in December 2026. Artists made some of these
+illustrations centuries after the events. A replacement or a live Wikipedia
+thumbnail needs its own rights check.
 
 ### Turning points
 
@@ -162,10 +176,12 @@ Casualty counts for this period mix killed, wounded, missing and captured, and
 different sources draw those lines differently. A "casualty" figure is not a
 death toll.
 
-Ten events carry a "reading the numbers" note for exactly this reason, and they
-are the ones where the raw figure misleads most. More than 5,000 of the American
-total at Charleston were troops captured at the surrender. The Crown total at
-Yorktown includes the army that surrendered on 19 October. Nobody was killed at
+Eleven events carry a "reading the numbers" note for exactly this reason, and
+they are the ones where the raw figure misleads most. More than 5,000 of the
+American total at Charleston were troops captured at the surrender. The Crown
+total at Yorktown includes the army that surrendered on 19 October; at
+Saratoga it counts only the two battles, not the roughly 6,000 men who
+surrendered on 17 October. Nobody was killed at
 all in the capture of Fort Ticonderoga — the Crown "casualties" are its 48-man
 garrison, taken prisoner. Known Crown casualties at Oriskany omit many
 Indigenous losses. At Kings Mountain, with one exception, Americans fought
@@ -187,7 +203,7 @@ Earth](https://www.naturalearthdata.com/), pulled through `us-atlas`,
 `client/src/data/geo/` by `client/scripts/build-geo-data.mjs`. Do not
 hand-edit those files; rerun the script.
 
-Two deliberate choices are recorded in `ROADMAP.md` and worth repeating here.
+Two deliberate choices are recorded in [`ENGINEERING-LOG.md`](ENGINEERING-LOG.md) and worth repeating here.
 European geometry comes from the coarse 110m set and is **not** run through a
 second simplification pass — that shredded the Channel and the Breton and
 Iberian coasts into loose triangles. And the land silhouette is generated on

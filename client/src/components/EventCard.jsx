@@ -52,7 +52,8 @@ export default function EventCard({ event, darkMode, timelineOpen, onPrev, onNex
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                aria-label={`Image source: ${imageCredit.label} (opens in a new tab)`}
+                title={imageCredit.detail}
+                aria-label={`Image source: ${imageCredit.label}${imageCredit.detail ? ', ' + imageCredit.detail : ''} (opens in a new tab)`}
               >
                 {imageCredit.label}
               </a>
@@ -96,7 +97,7 @@ export default function EventCard({ event, darkMode, timelineOpen, onPrev, onNex
                 className="event-card-outcome"
                 style={{ backgroundColor: outcome?.bg, color: outcome?.fg }}
               >
-                {event.outcomeLabel || outcomeLabel(event.outcome)}
+                {outcomeLabel(event)}
               </span>
             )}
             {event.campaign && (

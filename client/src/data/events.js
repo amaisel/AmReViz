@@ -185,7 +185,7 @@ export const events = [
     "lng": -75.15,
     "type": "political",
     "side": "american",
-    "description": "Delegates reconvened in Philadelphia just weeks after Lexington and Concord. On June 14, they voted to create the Continental Army, and on June 15, unanimously elected George Washington as Commander-in-Chief. John Hancock served as president of this Congress.",
+    "description": "Delegates reconvened in Philadelphia just weeks after Lexington and Concord. On June 14, they voted to create the Continental Army, and on June 15, unanimously elected George Washington as Commander-in-Chief. Peyton Randolph presided at first; John Hancock succeeded him on May 24, 1775.",
     "significance": "Created the Continental Army and unified military command; established the governing body that would declare independence.",
     "source": {
       "label": "National Park Service — American Revolution Overview",
@@ -360,7 +360,7 @@ export const events = [
     "lng": -75.1652,
     "type": "political",
     "side": "american",
-    "description": "Thomas Paine anonymously published his 47-page pamphlet arguing for complete independence from Britain. Written in plain language accessible to common colonists, it sold an estimated 100,000 copies within months and as many as 500,000 over the course of the war—the best-selling American title per capita of its era.",
+    "description": "Thomas Paine anonymously published his 47-page pamphlet arguing for complete independence from Britain. Written in plain language accessible to common colonists, it went through some 25 editions in 1776 and is often called the best-selling American title of its era. Paine claimed 120,000 copies in three months, but no sales records survive and historians doubt the larger figures.",
     "significance": "Transformed the debate from colonial rights to full independence; galvanized public support for revolution.",
     "source": {
       "label": "National Park Service — Timeline of the Revolution",
@@ -397,7 +397,7 @@ export const events = [
     "title": "Declaration of Independence",
     "wiki": "United_States_Declaration_of_Independence",
     "image": "/events/08-declaration.jpg",
-    "imageAlt": "The engrossed Declaration of Independence on parchment, with the signers' names below the text",
+    "imageAlt": "William Stone’s engraving of the Declaration of Independence, with the signers' names below the text",
     "location": "Philadelphia, Pennsylvania",
     "lat": 39.9489,
     "lng": -75.15,
@@ -437,8 +437,8 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "New York & New Jersey",
-    "description": "The largest battle of the Revolutionary War, with over 30,000 troops engaged. British forces outflanked Washington's army, inflicting some 2,000 casualties, including over 1,000 captured. The Maryland 400 made a heroic stand at Gowanus Creek. Washington masterfully evacuated his entire army across the East River under cover of fog.",
-    "significance": "Largest battle of the war; British captured New York City for seven years, but Washington's army survived to fight on.",
+    "description": "One of the largest battles of the Revolutionary War, with some 30,000 troops engaged. British forces outflanked Washington's army, inflicting some 2,000 casualties, including over 1,000 captured. The Maryland 400 made a heroic stand at Gowanus Creek. Washington masterfully evacuated his entire army across the East River under cover of fog.",
+    "significance": "The defeat opened the way for Britain to occupy New York City for seven years. The retreat preserved Washington's army.",
     "source": {
       "label": "American Battlefield Trust — Brooklyn",
       "url": "https://www.battlefields.org/learn/revolutionary-war/battles/brooklyn"
@@ -703,8 +703,8 @@ export const events = [
     "image": "/events/11-saratoga.jpg",
     "imageAlt": "John Trumbull's painting of General Burgoyne offering his sword to General Gates at Saratoga",
     "location": "Saratoga, New York",
-    "lat": 43.0025,
-    "lng": -73.626,
+    "lat": 43.0869,
+    "lng": -73.5843,
     "type": "battle",
     "turningPoint": "a whole British army surrendered; it brought France in",
     "side": "american",
@@ -716,6 +716,7 @@ export const events = [
       "american": 15000,
       "british": 6000
     },
+    "statNote": "Crown casualties count only the battles of September 19 and October 7; the roughly 6,000 soldiers surrendered on October 17 are not included.",
     "outcome": "american",
     "campaign": "Saratoga",
     "description": "British General John Burgoyne surrendered his entire army of 6,000 men after being surrounded by American forces. This was the first surrender of an entire British army and the war's turning point, as it convinced France to formally ally with the United States.",
@@ -775,7 +776,7 @@ export const events = [
     "type": "military",
     "turningPoint": "the army that marched out was retrained, and held the line at Monmouth nine days later",
     "side": "american",
-    "description": "The Continental Army endured a brutal winter at Valley Forge. Nearly 2,000 men died — most of disease rather than cold or hunger, and two-thirds of them during the warmer months of spring — yet the army emerged stronger. Baron von Steuben drilled the troops into a professional fighting force, transforming them from militia to soldiers.",
+    "description": "The Continental Army endured a brutal winter at Valley Forge. Nearly 2,000 men died — most of disease rather than cold or hunger, and two-thirds of them during the warmer months of spring — yet the army emerged stronger. Baron von Steuben introduced a common drill that helped recruits and veterans manoeuvre together.",
     "significance": "Crucible that forged the Continental Army into an effective fighting force; symbol of American perseverance.",
     "source": {
       "label": "National Park Service — Valley Forge History",
@@ -863,8 +864,8 @@ export const events = [
     },
     "outcome": "indecisive",
     "campaign": "Philadelphia",
-    "description": "In extreme heat, the Continental Army engaged retreating British forces in the longest single-day battle of the war. Washington rallied his troops after General Charles Lee ordered a retreat. Legend holds that 'Molly Pitcher' manned a cannon after her husband fell.",
-    "significance": "Proved Valley Forge training had transformed the Continental Army; last major battle in the North.",
+    "description": "In extreme heat, the Continental Army engaged retreating British forces in one of the longest single-day battles of the war. Washington rallied his troops after General Charles Lee ordered a retreat. Legend holds that 'Molly Pitcher' manned a cannon after her husband fell.",
+    "significance": "The army put its Valley Forge training to the test and held its ground. The British continued their retreat to New York.",
     "outcomeLabel": "Inconclusive",
     "source": {
       "label": "American Battlefield Trust — Monmouth",
@@ -1010,8 +1011,8 @@ export const events = [
     "year": 1780,
     "title": "Battle of Camden",
     "location": "Camden, South Carolina",
-    "lat": 34.2465,
-    "lng": -80.607,
+    "lat": 34.36068,
+    "lng": -80.6114,
     "type": "battle",
     "side": "british",
     "casualties": {
@@ -1136,6 +1137,7 @@ export const events = [
     "location": "Pensacola, British West Florida",
     "lat": 30.4213,
     "lng": -87.2169,
+    "sideLabel": "Spanish-led coalition",
     "type": "military",
     "side": "american",
     "facts": [
@@ -1284,9 +1286,10 @@ export const events = [
       "british": 9000
     },
     "outcome": "american",
+    "outcomeLabel": "Franco-American victory",
     "campaign": "Yorktown",
     "description": "Washington and Rochambeau brought a combined American-French army to Yorktown while Admiral de Grasse's fleet blocked escape by sea. After a three-week siege, Cornwallis's army surrendered on October 19. The victory depended on French soldiers, engineers, artillery, money, and naval control.",
-    "significance": "Last major battle; effectively ended the war and British hopes of retaining the colonies.",
+    "significance": "Last major battle in North America; it ended major campaigning there and, within months, Britain's will to keep fighting for the colonies.",
     "combatants": {
       "american": "American & French allies",
       "british": "British & Hessian forces"
@@ -1320,7 +1323,7 @@ export const events = [
       }
     ],
     "description": "Four months after Yorktown, Britain still held New York, Charleston, and Savannah and still had the larger fleet. What it no longer had was a majority. General Henry Conway's motion against further prosecution of the American war carried by nineteen votes, and Lord North resigned on March 20 after twelve years in office. The Rockingham ministry that replaced him opened peace talks in Paris that spring.",
-    "significance": "The war did not end on a battlefield. It ended when the House of Commons withdrew its consent to pay for it, which is why the story crosses back to London before it reaches the treaty table.",
+    "significance": "Yorktown did not end the war by itself. Britain's will to fight ended here, when the House of Commons withdrew its consent to pay for an offensive war, which is why the story crosses back to London before it reaches the treaty table.",
     "source": {
       "label": "Office of the Historian — Treaty of Paris, 1783",
       "url": "https://history.state.gov/milestones/1776-1783/treaty"
@@ -1333,8 +1336,8 @@ export const events = [
     "year": 1783,
     "title": "Treaty of Paris Signed",
     "location": "Paris, France",
-    "lat": 48.8566,
-    "lng": 2.3522,
+    "lat": 48.85622,
+    "lng": 2.33212,
     "type": "diplomatic",
     "turningPoint": "independence recognised, and the war formally over",
     "side": "american",
@@ -1349,7 +1352,7 @@ export const events = [
       }
     ],
     "description": "John Adams, Benjamin Franklin, and John Jay signed the definitive peace with British representative David Hartley. Britain recognized the United States as free and independent, and the treaty set expansive boundaries reaching west to the Mississippi River.",
-    "significance": "The treaty—not Yorktown—legally ended the war, secured international recognition, and created a vast new republic whose expansion threatened Native homelands.",
+    "significance": "The treaty formally ended the war, secured international recognition, and created a vast new republic whose expansion threatened Native homelands.",
     "source": {
       "label": "National Archives — Treaty of Paris (1783)",
       "url": "https://www.archives.gov/milestone-documents/treaty-of-paris"
@@ -1370,7 +1373,7 @@ export const events = [
     "type": "military",
     "side": "american",
     "description": "After seven years of occupation, the last British troops departed Manhattan as Washington and the Continental Army marched in from the north. This final sailing closed an evacuation that had run since spring: over 29,000 Loyalists left New York across 1783, and British inspectors recorded some 3,000 formerly enslaved people departing in freedom. Celebrated as 'Evacuation Day' for over a century.",
-    "significance": "Final British departure from American soil; marked the true end of the Revolutionary War.",
+    "significance": "Ended the British occupation of the seaboard. Britain kept its forts on the Great Lakes, such as Detroit and Niagara, until 1796.",
     "source": {
       "label": "National Park Service — Timeline of the Revolution",
       "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
