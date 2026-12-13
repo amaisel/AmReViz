@@ -130,11 +130,11 @@ export const events = [
     "lng": -75.1475,
     "type": "political",
     "side": "american",
-    "description": "Delegates from 12 colonies (Georgia abstained) met at Carpenters' Hall to coordinate a response to the Intolerable Acts. They created the Continental Association to boycott British goods and drafted a Declaration of Rights outlining colonial grievances to King George III.",
+    "description": "Delegates from 12 colonies (Georgia sent none) met at Carpenters' Hall to coordinate a response to the Intolerable Acts. They created the Continental Association to boycott British goods and drafted a Declaration of Rights outlining colonial grievances to King George III.",
     "significance": "First unified colonial action; established framework for intercolonial cooperation that would become the foundation of American government.",
     "source": {
-      "label": "National Park Service — First Continental Congress",
-      "url": "https://www.nps.gov/inde/learn/historyculture/places-carpentershall.htm"
+      "label": "National Archives — The First Continental Congress Convenes",
+      "url": "https://prologue.blogs.archives.gov/2024/09/03/the-first-continental-congress-convenes/"
     }
   },
   {
@@ -625,10 +625,10 @@ export const events = [
       "american": "Patriot militia & Oneida allies",
       "british": "Loyalists & Haudenosaunee allies"
     },
-    "outcome": "british",
+    "outcome": "indecisive",
     "campaign": "Saratoga",
     "statNote": "Known Crown casualties omit many Indigenous losses. The battle split Haudenosaunee communities and placed relatives on opposing sides.",
-    "description": "A Loyalist and Haudenosaunee force ambushed militia marching to relieve Fort Stanwix. The close-range struggle devastated both columns and divided the Six Nations: Oneida warriors fought beside Patriots while Mohawk and Seneca warriors largely supported the Crown.",
+    "description": "A Loyalist and Haudenosaunee force ambushed militia marching to relieve Fort Stanwix. The close-range struggle devastated both columns and divided the Six Nations: Oneida warriors fought beside Patriots while Mohawk and Seneca warriors largely supported the Crown. The militia never reached the fort, but the Crown's allies also left the field, and their losses helped end the siege.",
     "significance": "One of the war's bloodiest small battles blunted the western arm of Burgoyne's plan and turned an imperial war into a Haudenosaunee civil war.",
     "source": {
       "label": "American Battlefield Trust — Oriskany",
@@ -898,7 +898,7 @@ export const events = [
     "outcome": "indecisive",
     "outcomeLabel": "Inconclusive",
     "campaign": "Northern",
-    "description": "America's first planned joint operation with France unraveled when the French fleet left to face the Royal Navy and then repair storm damage. John Sullivan's army withdrew from Newport but held off British and Hessian attacks; the integrated 1st Rhode Island Regiment fought prominently.",
+    "description": "America's first planned joint operation with France unraveled when the French fleet left to face the Royal Navy and then repair storm damage. John Sullivan's army withdrew from Newport but held off British and Hessian attacks; the 1st Rhode Island Regiment, Black and Native American soldiers under white officers, fought prominently.",
     "significance": "The inconclusive battle exposed the difficulty of coalition warfare and highlighted the service of Black and Native soldiers in the Continental ranks.",
     "source": {
       "label": "American Battlefield Trust — Rhode Island",
@@ -939,8 +939,8 @@ export const events = [
     "id": 116,
     "slug": "siege-of-savannah",
     "date": "1779-09-16",
-    "endDate": "1779-10-20",
-    "duration": "35 days",
+    "endDate": "1779-10-18",
+    "duration": "33 days",
     "year": 1779,
     "title": "Siege of Savannah",
     "location": "Savannah, Georgia",
@@ -1016,7 +1016,7 @@ export const events = [
     "type": "battle",
     "side": "british",
     "casualties": {
-      "american": 1050,
+      "american": 1900,
       "british": 324
     },
     "forces": {
@@ -1029,6 +1029,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "Southern",
+    "statNote": "The American figure is an estimate: roughly 800 to 900 killed or wounded and about 1,000 taken prisoner, figures that rest largely on Cornwallis's report.",
     "description": "Horatio Gates placed inexperienced militia opposite Cornwallis's veteran regulars. A British bayonet advance sent the militia fleeing, leaving Maryland and Delaware Continentals to be overwhelmed; Baron de Kalb was mortally wounded.",
     "significance": "A catastrophic American defeat cleared organized resistance from South Carolina and led Congress to give the Southern command to Nathanael Greene.",
     "source": {
@@ -1174,7 +1175,7 @@ export const events = [
     },
     "forces": {
       "american": 4400,
-      "british": 2385
+      "british": 2100
     },
     "combatants": {
       "american": "Continentals & Patriot militia",
@@ -1182,7 +1183,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "Southern",
-    "statNote": "Many American casualties were militia listed as missing after Greene's orderly withdrawal.",
+    "statNote": "Many American casualties were militia listed as missing after Greene's orderly withdrawal. Counts of Cornwallis's army run from about 1,900, from his own returns, to 2,385.",
     "description": "Nathanael Greene deployed three defensive lines to wear down Cornwallis's smaller army. The British took the field after savage fighting, but lost more than a fifth of their force and lacked the supplies to pursue the retreating Americans.",
     "significance": "A costly British victory that drove Cornwallis toward the coast while Greene returned south to dismantle British control of the interior.",
     "source": {
@@ -1219,7 +1220,7 @@ export const events = [
         "value": "209 French / 336 British"
       }
     ],
-    "statNote": "De Grasse had 28 ships of the line in the bay but got only 24 out to fight, many of his officers being ashore. De Barras added eight more after the battle, giving the French 36 by the time Graves returned.",
+    "statNote": "De Grasse had 28 ships of the line in the bay but got only 24 out to fight, many of his officers being ashore. De Barras's eight ships reached the bay about five days after the battle, giving the French 36 ships of the line there.",
     "description": "Admiral de Grasse's fleet fought the Royal Navy off the Virginia Capes and retained control of Chesapeake Bay. The British withdrew to New York for repairs while French ships sealed Cornwallis inside Yorktown and delivered troops, money, artillery, and supplies.",
     "significance": "This naval action made the Yorktown siege possible by preventing British reinforcement or evacuation.",
     "source": {
@@ -1396,8 +1397,8 @@ export const events = [
     "description": "In a remarkable act of republican virtue, George Washington voluntarily surrendered his military commission to Congress. King George III reportedly said that if Washington did this, he would be 'the greatest man in the world.' Washington's act set the precedent of civilian control over the military.",
     "significance": "Established crucial precedent of civilian authority over the military; Washington became a symbol of republican ideals.",
     "source": {
-      "label": "U.S. Senate — Washington Resigns His Commission",
-      "url": "https://www.senate.gov/artandhistory/history/minute/Washington_Resigns_His_Commission.htm"
+      "label": "American Battlefield Trust — First in Peace: George Washington, 1783-1789",
+      "url": "https://www.battlefields.org/learn/articles/first-peace-george-washington-during-1783-1789"
     }
   }
 ];
