@@ -1,0 +1,418 @@
+{
+  "tool": "amreviz claim-check",
+  "kind": "regressions",
+  "backend": "llm:terra",
+  "started_at": "2026-12-13T08:15:00.226Z",
+  "max_chars": 12000,
+  "events": [
+    {
+      "id": 4,
+      "slug": "second-continental-congress-convenes",
+      "title": "Second Continental Congress Convenes",
+      "source_url": "https://www.nps.gov/inde/learn/historyculture/resources-americanrevolutionoverview.htm",
+      "verdict": "not_supported",
+      "excerpt_chars": 2823,
+      "source_chars": 2823,
+      "counts": {
+        "supported": 0,
+        "partly": 0,
+        "not_supported": 1,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "hancock-president-before",
+          "field": "before",
+          "text": "John Hancock served as president of this Congress.",
+          "verdict": "not_supported",
+          "model_verdict": "not_supported",
+          "conflict": false,
+          "evidence": "",
+          "evidence_found": false,
+          "note": "The source does not mention John Hancock or a president of the Congress."
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "slug": "capture-of-fort-ticonderoga",
+      "title": "Capture of Fort Ticonderoga",
+      "source_url": "https://www.battlefields.org/learn/revolutionary-war/battles/fort-ticonderoga-1775",
+      "verdict": "partly",
+      "excerpt_chars": 11483,
+      "source_chars": 13238,
+      "counts": {
+        "supported": 0,
+        "partly": 2,
+        "not_supported": 0,
+        "conflicts": 1,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "ticonderoga-force-before",
+          "field": "before",
+          "text": "Ethan Allen, Benedict Arnold, and 83 Green Mountain Boys surprised the small British garrison at dawn and took the fort without a firefight.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "Eighty-three of the Green Mountain Boys make the first crossing with Arnold and Allen. As dawn approaches, Allen and Arnold, worried about losing the element of surprise, decide to attack with the men at hand.",
+          "evidence_found": true,
+          "note": "The source supports the force and surprise attack but does not say there was no firefight."
+        },
+        {
+          "id": "ticonderoga-force-current",
+          "field": "current",
+          "text": "Ethan Allen and Benedict Arnold, co-commanding 83 men — Green Mountain Boys alongside Massachusetts and Connecticut volunteers — surprised the small British garrison at dawn and took the fort without a firefight.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": true,
+          "evidence": "Eighty-three of the Green Mountain Boys make the first crossing with Arnold and Allen. As dawn approaches, Allen and Arnold, worried about losing the element of surprise, decide to attack with the men at hand.",
+          "evidence_found": true,
+          "note": "The source identifies the 83 first crossers as Green Mountain Boys, not a mixed force, and does not say there was no firefight."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "publication-of-common-sense",
+      "title": "Publication of Common Sense",
+      "source_url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
+      "verdict": "not_supported",
+      "excerpt_chars": 1829,
+      "source_chars": 12156,
+      "counts": {
+        "supported": 0,
+        "partly": 0,
+        "not_supported": 1,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "common-sense-sales-before",
+          "field": "before",
+          "text": "It sold an estimated 100,000 copies within months and as many as 500,000 over the course of the war.",
+          "verdict": "not_supported",
+          "model_verdict": "not_supported",
+          "conflict": false,
+          "evidence": "",
+          "evidence_found": false,
+          "note": "The source does not mention Common Sense or its sales."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "british-evacuation-of-boston",
+      "title": "British Evacuation of Boston",
+      "source_url": "https://www.nps.gov/articles/000/evacuation-of-boston-1776.htm",
+      "verdict": "partly",
+      "excerpt_chars": 10813,
+      "source_chars": 12160,
+      "counts": {
+        "supported": 1,
+        "partly": 1,
+        "not_supported": 0,
+        "conflicts": 1,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "boston-evacuation-before",
+          "field": "before",
+          "text": "General Howe evacuated some 9,000 troops and 1,000 Loyalists on 120 ships to Halifax.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": true,
+          "evidence": "A vast array of ships— Abigail Adams counted as many as 170—mobilized in the harbor to evacuate thousands of soldiers (as well as civilian loyalists) to the naval base at Halifax, Nova Scotia.",
+          "evidence_found": true,
+          "note": "The source supports the evacuation to Halifax but gives a ship count of as many as 170, rather than 120."
+        },
+        {
+          "id": "boston-evacuation-current",
+          "field": "current",
+          "text": "General Howe evacuated some 8,900 troops and 1,100 Loyalists aboard a fleet of well over a hundred ships.",
+          "verdict": "supported",
+          "model_verdict": "supported",
+          "conflict": false,
+          "evidence": "According to historian Sam Willis, the British evacuated a total of \"11,000 people including 8,906 troops, 1,100 loyalists and 553 children.\"",
+          "evidence_found": true,
+          "note": "The troop and Loyalist figures match, and the source separately reports a count of as many as 170 ships."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "battle-of-long-island",
+      "title": "Battle of Long Island",
+      "source_url": "https://www.battlefields.org/learn/revolutionary-war/battles/brooklyn",
+      "verdict": "supported",
+      "excerpt_chars": 9785,
+      "source_chars": 13112,
+      "counts": {
+        "supported": 1,
+        "partly": 0,
+        "not_supported": 0,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "long-island-largest-before",
+          "field": "before",
+          "text": "The Battle of Long Island was the largest battle of the Revolutionary War.",
+          "verdict": "supported",
+          "model_verdict": "supported",
+          "conflict": false,
+          "evidence": "George Washington ’s efforts to fortify New York City from a British attack led to the Revolutionary War ’s biggest battle.",
+          "evidence_found": true,
+          "note": "The source calls it the Revolutionary War’s biggest battle."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "valley-forge-winter-encampment",
+      "title": "Valley Forge Winter Encampment",
+      "source_url": "https://www.nps.gov/vafo/learn/historyculture/valley-forge-history-and-significance.htm",
+      "verdict": "partly",
+      "excerpt_chars": 11928,
+      "source_chars": 30798,
+      "counts": {
+        "supported": 1,
+        "partly": 1,
+        "not_supported": 0,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "valley-forge-deaths-before",
+          "field": "before",
+          "text": "Despite losing nearly 2,000 men to cold, disease, and starvation, the army emerged stronger.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "During the encampment, nearly 2,000 men died of disease.",
+          "evidence_found": true,
+          "note": "The source supports the death toll and a stronger army, but does not state that cold or starvation caused deaths."
+        },
+        {
+          "id": "valley-forge-deaths-current",
+          "field": "current",
+          "text": "Nearly 2,000 men died, most of disease rather than cold or hunger, and two-thirds of them during the warmer months of spring.",
+          "verdict": "supported",
+          "model_verdict": "supported",
+          "conflict": false,
+          "evidence": "These returns reveal that two-thirds of the men who perished died during the warmer months of March, April, and May, when supplies were more abundant.",
+          "evidence_found": true,
+          "note": "The source also states that nearly 2,000 men died of disease."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "battle-of-monmouth",
+      "title": "Battle of Monmouth",
+      "source_url": "https://www.battlefields.org/learn/revolutionary-war/battles/monmouth",
+      "verdict": "partly",
+      "excerpt_chars": 4857,
+      "source_chars": 4857,
+      "counts": {
+        "supported": 0,
+        "partly": 2,
+        "not_supported": 0,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "monmouth-longest-before",
+          "field": "before",
+          "text": "The Continental Army engaged retreating British forces in the longest single-day battle of the war.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "The British did not give Washington a chance to renew the fight in the morning, slipping away under the cover of darkness and resuming their withdrawal to New York City.",
+          "evidence_found": true,
+          "note": "The source describes the battle and British withdrawal but does not call it the war’s longest single-day battle."
+        },
+        {
+          "id": "monmouth-longest-current",
+          "field": "current",
+          "text": "The Continental Army engaged retreating British forces in one of the longest single-day battles of the war.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "The British did not give Washington a chance to renew the fight in the morning, slipping away under the cover of darkness and resuming their withdrawal to New York City.",
+          "evidence_found": true,
+          "note": "The source describes the battle and British withdrawal but does not rank it among the war’s longest single-day battles."
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "slug": "spanish-gulf-campaign-culminates-at-pensacola",
+      "title": "Spanish Gulf Campaign Culminates at Pensacola",
+      "source_url": "https://www.nps.gov/foma/learn/historyculture/galvez.htm",
+      "verdict": "partly",
+      "excerpt_chars": 7911,
+      "source_chars": 7911,
+      "counts": {
+        "supported": 0,
+        "partly": 1,
+        "not_supported": 0,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "pensacola-surrender-day-before",
+          "field": "before",
+          "text": "The British at Pensacola surrendered on May 8, 1781.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "After two months of fighting, the British finally surrendered in May 1781.",
+          "evidence_found": true,
+          "note": "The source gives May 1781 but does not specify the day."
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "slug": "battle-of-the-chesapeake",
+      "title": "Battle of the Chesapeake",
+      "source_url": "https://www.nps.gov/york/learn/historyculture/battle-of-the-capes.htm",
+      "verdict": "partly",
+      "excerpt_chars": 8938,
+      "source_chars": 8938,
+      "counts": {
+        "supported": 0,
+        "partly": 2,
+        "not_supported": 0,
+        "conflicts": 1,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "chesapeake-ships-before",
+          "field": "before",
+          "text": "Ships of the line: 24 French / 19 British",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "the two British admirals combined their fleets and, with Graves in command, left New York on August 31 with 19 ships-of-the-line.",
+          "evidence_found": true,
+          "note": "The source gives 19 British ships, but does not state that 24 French ships fought."
+        },
+        {
+          "id": "chesapeake-reinforcement-current",
+          "field": "current",
+          "text": "De Barras added eight more after the battle, giving the French 36 by the time Graves returned.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": true,
+          "evidence": "De Barras' fleet had arrived in the bay during the battle, and now the French had 36 ships-of-the-line.",
+          "evidence_found": true,
+          "note": "De Barras had eight ships, but arrived during the battle, not after it."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "british-evacuation-of-new-york",
+      "title": "British Evacuation of New York",
+      "source_url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
+      "verdict": "partly",
+      "excerpt_chars": 9994,
+      "source_chars": 12156,
+      "counts": {
+        "supported": 0,
+        "partly": 1,
+        "not_supported": 0,
+        "conflicts": 0,
+        "evidence_not_in_source": 0
+      },
+      "claims": [
+        {
+          "id": "new-york-departures-before",
+          "field": "before",
+          "text": "Over 29,000 Loyalists and 3,000 formerly enslaved people left with the British fleet.",
+          "verdict": "partly",
+          "model_verdict": "partly",
+          "conflict": false,
+          "evidence": "The evacuation of loyalists begins. Largely unwelcome in the new United States, about 100,000 Americans who remained loyal to the crown find new lives in Britain, Canada, and British colonies in the West Indies.",
+          "evidence_found": true,
+          "note": "The source describes a Loyalist evacuation, but does not give the claimed numbers or say they left with the British fleet."
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-13T08:15:54.302Z",
+  "summary": {
+    "events": 10,
+    "event_verdicts": {
+      "not_supported": 2,
+      "partly": 7,
+      "supported": 1
+    },
+    "claims": {
+      "supported": 3,
+      "partly": 10,
+      "not_supported": 2,
+      "conflicts": 3,
+      "evidence_not_in_source": 0
+    }
+  },
+  "score": {
+    "compared": 15,
+    "skipped": 0,
+    "exact_agreement": 0.7333333333333333,
+    "binary_agreement": 0.9333333333333333,
+    "kappa": 0.5804195804195803,
+    "flag_recall": 1,
+    "flag_precision": 0.9166666666666666,
+    "confusion": {
+      "supported": {
+        "supported": 3,
+        "partly": 1,
+        "not_supported": 0
+      },
+      "partly": {
+        "supported": 0,
+        "partly": 6,
+        "not_supported": 0
+      },
+      "not_supported": {
+        "supported": 0,
+        "partly": 3,
+        "not_supported": 2
+      }
+    },
+    "disagreements": [
+      {
+        "key": "chesapeake-reinforcement-current",
+        "expected": "supported",
+        "got": "partly"
+      },
+      {
+        "key": "monmouth-longest-before",
+        "expected": "not_supported",
+        "got": "partly"
+      },
+      {
+        "key": "monmouth-longest-current",
+        "expected": "not_supported",
+        "got": "partly"
+      },
+      {
+        "key": "new-york-departures-before",
+        "expected": "not_supported",
+        "got": "partly"
+      }
+    ]
+  }
+}
