@@ -646,7 +646,7 @@
   margin: 0 auto;
   width: fit-content;
   max-width: calc(100% - 32px);
-  z-index: 750;
+  z-index: 650; /* Below the mobile sheet (700), even during its bounce. */
   display: flex;
   align-items: center;
   gap: 0.75rem;

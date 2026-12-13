@@ -87,10 +87,14 @@ export default function SearchBar({ events, onEventSelect, darkMode }) {
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveIndex(prev => (prev < results.length - 1 ? prev + 1 : prev));
+      const next = Math.min(activeIndex + 1, results.length - 1);
+      setActiveIndex(next);
+      resultsRef.current?.children[next]?.scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setActiveIndex(prev => (prev > 0 ? prev - 1 : prev));
+      const prev = Math.max(activeIndex - 1, 0);
+      setActiveIndex(prev);
+      resultsRef.current?.children[prev]?.scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter') {
       if (activeIndex >= 0) {
         e.preventDefault();
@@ -139,6 +143,7 @@ export default function SearchBar({ events, onEventSelect, darkMode }) {
           placeholder="Search events..."
           value={query}
           onChange={(e) => {
+            if (resultsRef.current) resultsRef.current.scrollTop = 0;
             setQuery(e.target.value);
             setIsOpen(true);
             setActiveIndex(-1);

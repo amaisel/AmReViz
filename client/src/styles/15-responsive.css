@@ -6,12 +6,10 @@
   }
 
   .explore-controls {
-    bottom: 10px;
-    left: 10px;
+    inset: auto 0 0;
   }
 
-  .explore-btn span,
-  .checkbox-label span {
+  .view-mode-toggle-btn span {
     display: none;
   }
 
@@ -82,9 +80,9 @@
     margin-left: 12px !important;
   }
 
-  /* Keep the hint visible above the bottom sheet */
+  /* Keep the hint in the map strip while the sheet is at peek. */
   .explore-onboarding-hint {
-    bottom: calc(55vh + 12px);
+    bottom: calc(min(55vh, 480px) + 12px);
     white-space: normal;
     text-align: center;
   }
@@ -318,11 +316,11 @@
     height: 48px;
   }
 
-  /* Sized to the room the controls leave. At 1.1rem the title needs 214px
-     and had 173 on a 375px phone, 158 on a 360: it read "The American
-     Revolu…" on every phone narrower than 430px. */
+  .header-title-prefix {
+    display: none;
+  }
+
   .header-content h1 {
-    font-size: clamp(0.75rem, 3.6vw, 1.1rem);
     letter-spacing: 0;
   }
 
@@ -399,8 +397,8 @@
   }
 }
 
-/* ===== DESKTOP SPLIT STORY VIEW ===== */
-@media (min-width: 900px) {
+/* Landscape phones above the sheet breakpoint need the split too. */
+@media (min-width: 900px), (min-width: 769px) and (max-height: 500px) and (orientation: landscape) {
   .scrollytelling-view {
     --desktop-story-panel-width: clamp(390px, 40vw, 640px);
     --desktop-controls-height: 120px;
@@ -570,7 +568,7 @@
     /* Fit the content, and only scroll when the window is genuinely too short
        for it. The old min(55vh, 520px) put a scrollbar on a six-row panel at
        every ordinary window height. */
-    max-height: calc(100vh - var(--desktop-controls-height) - 2rem);
+    max-height: calc(100dvh - var(--header-height) - var(--desktop-controls-height) - 1rem);
     overflow-y: auto;
   }
 
@@ -600,7 +598,7 @@
   .scrollytelling-view.view-mode-cards .desktop-event-card {
     bottom: var(--desktop-focus-controls-height);
     display: flex;
-    align-items: center;
+    align-items: safe center;
     justify-content: center;
     padding: clamp(2rem, 5vw, 4.5rem);
     overflow-y: auto;
@@ -749,7 +747,7 @@
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px), (min-width: 769px) and (max-height: 500px) and (orientation: landscape) {
   .scrollytelling-view.view-mode-cards
     .desktop-event-card
     .event-card-fixed:not(.data-interlude-card):not(:has(.event-card-image)) {
@@ -943,4 +941,85 @@
 .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .interlude-chart-wrap--pair {
   --compact-chart-height: clamp(200px, 26vh, 380px);
 }
+}
+
+/* Short landscape windows have room for a map beside the story, but
+   very little above or below it. Keep the title and controls in view. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-height: 48px;
+  }
+
+  .app-header {
+    height: var(--header-height);
+    padding: 0 1rem;
+  }
+
+  .header-content p {
+    display: none;
+  }
+
+  .header-content h1 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 500px) and (orientation: landscape) {
+  .scrollytelling-view {
+    --desktop-controls-height: 102px;
+  }
+
+  /* The decorative cartouche competes with the progress chip at this width. */
+  .map-cartouche {
+    display: none;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .explore-status-chip {
+    right: calc(var(--desktop-story-panel-width) + 10px);
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .explore-controls.desktop-controls {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Show the title first while keeping the illustration and credit. */
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-fixed:not(.data-interlude-card) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scrollytelling-view:not(.view-mode-cards) .desktop-event-card .event-card-image {
+    order: 1;
+    margin: 1rem 0 0;
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card .event-card-fixed {
+    column-gap: 1rem;
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card .event-card-fixed:not(.data-interlude-card):has(.event-card-image) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .scrollytelling-view.view-mode-cards .desktop-event-card .event-card-fixed:not(.data-interlude-card):has(.event-card-image) .event-card-image {
+    align-self: start;
+    position: sticky;
+    top: 0;
+    max-height: calc(100dvh - var(--header-height) - var(--desktop-focus-controls-height) - 2rem);
+  }
+
+  .scrollytelling-view.view-mode-cards .filters-panel {
+    max-height: calc(100dvh - var(--header-height) - var(--desktop-focus-controls-height) - 1rem);
+    overflow-y: auto;
+    bottom: var(--desktop-focus-controls-height);
+  }
 }
