@@ -21,6 +21,9 @@ PR — including single-line docs edits. Approvals are no longer required (the
 count is 0), so a PR can be merged as soon as it is green. `CODEOWNERS` still
 assigns every path to `@amaisel`, but code-owner review is not enforced.
 
+For a fresh checkout, follow the [setup steps](../README.md#running-it)
+through the Chromium install first. From the repo root, the commands are
+
 ```bash
 cd client
 npm run dev            # vite, port 5173
@@ -37,16 +40,14 @@ The suite starts its own dev server on port 5174 so a `npm run dev` on 5173 can
 keep running alongside it. Set `AMREVIZ_TEST_URL` to point the suite at a
 server you are already running instead.
 
-It is in five files. `walkthrough.spec.js` is the one to run after a change
-that was not aimed at any of the others: one pass over the whole app — in from
-the welcome screen, through all 47 events and 4 interludes in order, every
-control in the explore view, every chart and its table in the data view, deep
-links and Back/Forward, then the same story on a phone. It asserts breadth
-rather than detail, and every test in it fails on an uncaught exception or a
-console error — nothing else in the suite watches the console, which is how the
-`inert=""` warning on every entry to cards focus went unnoticed for as long as
-it did. The expected story sequence is derived from `src/data` rather than
-written out, so adding an event extends the walk instead of breaking it.
+It is in six files. `story-controls.spec.js` checks that the controls and
+search results stay in reach. `walkthrough.spec.js` is the one to run after a
+change that was not aimed at any of the others. It goes from the welcome
+screen through all 47 events and 4 interludes in order, checks the explore
+controls, every chart and its table in the data view, and a deep link, then
+covers the essentials on a phone viewport. Back/Forward belongs to
+`ux-improvements.spec.js`. The expected story sequence comes from `src/data`,
+so adding an event extends the walk without changing the spec.
 `audit-fixes.spec.js` pins the explore and data bugs from the last audit pass —
 filters against the current event, the keyboard chords, returning to the
 reader's place, the end card, the casualty scale, search, and the phone
@@ -55,7 +56,7 @@ mobile sheet's geometry. `ux-improvements.spec.js` covers keyboard and
 assistive technology, touch-target sizes, motion preference, routing, and the
 data view's click-through. `a11y-colour.spec.js` is the
 colour and accessibility floor: axe over every view in both themes at both
-widths, a contrast sweep across every rendered text node, chart series and
+widths, a text contrast sweep, chart series and
 legend legibility, focus-ring visibility, and the checks that no meaning rests
 on colour alone.
 
@@ -208,8 +209,8 @@ at 1.97:1.
 
 The old note was right that the scans missed it: they all start on event 101,
 which is `political`, the one type that already passed. There is now a
-per-type axe sweep, plus a test that walks the palette table and fails on any
-pairing under 4.5:1 in either theme. Item 10 covers the second pass, which
+per-type axe sweep, plus a test that checks rendered type and outcome badges
+against 4.5:1 in both themes. Item 10 covers the second pass, which
 found what this one had missed.
 
 ### 3. Holding an arrow key still drops steps

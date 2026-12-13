@@ -121,11 +121,10 @@ on load.
 
 | Source | Events |
 |---|---|
-| [American Battlefield Trust](https://www.battlefields.org/learn/revolutionary-war/battles) | 23 |
-| [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) | 16 |
-| [National Archives](https://www.archives.gov/) | 5 |
+| [American Battlefield Trust](https://www.battlefields.org/learn/revolutionary-war/battles) | 24 |
+| [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) | 15 |
+| [National Archives](https://www.archives.gov/) | 6 |
 | [Office of the Historian, Department of State](https://history.state.gov/) | 2 |
-| [United States Senate Historical Office](https://www.senate.gov/) | 1 |
 
 ## The war-wide figures
 
@@ -176,7 +175,7 @@ Casualty counts for this period mix killed, wounded, missing and captured, and
 different sources draw those lines differently. A "casualty" figure is not a
 death toll.
 
-Eleven events carry a "reading the numbers" note for exactly this reason, and
+Twelve events carry a "reading the numbers" note for exactly this reason, and
 they are the ones where the raw figure misleads most. More than 5,000 of the
 American total at Charleston were troops captured at the surrender. The Crown
 total at Yorktown includes the army that surrendered on 19 October; at
@@ -197,9 +196,9 @@ overrides the default column labels when it matters.
 
 ## The map geometry
 
-Coastlines, lakes and rivers derive from [Natural
-Earth](https://www.naturalearthdata.com/), pulled through `us-atlas`,
-`world-atlas` and `natural-earth-geojson` and generated into
+Coastlines come from `us-atlas` and `world-atlas`, lakes and rivers from
+[Natural Earth](https://www.naturalearthdata.com/) through
+`natural-earth-geojson`. The geometry is generated into
 `client/src/data/geo/` by `client/scripts/build-geo-data.mjs`. Do not
 hand-edit those files; rerun the script.
 

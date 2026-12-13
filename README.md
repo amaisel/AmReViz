@@ -3,7 +3,7 @@
 [![CI](https://github.com/amaisel/AmReViz/actions/workflows/ci.yml/badge.svg)](https://github.com/amaisel/AmReViz/actions/workflows/ci.yml)
 
 A map-led walk through the American Revolution, from the Stamp Act Congress in
-1765 to the Treaty of Paris in 1783. Forty-seven events, each one pinned to
+1765 to Washington’s resignation in 1783. Forty-seven events, each pinned to
 where it happened and linked to the source it came from, plus a data view for
 the numbers behind them.
 
@@ -24,8 +24,8 @@ estimates, and a link to the source. Move with `←` `→`, the scroll wheel, th
 Prev/Next buttons, or press Play and let it run.
 
 **The map is drawn, not tiled.** There is no basemap service behind it. The
-parchment is CSS and the coastlines, lakes and rivers are Natural Earth
-geometry rendered as an 18th-century engraved chart, with the thirteen colonies
+parchment is CSS. The map draws on US Atlas, World Atlas and Natural Earth
+for an 18th-century engraved chart, with the thirteen colonies
 outlined over it. When the story crosses the Atlantic — Franklin at Passy, the
 Commons vote, the treaty itself — the frame widens to put both shores on screen
 at once.
@@ -57,8 +57,8 @@ and making the map and charts usable from a keyboard or a screen reader.
 ## The sourcing
 
 Every one of the 47 events links to a public source — the National Park
-Service, the American Battlefield Trust, the National Archives, the Office of
-the Historian, and the Senate Historical Office. The aggregate figures come from
+Service, the American Battlefield Trust, the National Archives, and the Office
+of the Historian. The aggregate figures come from
 the Department of Veterans Affairs, the Army Center of Military History, and the
 Census Bureau's historical statistics.
 
@@ -72,20 +72,20 @@ because neither side was one nationality.
 it does and does not cover.
 
 [`tools/claim-check`](tools/claim-check) checks the sourcing mechanically: it
-splits each event into its 329 separate claims, asks a model whether the page
-the event cites supports each one, and requires a word-for-word quote from that
-page for every verdict. It runs against a hosted model through the `llm` CLI or
-a local one, and scores itself against cases with reference answers.
+splits the 47 events into 332 claims in all and asks a model whether each
+event’s cited page supports each claim. A verdict of "supported" or "partly"
+needs a word-for-word quote from that page. It runs against a hosted model
+through the `llm` CLI or a local one, and scores itself against cases with
+reference answers.
 
 ## Accessibility
 
 The app targets WCAG 2.2 AA and is tested against it rather than assumed to
 meet it, though no automated suite can show full conformance: axe (with its
 WCAG 2.2 target-size rule on) runs over every view in both themes at both
-widths, and a sweep
-measures the contrast of every rendered text node, since axe skips anything
-over a gradient or drawn by the charting library — which is exactly where the
-failures were.
+widths. A separate sweep checks text contrast, including chart labels. It
+skips disabled controls and text over gradients or images. The latter were
+checked separately by sampling rendered pixels.
 
 It is fully keyboard operable, honours `prefers-reduced-motion` down to the
 map's flights between events, announces each step to screen readers, gives
@@ -98,13 +98,20 @@ to, how it is verified, and what is still open.
 
 ## Running it
 
+Use npm and Node.js 20.19 or later in the 20.x series, or Node.js 22.12 or
+later. Start at the repo root.
+
 ```bash
 cd client
 npm install
 npm run dev        # http://localhost:5173
 ```
 
+For the checks, stay in `client/` or open a second terminal there. Install
+Playwright’s Chromium before the first run.
+
 ```bash
+npx playwright install --with-deps chromium
 npm run lint       # eslint, must be clean
 npm run build      # must be clean
 npm test           # runs the suite with its own server on 5174
@@ -116,16 +123,18 @@ running on 5173 alongside it. Set `AMREVIZ_TEST_URL` to point it at a server
 you are already running instead.
 
 `npm run walkthrough` is the repeatable pass over the whole thing: in from the
-welcome screen, through all 47 events and 4 interludes in order, every control
-in the explore view, every chart and its table in the data view, deep links and
-Back/Forward, then the same story on a phone — failing on any uncaught
-exception or console error it meets. `npm run walkthrough:shots` leaves a
-screenshot of each stop in `client/test-results/walkthrough/`.
+welcome screen, through all 47 events and 4 interludes in order, the explore
+controls, every chart and its table in the data view, and a deep link. It
+checks the sheet, navigation, controls and data view on a phone viewport.
+It fails on uncaught exceptions and unexpected console errors.
+`npm run walkthrough:shots` saves screenshots at selected stops in
+`client/test-results/walkthrough/`.
 
-Map geometry under `client/src/data/geo/` is generated, not hand-edited:
+Map geometry under `client/src/data/geo/` is generated, not hand-edited.
+To fetch the source data and rebuild it, run this from `client/`.
 
 ```bash
-cd client && node scripts/build-geo-data.mjs   # rewrites baseMap.js + colonyShapes.js
+node scripts/build-geo-data.mjs   # rewrites baseMap.js + colonyShapes.js
 ```
 
 ## How it is built
@@ -137,7 +146,7 @@ modules, and the whole thing deploys as a static site.
 ```
 client/
   src/components/   Explore view, map, cards, charts, mobile sheet
-  src/constants/    palette.js — every colour, with its measured contrast
+  src/constants/    palette.js for event types, outcomes, charts and sides
   src/styles/       the stylesheets, one per area, imported in order by App.css
   src/data/         events, interludes, metrics, image credits, generated geometry
   src/hooks/        hash routing, reduced motion, event images
@@ -146,8 +155,8 @@ client/
 ```
 
 Two files are worth knowing about before changing anything visual.
-`src/constants/palette.js` is the single source of truth for colour, and each
-entry records the contrast ratio it was chosen for.
+`client/src/constants/palette.js` sets the colours for event types, outcomes,
+charts and sides. The suite checks badge contrast in both themes.
 [`docs/ENGINEERING-LOG.md`](docs/ENGINEERING-LOG.md) is a running account of
 what has been measured, what was tried and reverted, and why — read it before
 re-litigating a decision.
