@@ -46,12 +46,12 @@ carry meaning meet 3:1 per WCAG 1.4.11.
 
 This is verified two ways, because one is not enough. axe runs over every view
 in both themes at both widths, 28 page states with every impact level counted,
-plus 8 more states where serious and critical violations fail the test. Every
-scan also turns on axe's `target-size` rule, its one automated check for a WCAG
-2.2 criterion, which axe ships switched off. Separately, a
-sweep walks every rendered text node, composites the translucent layers behind
-it, and measures the real ratio — which catches what axe skips: anything over a
-gradient, and anything the charting library draws. When that sweep was first
+plus 9 scans where serious and critical violations fail the test. The 28
+full scans and the 5 in `ux-audit.spec.js` turn on axe's `target-size` rule,
+which axe ships switched off. The 4 per-type scans use the defaults.
+Separately, a sweep measures text contrast, including the labels the charting
+library draws. It skips disabled controls and text over gradients or images
+(see below). When that sweep was first
 run against a codebase axe called clean, it found 13 failures, the worst of them
 a chart legend at 1.15:1.
 
@@ -109,6 +109,9 @@ Honest list. These are real and not yet fixed.
 
 ## Testing it yourself
 
+Follow the [setup steps](../README.md#running-it) through the Chromium install,
+then run this from the repo root.
+
 ```bash
 cd client
 npx playwright test tests/a11y-colour.spec.js
@@ -116,7 +119,7 @@ npx playwright test tests/a11y-colour.spec.js
 
 The colour sweep excludes two categories, both deliberately and both documented
 in the spec: controls at the end of their range, which WCAG 1.4.3 exempts, and
-text over a gradient, where declared colours do not describe what is rendered.
+text over a gradient or image, where declared colours do not describe what is rendered.
 The second group was verified separately by sampling rendered pixels — using
 true minimum and maximum luminance, because a thin glyph is under 8% of the
 pixels in its box and a percentile clips the ink away entirely, comparing

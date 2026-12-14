@@ -17,9 +17,10 @@
 //        surface measured 2.49:1 and #2C4B7A 1.97:1, which is what an inactive
 //        chip was painted in.
 //
-// Every pairing below is verified by a test rather than by eye; see
-// 'the event-type palette meets WCAG AA in both themes' in the Playwright
-// suite, which walks this table and fails on anything under 4.5:1.
+// The badge pairings are verified by a test rather than by eye; see
+// 'every type and outcome badge meets WCAG AA in both themes' in the
+// Playwright suite, which measures each rendered type and outcome badge and
+// fails on anything under 4.5:1.
 //
 // The gold keeps its hue and takes dark ink instead of being darkened into a
 // mustard: it is the colour of the parchment palette, and losing it to a
