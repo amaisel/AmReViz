@@ -71,7 +71,7 @@ export function evidenceInSource(evidence, sourceText) {
   if (!evidence || !evidence.trim()) return false;
   const hay = normalizeForMatch(sourceText);
   const pieces = normalizeForMatch(evidence)
-    .split(/\s*(?:\[\.\.\.\]|\.*…\.*|\.{3,})\s*/)
+    .split(/\s*(?:\[\.\.\.\]|\.{3,})\s*/) // NFKC has already turned … into ...
     .map((p) => p.replace(/^["']|["']$/g, '').trim())
     .filter((p) => p.length > 0);
   if (pieces.length === 0) return false;

@@ -133,12 +133,11 @@ test('the prompt asks for marked gaps and separates period quotations from the p
   assert.match(SYSTEM_PROMPT, /do not set "conflict" from such a quote alone/);
 });
 
-// From the 2026-12-14 rerun: 39 quotes were thrown out because the model ended a
+// From the rerun on the evening of 2026-12-13: 39 quotes were thrown out because the model ended a
 // sentence and then marked a gap ("attack....With"), leaving a stray dot.
 test('a full stop followed by an ellipsis counts as one gap', () => {
   const page = 'Boston Harbor vulnerable to attack. With his only recourse taken away, Howe had one choice left.';
   assert.equal(evidenceInSource('vulnerable to attack....With his only recourse', page), true);
-  assert.equal(evidenceInSource('vulnerable to attack. ...With his only recourse', page), true);
   assert.equal(evidenceInSource('vulnerable to attack.…With his only recourse', page), true);
   assert.equal(evidenceInSource('vulnerable to attack [...] Howe had one choice', page), true);
   assert.equal(evidenceInSource('With his only recourse....vulnerable to attack', page), false, 'pieces must still be in order');

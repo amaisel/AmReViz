@@ -48,7 +48,8 @@ const HELP = `amreviz claim checker
 
   node src/cli.mjs recheck --results results/<file>.json --out results/<new file>.json
       Re-apply the quote check to a saved run against the cached pages, keeping the
-      model's own verdicts and quotes. No model calls. Use it after changing the quote check.
+      model's own verdicts and quotes. No model calls. Use it after changing the quote check,
+      against the cache the run used (no fetch --refresh since).
 
 Options
   --backend llm|local|baseline   llm = the llm CLI; local = OpenAI-compatible server on this machine;
@@ -230,11 +231,13 @@ async function cmdCompare(opts) {
   const out = {};
   for (const [k, run] of Object.entries(runs)) out[k] = runNumbers(run);
   const reg = { before: opts.beforeReg, after: opts.afterReg };
+  if (Boolean(reg.before) !== Boolean(reg.after)) throw new Error('compare needs both --before-reg and --after-reg, or neither');
   if (reg.before && reg.after) {
     const { cases } = JSON.parse(await readFile(join(ROOT, 'cases', 'regressions.json'), 'utf8'));
     for (const [k, path] of Object.entries(reg)) {
       const run = await load(path);
-      const brief = (a) => ({ compared: a.compared, exact: Number(a.exact_agreement.toFixed(3)), kappa: Number(a.kappa.toFixed(2)), disagreements: a.disagreements.map((d) => d.key) });
+      const round = (x, n) => (x == null ? null : Number(x.toFixed(n)));
+      const brief = (a) => ({ compared: a.compared, exact: round(a.exact_agreement, 3), kappa: round(a.kappa, 2), disagreements: a.disagreements.map((d) => d.key) });
       out[k].regressions = {
         final: brief(agreement(joinRegressions(run, cases))),
         model: brief(agreement(joinRegressions(asModelVerdicts(run), cases))),
@@ -252,7 +255,7 @@ async function cmdRecheck(opts) {
   for (const ev of run.events) {
     if (!ev.claims?.length) continue;
     const source = await fetcher.get(ev.source_url);
-    if (!source.ok) throw new Error(`no cached copy of ${ev.source_url}; run fetch first`);
+    if (!source.ok) throw new Error(`no readable cached copy of ${ev.source_url} (${source.error ?? `HTTP ${source.status}`})`);
     const before = ev.claims.map((c) => c.verdict).join();
     ev.claims = recheckEvidence(ev.claims, source.text);
     ev.counts = tally(ev.claims);
