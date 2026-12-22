@@ -61,12 +61,17 @@ export function normalizeForMatch(s) {
     .trim();
 }
 
-/** Every piece of the quote (split at an ellipsis) must appear in the source, in order. */
+/**
+ * Every piece of the quote (split at an ellipsis) must appear in the source, in order.
+ * A run of three or more dots counts as one gap, so a sentence's own full stop
+ * followed by an ellipsis ("attack....With") splits cleanly instead of leaving a
+ * stray dot on the next piece.
+ */
 export function evidenceInSource(evidence, sourceText) {
   if (!evidence || !evidence.trim()) return false;
   const hay = normalizeForMatch(sourceText);
   const pieces = normalizeForMatch(evidence)
-    .split(/\s*(?:\.\.\.|…|\[\.\.\.\])\s*/)
+    .split(/\s*(?:\[\.\.\.\]|\.{3,})\s*/) // NFKC has already turned … into ...
     .map((p) => p.replace(/^["']|["']$/g, '').trim())
     .filter((p) => p.length > 0);
   if (pieces.length === 0) return false;
@@ -103,6 +108,24 @@ export function reconcile(claims, reply, sourceText) {
     };
     // A "supported" or "partly" verdict is only as good as the passage it points to.
     if (item.verdict !== 'not_supported' && !found) {
+      out.verdict = 'not_supported';
+      out.flag = 'evidence_not_in_source';
+    }
+    return out;
+  });
+}
+
+/**
+ * Re-applies the evidence rule to a saved result, using the model's own verdicts and
+ * quotes, so a fix to the quote check can be scored without calling a model again.
+ */
+export function recheckEvidence(claimResults, sourceText) {
+  return claimResults.map((c) => {
+    if (c.flag === 'no_answer' || !VERDICTS.includes(c.model_verdict)) return c;
+    const found = evidenceInSource(c.evidence, sourceText);
+    const out = { ...c, verdict: c.model_verdict, evidence_found: found };
+    delete out.flag;
+    if (c.model_verdict !== 'not_supported' && !found) {
       out.verdict = 'not_supported';
       out.flag = 'evidence_not_in_source';
     }

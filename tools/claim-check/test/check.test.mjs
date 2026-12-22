@@ -132,3 +132,32 @@ test('the prompt asks for marked gaps and separates period quotations from the p
   assert.match(SYSTEM_PROMPT, /period letter, diary, speech or document are that writer's words/);
   assert.match(SYSTEM_PROMPT, /do not set "conflict" from such a quote alone/);
 });
+
+// From the rerun on the evening of 2026-12-13: 39 quotes were thrown out because the model ended a
+// sentence and then marked a gap ("attack....With"), leaving a stray dot.
+test('a full stop followed by an ellipsis counts as one gap', () => {
+  const page = 'Boston Harbor vulnerable to attack. With his only recourse taken away, Howe had one choice left.';
+  assert.equal(evidenceInSource('vulnerable to attack....With his only recourse', page), true);
+  assert.equal(evidenceInSource('vulnerable to attack.…With his only recourse', page), true);
+  assert.equal(evidenceInSource('vulnerable to attack [...] Howe had one choice', page), true);
+  assert.equal(evidenceInSource('With his only recourse....vulnerable to attack', page), false, 'pieces must still be in order');
+  assert.equal(evidenceInSource('vulnerable to attack....Howe had two choices', page), false, 'each piece must still be on the page');
+});
+
+test('recheck re-applies the quote rule to saved verdicts without a model', async () => {
+  const { recheckEvidence } = await import('../src/check.mjs');
+  const page = 'The siege ended. The garrison sailed for Halifax.';
+  const saved = [
+    { id: 'a', model_verdict: 'supported', verdict: 'not_supported', flag: 'evidence_not_in_source', evidence: 'The siege ended....The garrison sailed', evidence_found: false },
+    { id: 'b', model_verdict: 'partly', verdict: 'partly', evidence: 'The army marched home', evidence_found: true },
+    { id: 'c', model_verdict: 'not_supported', verdict: 'not_supported', evidence: '', evidence_found: false },
+    { id: 'd', model_verdict: null, verdict: 'not_supported', flag: 'no_answer', evidence: '' },
+  ];
+  const [a, b, c, d] = recheckEvidence(saved, page);
+  assert.equal(a.verdict, 'supported');
+  assert.equal(a.flag, undefined);
+  assert.equal(b.verdict, 'not_supported');
+  assert.equal(b.flag, 'evidence_not_in_source');
+  assert.equal(c.verdict, 'not_supported');
+  assert.equal(d.flag, 'no_answer');
+});
