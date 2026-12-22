@@ -50,15 +50,19 @@ score was 73%, kappa 0.58, because one reference answer (the Chesapeake timing)
 was corrected after it. Two cases were added since; on the 15 both runs share,
 the model's verdicts agree 12 times in each run, with the same 3 disagreements.
 
-So the reference cases show no change between the runs: the move from 80% to
+So on the model's own verdicts, the reference cases show no change between the runs: the move from 80% to
 82% comes entirely from the 2 added cases. They also can't pin down the
 checker's accuracy. With 15 to 17 cases, 12 of 15 has a 95% interval of about
-55% to 93%, 14 of 17 about 59% to 94%, and 11 of 17 about 41% to 83%, and a
-kappa from so few cases is just as loose. The reference verdicts were also
+55% to 93%, 14 of 17 about 59% to 94%, and the rerun's final verdicts, 11 of 17,
+about 41% to 83% (lowered by the quote-check bug below). A kappa from so
+few cases is just as loose, and the cases come in related before and
+current pairs, so the real uncertainty is wider still. The reference verdicts were also
 written with a model's help, not hand-checked (see `cases/regressions.json`).
-Measuring the checker to within about 10 points would take roughly 60
-hand-labelled claims, and within 5 points roughly 250. `labels/human.csv`
-lists all 332 claims for that, still unlabelled.
+If agreement stays near 80%, measuring it to within about 10 points would
+take roughly 60 hand-labelled claims picked at random across all 47 events
+(claims on one event share a page, so labelling whole events needs more).
+Within 5 points needs most of the 332, so it is simpler to label them all.
+`labels/human.csv` lists every claim for that, still unlabelled.
 
 In the first run, one of the 46 readable pages was really a "page not found"
 page returned as a normal page. The checker now counts such pages as
