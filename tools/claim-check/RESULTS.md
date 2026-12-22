@@ -3,14 +3,20 @@
 The checker's first run (Terra through `llm` on agent-vm, 13 Dec 2026) flagged claims on the site
 that differed from their cited pages. Each flag was checked against other
 sources, the site and the checker were fixed (pull request #17), and the same
-model ran again that evening. This page compares the two runs. Every number below
-comes from the saved files and reproduces with:
+model ran again that evening. The rerun exposed a bug in the quote check, so
+its saved answers were then rechecked with the fixed check, with no model calls
+(`runs/2026-12-13-terra-after-rechecked/`). This page compares the first run
+with the rechecked rerun. Every number below comes from the saved files and
+reproduces with:
 
 ```bash
 node src/cli.mjs compare \
-  --before runs/2026-12-13-terra/check.json --after runs/2026-12-13-terra-after/check.json \
-  --before-reg runs/2026-12-13-terra/regressions.json --after-reg runs/2026-12-13-terra-after/regressions.json
+  --before runs/2026-12-13-terra/check.json --after runs/2026-12-13-terra-after-rechecked/check.json \
+  --before-reg runs/2026-12-13-terra/regressions.json --after-reg runs/2026-12-13-terra-after-rechecked/regressions.json
 ```
+
+Pointing `--after` at `runs/2026-12-13-terra-after/` gives the rerun's numbers
+before the recheck.
 
 ## What the fixes did to the flagged claims
 
@@ -19,7 +25,7 @@ node src/cli.mjs compare \
 | Camden casualties (was 1,050, now 1,900) | partly, contradicted by the page | supported |
 | 1st Rhode Island Regiment (was "integrated") | partly, contradicted by the page | partly, no contradiction |
 | French treaties, "Treaties signed: 2" | quote rejected, so not supported | partly, quote accepted |
-| Boston evacuation, "11-month siege" | read a 1776 letter's "ten tedious months" as the page's figure | notes correctly that the page gives no length (its quote was one of the 39 below) |
+| Boston evacuation, "11-month siege" | read a 1776 letter's "ten tedious months" as the page's figure | partly; notes correctly that the page gives no length |
 | First Continental Congress (dead link) | not checked | 4 claims checked |
 | Washington's resignation (dead link) | 0 of 5 supported | 3 of 5 supported |
 | Savannah, Guilford Courthouse, Oriskany | contradicted by the page | still contradicted |
@@ -35,26 +41,24 @@ from 8 to 6.
 
 ## Totals
 
-| | First run | Rerun |
-|---|---|---|
-| Events with a readable source | 46 of 47 | 47 of 47 |
-| Claims checked | 325 | 332 |
-| Model's own verdicts: supported / partly / not supported | 143 / 111 / 71 | 150 / 113 / 69 |
-| Final verdicts after the quote check | 143 / 110 / 72 | 132 / 92 / 108 |
-| Quotes rejected by the quote check | 1 | 39 |
-| Reference cases, model's verdicts: exact agreement, kappa | 80%, 0.67 (15 cases) | 82%, 0.69 (17 cases) |
-| Reference cases, final verdicts | 80%, 0.67 | 65%, 0.45 |
+| | First run | Rerun, rechecked | Rerun as saved |
+|---|---|---|---|
+| Events with a readable source | 46 of 47 | 47 of 47 | 47 of 47 |
+| Claims checked | 325 | 332 | 332 |
+| Model's own verdicts: supported / partly / not supported | 143 / 111 / 71 | 150 / 113 / 69 | 150 / 113 / 69 |
+| Final verdicts after the quote check | 143 / 110 / 72 | 149 / 110 / 73 | 132 / 92 / 108 |
+| Quotes rejected by the quote check | 1 | 4 | 39 |
+| Reference cases, final verdicts: exact agreement, kappa | 80%, 0.67 (15 cases) | 82%, 0.69 (17 cases) | 65%, 0.45 |
 
-Both reference-case rows score against today's cases. The first run's own saved
+Every reference-case figure scores against today's cases. The first run's own saved
 score was 73%, kappa 0.58, because one reference answer (the Chesapeake timing)
 was corrected after it. Two cases were added since; on the 15 both runs share,
 the model's verdicts agree 12 times in each run, with the same 3 disagreements.
 
-So on the model's own verdicts, the reference cases show no change between the runs: the move from 80% to
+So the reference cases show no change between the runs: the move from 80% to
 82% comes entirely from the 2 added cases. They also can't pin down the
 checker's accuracy. With 15 to 17 cases, 12 of 15 has a 95% interval of about
-55% to 93%, 14 of 17 about 59% to 94%, and the rerun's final verdicts, 11 of 17,
-about 41% to 83% (lowered by the quote-check bug below). A kappa from so
+55% to 93%, and 14 of 17 about 59% to 94%. A kappa from so
 few cases is just as loose, and the cases come in related before and
 current pairs, so the real uncertainty is wider still. The reference verdicts were also
 written with a model's help, not hand-checked (see `cases/regressions.json`).
@@ -70,26 +74,16 @@ unavailable.
 
 ## The quote check broke, and the rerun caught it
 
-The model's own verdicts held steady on the reference cases, but the final ones
-got worse, because the
-quote check threw out 39 quotes. The fix in #17 asked the model to mark gaps in
-a quote with "...". The model often put "..." straight after a full stop
+As saved, the rerun's final verdicts looked worse than the first run's, because
+the quote check threw out 39 quotes. The fix in #17 asked the model to mark gaps
+in a quote with "...". The model often put "..." straight after a full stop
 ("vulnerable to attack....With"), and the matcher split that at the first three
 dots, leaving a stray dot that is not on the page. All 39 rejected quotes have
-that pattern. On the reference cases, the three remaining disagreements under
-the model's own verdicts are the same three as in the first run.
+that pattern.
 
 The matcher now treats any run of three or more dots as one gap, with tests
-from the rerun's own quotes. The corrected final numbers need the cached pages,
-which live on agent-vm. Recheck against the same cache the rerun used (no
-`fetch --refresh` since), so the quotes are matched against the text the model
-saw. One command there recomputes them with no model calls:
-
-```bash
-node src/cli.mjs recheck --results runs/2026-12-13-terra-after/check.json --out results/after-rechecked.json
-node src/cli.mjs recheck --results runs/2026-12-13-terra-after/regressions.json --out results/after-rechecked-regressions.json
-```
-
-Until then, the model's-verdict rows above are the fairer comparison. Read the
-supported and partly counts as a ceiling: some of the 39 quotes may still fail
-for other reasons once rechecked.
+from the rerun's own quotes. `node src/cli.mjs recheck` re-applied the fixed
+check to the saved answers on agent-vm, against the same 41 cached pages the
+rerun used (none had changed since). 35 quotes now pass and 4 still fail, so
+those 4 claims stay downgraded. The model's verdicts and quotes are unchanged
+from the saved rerun; only the quote check's result differs.
