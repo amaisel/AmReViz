@@ -139,4 +139,5 @@ disagree with each other.
 Done the evening of 13 Dec on agent-vm; results are in `runs/2026-12-13-terra-after/`.
 [`RESULTS.md`](RESULTS.md) compares the two runs. The rerun also exposed a bug in
 the quote check that the fixes introduced, now fixed; `node src/cli.mjs recheck`
-re-applies the quote check to a saved run with no model calls.
+re-applies the quote check to a saved run with no model calls, and the rechecked
+rerun is in `runs/2026-12-13-terra-after-rechecked/`.
