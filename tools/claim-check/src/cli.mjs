@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { events as allEvents } from '../../../client/src/data/events.js';
 import { createBackend } from './backends.mjs';
-import { checkEvent, tally } from './check.mjs';
+import { checkEvent, recheckEvidence, rollup, tally } from './check.mjs';
 import { extractClaims } from './claims.mjs';
 import { parseCsv, toCsv } from './csv.mjs';
 import { agreement, formatAgreement, joinLabels, joinRegressions } from './score.mjs';
@@ -42,6 +42,13 @@ const HELP = `amreviz claim checker
 
   node src/cli.mjs report --results results/<file>.json
       Per-event table in Markdown.
+
+  node src/cli.mjs compare --before <check.json> --after <check.json> [--before-reg <file> --after-reg <file>]
+      The before-and-after numbers in RESULTS.md, from two saved runs. No model calls.
+
+  node src/cli.mjs recheck --results results/<file>.json --out results/<new file>.json
+      Re-apply the quote check to a saved run against the cached pages, keeping the
+      model's own verdicts and quotes. No model calls. Use it after changing the quote check.
 
 Options
   --backend llm|local|baseline   llm = the llm CLI; local = OpenAI-compatible server on this machine;
@@ -195,6 +202,75 @@ async function cmdScore(opts) {
   console.log(formatAgreement(`${results.backend} against ${opts.labels}`, agreement(rows)));
 }
 
+function runNumbers(run) {
+  const claims = run.events.flatMap((e) => e.claims);
+  const count = (key) => Object.fromEntries(['supported', 'partly', 'not_supported'].map((v) => [v, claims.filter((c) => c[key] === v).length]));
+  return {
+    events: run.events.length,
+    readable: run.events.filter((e) => e.verdict !== 'source_unavailable' && e.verdict !== 'model_error').length,
+    claims: claims.length,
+    final: count('verdict'),
+    model: count('model_verdict'),
+    conflicts: claims.filter((c) => c.conflict).length,
+    quotes_rejected: claims.filter((c) => c.flag === 'evidence_not_in_source').length,
+  };
+}
+
+// The model's own verdicts, before the quote check could downgrade them.
+const asModelVerdicts = (run) => ({
+  ...run,
+  events: run.events.map((e) => ({ ...e, claims: e.claims.map((c) => (VERDICT_NAMES.includes(c.model_verdict) ? { ...c, verdict: c.model_verdict } : c)) })),
+});
+const VERDICT_NAMES = ['supported', 'partly', 'not_supported'];
+
+async function cmdCompare(opts) {
+  if (!opts.before || !opts.after) throw new Error('compare needs --before and --after');
+  const load = async (p) => JSON.parse(await readFile(p, 'utf8'));
+  const runs = { before: await load(opts.before), after: await load(opts.after) };
+  const out = {};
+  for (const [k, run] of Object.entries(runs)) out[k] = runNumbers(run);
+  const reg = { before: opts.beforeReg, after: opts.afterReg };
+  if (reg.before && reg.after) {
+    const { cases } = JSON.parse(await readFile(join(ROOT, 'cases', 'regressions.json'), 'utf8'));
+    for (const [k, path] of Object.entries(reg)) {
+      const run = await load(path);
+      const brief = (a) => ({ compared: a.compared, exact: Number(a.exact_agreement.toFixed(3)), kappa: Number(a.kappa.toFixed(2)), disagreements: a.disagreements.map((d) => d.key) });
+      out[k].regressions = {
+        final: brief(agreement(joinRegressions(run, cases))),
+        model: brief(agreement(joinRegressions(asModelVerdicts(run), cases))),
+      };
+    }
+  }
+  console.log(JSON.stringify(out, null, 2));
+}
+
+async function cmdRecheck(opts) {
+  if (!opts.results || !opts.out) throw new Error('recheck needs --results and --out');
+  const run = JSON.parse(await readFile(opts.results, 'utf8'));
+  const fetcher = fetcherFor({ ...opts, offline: true });
+  let changed = 0;
+  for (const ev of run.events) {
+    if (!ev.claims?.length) continue;
+    const source = await fetcher.get(ev.source_url);
+    if (!source.ok) throw new Error(`no cached copy of ${ev.source_url}; run fetch first`);
+    const before = ev.claims.map((c) => c.verdict).join();
+    ev.claims = recheckEvidence(ev.claims, source.text);
+    ev.counts = tally(ev.claims);
+    ev.verdict = rollup(ev.claims);
+    if (ev.claims.map((c) => c.verdict).join() !== before) changed++;
+  }
+  run.rechecked_at = new Date().toISOString();
+  run.summary = summarize(run);
+  if (run.kind === 'regressions') {
+    const { cases } = JSON.parse(await readFile(join(ROOT, 'cases', 'regressions.json'), 'utf8'));
+    run.score = agreement(joinRegressions(run, cases));
+    console.log(formatAgreement(`Regression cases (${run.backend}, rechecked)`, run.score));
+  }
+  await save(resolve(opts.out), run);
+  console.log(JSON.stringify(run.summary, null, 2));
+  console.log(`\n${changed} events changed; wrote ${opts.out}`);
+}
+
 async function cmdReport(opts) {
   if (!opts.results) throw new Error('report needs --results');
   const run = JSON.parse(await readFile(opts.results, 'utf8'));
@@ -221,7 +297,7 @@ async function cmdReport(opts) {
   console.log(lines.join('\n'));
 }
 
-const COMMANDS = { fetch: cmdFetch, check: cmdCheck, regressions: cmdRegressions, 'label-sheet': cmdLabelSheet, score: cmdScore, report: cmdReport };
+const COMMANDS = { fetch: cmdFetch, check: cmdCheck, regressions: cmdRegressions, 'label-sheet': cmdLabelSheet, score: cmdScore, report: cmdReport, recheck: cmdRecheck, compare: cmdCompare };
 
 const opts = parseArgs(process.argv.slice(2));
 const fn = COMMANDS[opts.command];

@@ -134,19 +134,7 @@ disagree with each other.
 
 ### Rerun after the fixes
 
-Not yet run: this needs the `llm` models on agent-vm. On agent-vm, from a
-checkout of this branch:
-
-```bash
-cd amreviz/tools/claim-check
-node src/cli.mjs fetch --refresh
-node src/cli.mjs regressions --backend llm --model terra
-node src/cli.mjs check --backend llm --model terra
-node src/cli.mjs report --results results/<check file>.json > results/report.md
-```
-
-Then copy the two results files and the report into `runs/<date>-terra-rerun/`
-and compare with `runs/2026-12-13-terra/`: claims checked (325 before, 47 events
-now readable), supported / partly / not supported (143 / 110 / 72), contradicted
-(8), and regression agreement (80% exact, kappa 0.67, on 15 cases).
-
+Done the evening of 13 Dec on agent-vm; results are in `runs/2026-12-13-terra-after/`.
+[`RESULTS.md`](RESULTS.md) compares the two runs. The rerun also exposed a bug in
+the quote check that the fixes introduced, now fixed; `node src/cli.mjs recheck`
+re-applies the quote check to a saved run with no model calls.
