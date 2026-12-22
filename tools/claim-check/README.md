@@ -24,7 +24,7 @@ can say something the site later decided to soften.
 
 | Backend | What it uses | Cost |
 |---|---|---|
-| `llm` | the `llm` CLI, for example the Azure models on agent-vm (`terra`, `luna`, `sol`, `oss`) | Terra: well under $1 for all 47 events; Luna about a tenth of that |
+| `llm` | the `llm` CLI, for example the Azure models on agent-vm (`terra`, `luna`, `sol`, `oss`) | Terra: under $1 for all 47 events (estimate); Luna about a tenth of that |
 | `local` | an OpenAI-compatible server on this machine: `mlx_lm.server` (default `http://localhost:8080/v1`) or Ollama (`--base-url http://localhost:11434/v1`) | free |
 | `baseline` | no model: a claim passes when one sentence on the page holds all its numbers and most of its words | free |
 
@@ -85,13 +85,15 @@ Two things stand in until hand labels exist:
   It prints exact agreement, supported-versus-flagged agreement, Cohen's kappa,
   how many of the labelled problems the checker caught, and every disagreement.
   Rows left blank are ignored, so a partial sheet scores what it covers.
+  Label against the cached page text where possible, since the live page may
+  have changed since the run.
 
 ## Results so far
 
 `runs/2026-12-13-terra/` holds the first real run, GPT-6.1 Terra through `llm`
 on agent-vm:
 
-- **Regression cases**: 73% exact agreement, kappa 0.58, and every claim the
+- **Regression cases** (15 cases, too few to pin down accuracy; see [RESULTS.md](RESULTS.md)): 73% exact agreement, kappa 0.58, and every claim the
   reference answers flag was flagged. One reference answer was wrong: the
   Chesapeake reinforcement claim was labelled supported, but the cited page puts
   De Barras's arrival during the battle. With that label corrected, the same run
