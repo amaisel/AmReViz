@@ -20,7 +20,7 @@ before the recheck.
 
 ## What the fixes did to the flagged claims
 
-| Claim | First run | Rerun |
+| Claim | First run | Rerun, rechecked |
 |---|---|---|
 | Camden casualties (was 1,050, now 1,900) | partly, contradicted by the page | supported |
 | 1st Rhode Island Regiment (was "integrated") | partly, contradicted by the page | partly, no contradiction |
@@ -37,7 +37,9 @@ follows, the other contradicts it. The site now follows the narrative, and for
 Guilford Courthouse a note gives the range. For the
 Chesapeake, the cited page is the one that's wrong: other sources put De
 Barras's arrival about five days after the battle. Contradictions overall went
-from 8 to 6.
+from 8 to 6: Camden, Rhode Island and Boston cleared, and one new one appeared
+(the Kings Mountain figures). The Sullivan-Clinton dates are contradicted in
+both runs.
 
 ## Totals
 
@@ -53,9 +55,10 @@ from 8 to 6.
 Every reference-case figure scores against today's cases. The first run's own saved
 score was 73%, kappa 0.58, because one reference answer (the Chesapeake timing)
 was corrected after it. Two cases were added since; on the 15 both runs share,
-the model's verdicts agree 12 times in each run, with the same 3 disagreements.
+the final verdicts agree 12 times in each run, with the same 3 disagreements.
 
-So the reference cases show no change between the runs: the move from 80% to
+So the reference cases show no change between the first run and the rechecked
+rerun: the move from 80% to
 82% comes entirely from the 2 added cases. They also can't pin down the
 checker's accuracy. With 15 to 17 cases, 12 of 15 has a 95% interval of about
 55% to 93%, and 14 of 17 about 59% to 94%. A kappa from so
@@ -84,6 +87,9 @@ that pattern.
 The matcher now treats any run of three or more dots as one gap, with tests
 from the rerun's own quotes. `node src/cli.mjs recheck` re-applied the fixed
 check to the saved answers on agent-vm, against the same 41 cached pages the
-rerun used (none had changed since). 35 quotes now pass and 4 still fail, so
-those 4 claims stay downgraded. The model's verdicts and quotes are unchanged
+rerun used (none had changed since, per the agent-vm session). 35 quotes now pass
+and 4 still fail, so those 4 claims stay downgraded. At least one of the 4 has
+the "...." pattern too, so the fix is not what stops them: some other piece of
+each quote is not word for word on the page. Checking which needs the cached
+pages, and it hasn't been done. The model's verdicts and quotes are unchanged
 from the saved rerun; only the quote check's result differs.
