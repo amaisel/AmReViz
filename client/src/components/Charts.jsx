@@ -12,8 +12,11 @@ import {
   Cell,
   Legend,
   ReferenceLine,
+  LabelList,
+  useActiveTooltipLabel,
+  usePlotArea,
 } from 'recharts';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useId } from 'react';
 import { motion as Motion } from 'framer-motion';
 import { chartSeries, chartInk } from '../constants/palette';
 import useReducedMotion from '../hooks/useReducedMotion';
@@ -155,7 +158,23 @@ function formatYearTick(value) {
   return String(Math.round(value + SHARED_YEAR_ORIGIN));
 }
 
-const CustomTooltip = ({ active, payload, label, darkMode }) => {
+// Reports the year the tooltip is on, whether a pointer or the arrow keys put
+// it there. Recharts moves a keyboard reader along the chart but has no event
+// for it, and its own Enter only hides the tooltip.
+function ActiveLabelProbe({ onChange }) {
+  const label = useActiveTooltipLabel();
+  useEffect(() => { onChange(label); }, [label, onChange]);
+  return null;
+}
+
+// The Crown's hatch as a CSS background, for tooltip swatches that cannot
+// reference the chart's SVG pattern.
+const hatchSwatch = (hue) => `repeating-linear-gradient(135deg, ${hue} 0 2px, ${hue}55 2px 4px)`;
+
+const excludedLabel = ({ uncounted }, side) => (uncounted?.side === side ? uncounted.label : null);
+
+const CustomTooltip = ({ active, payload, label, darkMode, hatchHue }) => {
+  const excluded = payload?.[0]?.payload?.uncounted;
   if (active && payload && payload.length) {
     return (
       <div style={{
@@ -192,7 +211,7 @@ const CustomTooltip = ({ active, payload, label, darkMode }) => {
                 width: '9px',
                 height: '9px',
                 borderRadius: '2px',
-                background: entry.color,
+                background: String(entry.color).startsWith('url(') ? hatchSwatch(hatchHue) : entry.color,
                 flexShrink: 0
               }}
             />
@@ -201,6 +220,7 @@ const CustomTooltip = ({ active, payload, label, darkMode }) => {
                 ? { maximumFractionDigits: 3 }
                 : undefined)
               : entry.value}
+            {excluded && entry.dataKey === `${excluded.side}Casualties` && ` (excludes ${excluded.label})`}
           </p>
         ))}
       </div>
@@ -274,6 +294,7 @@ function ScrollFrame({ className, label, children }) {
       ref={ref}
       className={`chart-scroll-frame chart-scroll-frame--y ${more ? 'has-more' : ''} ${className ?? ''}`}
       tabIndex={0}
+      role="group"
       aria-label={label}
       onScroll={measure}
     >
@@ -304,6 +325,19 @@ export function ArmyChart({
   const [chartRef, { ticks: sharedTicks, scale }] = useChartMetrics();
   const px = (size) => Math.round(size * scale);
 
+  const activeYear = useRef(null);
+  const trackYear = useCallback((label) => {
+    activeYear.current = label == null ? null : Number(label) + (sharedTimeAxis ? SHARED_YEAR_ORIGIN : 0);
+  }, [sharedTimeAxis]);
+  // Captured, so Recharts does not also take Enter as "hide the tooltip".
+  const handleKeyDown = (event) => {
+    if (!onYearClick || (event.key !== 'Enter' && event.key !== ' ')) return;
+    if (!event.target.closest?.('.recharts-surface') || activeYear.current == null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onYearClick(activeYear.current);
+  };
+
   return (
     <Motion.div
       ref={chartRef}
@@ -311,6 +345,7 @@ export function ArmyChart({
       {...entrance(reduceMotion)}
       role="region"
       aria-label="American Troops Furnished by Year Chart"
+      onKeyDownCapture={handleKeyDown}
     >
       {!compact && (
         <>
@@ -321,7 +356,8 @@ export function ArmyChart({
             {sharedTimeAxis
               ? ' The campaign bars below share these years.'
               : ''}
-            {' '}Click a year to open it in the story.
+            {' '}Click a year to open it in the story, or select the chart and use the arrow
+            keys and Enter.
           </p>
         </>
       )}
@@ -338,6 +374,7 @@ export function ArmyChart({
             a year's marker reached nothing at all. On the chart it also means
             the whole column is the target, rather than an 11px dot. */}
         <AreaChart
+          aria-label={`American troops furnished by year. Left and right arrows move between years${onYearClick ? '; Enter opens the year in the story' : ''}.`}
           data={plotData}
           margin={timeMargin}
           onClick={(state) => {
@@ -347,6 +384,7 @@ export function ArmyChart({
           }}
           style={onYearClick ? { cursor: 'pointer' } : undefined}
         >
+          <ActiveLabelProbe onChange={trackYear} />
           <defs>
             <linearGradient id="colorContinental" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor={continental.hue} stopOpacity={0.8} />
@@ -500,7 +538,7 @@ export function TradeChart({ data, darkMode, source, compact = false }) {
         minWidth={0}
         initialDimension={{ width: 320, height: compact ? 200 : 280 }}
       >
-        <LineChart data={data} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
+        <LineChart aria-label="Colonial trade with England by year. Left and right arrows move between years." data={data} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
           <XAxis
             dataKey="year"
             stroke={textColor}
@@ -693,6 +731,35 @@ function CasualtyAxisTick({
   );
 }
 
+// Printed at the end of a bar whose total leaves something out: without it Fort
+// Washington, where some 2,800 Americans were captured, reads as the costlier
+// day for the Crown.
+function ExcludedLabel({ x, y, width, height, index, data, side, compact, size, fill }) {
+  const plot = usePlotArea();
+  const label = data[index] && excludedLabel(data[index], side);
+  if (!label) return null;
+  const left = Number(x) + Number(width) + 5;
+  const middle = Number(y) + Number(height) / 2 + size * 0.35;
+  const whole = `excl. ${label}`;
+  // Two lines when the bar leaves too little room for one, as Saratoga's does
+  // on the narrowest phones. Half an em a character is close enough to tell.
+  const fits = !plot || left + whole.length * size * 0.5 <= plot.x + plot.width + 12;
+  // Compact rows are tight: lift the upper bar's label off the bar below it.
+  const lift = compact && side === 'american' ? 2 : 0;
+  return (
+    <text className="casualty-excluded" fill={fill} fontSize={size} fontFamily="var(--font-body)">
+      {fits ? (
+        <tspan x={left} y={middle - lift}>{whole}</tspan>
+      ) : (
+        <>
+          <tspan x={left} y={middle - size * 0.55}>excl.</tspan>
+          <tspan x={left} y={middle + size * 0.55}>{label}</tspan>
+        </>
+      )}
+    </text>
+  );
+}
+
 export function CasualtiesChart({
   data,
   darkMode,
@@ -706,6 +773,7 @@ export function CasualtiesChart({
   const american = chartSeries('american', darkMode);
   const crown = chartSeries('british', darkMode);
   const reduceMotion = useReducedMotion();
+  const hatchId = `crown-hatch-${useId().replace(/[^\w-]/g, '')}`;
   const [hoveredIndex, setHoveredIndex] = useState(null);
   // Horizontal bars: one row per engagement so names stay readable and the
   // chart grows with the list instead of forcing a sideways scroll.
@@ -795,6 +863,11 @@ export function CasualtiesChart({
     tickLine: { stroke: textColor, strokeOpacity: 0.3 },
   };
 
+  const tableFigure = (d, side) => {
+    const label = excludedLabel(d, side);
+    return `${d[`${side}Casualties`].toLocaleString()}${label ? ` (excludes ${label})` : ''}`;
+  };
+
   const plot = (
     <ResponsiveContainer
       width="100%"
@@ -818,6 +891,15 @@ export function CasualtiesChart({
         // tabindex on inner <g>s; a click then frames the whole plot.
         accessibilityLayer={false}
       >
+        {/* The Crown bars are hatched as well as red, so the pair reads without
+            colour. The ground is the same red, lighter; the outline keeps the
+            bar's edge at full strength. */}
+        <defs>
+          <pattern id={hatchId} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="5" fill={crown.hue} fillOpacity="0.3" />
+            <rect width="2.5" height="5" fill={crown.hue} />
+          </pattern>
+        </defs>
         {/* The scale sits at the top, where the reader meets it first. The
             list is long — 23 rows at full height, and a scroll frame when
             compact — so an axis only at the foot was out of sight until the
@@ -850,7 +932,7 @@ export function CasualtiesChart({
           tickLine={{ stroke: textColor, strokeOpacity: 0.3 }}
         />
         <Tooltip
-          content={<CustomTooltip darkMode={darkMode} />}
+          content={<CustomTooltip darkMode={darkMode} hatchHue={crown.hue} />}
           cursor={false}
           trigger="hover"
         />
@@ -869,15 +951,21 @@ export function CasualtiesChart({
           radius={[0, 4, 4, 0]}
           barSize={px(compact ? 7 : 11)}
           activeBar={false}
-        />
+        >
+          <LabelList content={(props) => <ExcludedLabel {...props} data={data} side="american" compact={compact} size={px(compact ? 9 : 10)} fill={ink.body} />} />
+        </Bar>
         <Bar
           dataKey="britishCasualties"
           name="Crown / allied"
-          fill={crown.hue}
+          fill={`url(#${hatchId})`}
+          stroke={crown.hue}
+          strokeWidth={1}
           radius={[0, 4, 4, 0]}
           barSize={px(compact ? 7 : 11)}
           activeBar={false}
-        />
+        >
+          <LabelList content={(props) => <ExcludedLabel {...props} data={data} side="british" compact={compact} size={px(compact ? 9 : 10)} fill={ink.body} />} />
+        </Bar>
         {/* Never drawn (hide keeps it out of the bar groups too); it exists so
             the foot axis has data to derive its ticks from, since Recharts
             gives an axis with nothing bound to it a bare line. */}
@@ -894,14 +982,15 @@ export function CasualtiesChart({
       className={`chart-container casualties-chart ${compact ? 'compact' : ''}`}
       {...entrance(reduceMotion, compact ? 0 : 0.25)}
       role="region"
-      aria-label="Casualties by Major Battle Chart"
+      aria-label="Casualties by Battle Chart"
     >
       {!compact && (
         <>
-          <h3 className="chart-title">Casualties by Major Battle</h3>
+          <h3 className="chart-title">Casualties by Battle</h3>
           <p className="chart-takeaway">
             These selected engagements mix killed, wounded, missing, and captured; they must not
-            be added to estimate total war deaths. The list runs chronologically, earliest at the
+            be added to estimate total war deaths. A bar marked “excl.” leaves out the losses it
+            names. The list runs chronologically, earliest at the
             top. The axis uses a square-root scale so earlier, smaller fights remain readable
             beside later surrenders. Click a row to compare it below.
           </p>
@@ -929,13 +1018,13 @@ export function CasualtiesChart({
         </div>
       )}
       <ChartTable
-        caption="Estimated casualties by major battle"
+        caption="Estimated casualties by battle"
         columns={['Battle', 'Year', 'American / allied', 'Crown / allied']}
         rows={data.map((d) => [
           d.title,
           d.year,
-          d.americanCasualties.toLocaleString(),
-          d.britishCasualties.toLocaleString(),
+          tableFigure(d, 'american'),
+          tableFigure(d, 'british'),
         ])}
       />
     </Motion.div>
@@ -967,6 +1056,28 @@ export function CampaignTimeline({ data, darkMode, compact = false, sharedTimeAx
       endDate: c.end
     };
   });
+
+  // The region in words beside its bar, so it does not rest on the bar's
+  // colour. Late bars take it on their left, where there is room.
+  const regionTick = ({ x, y, width, height, index }) => {
+    const row = chartData[index];
+    if (!row) return null;
+    const before = row.start > SHARED_AXIS_DOMAIN[1] / 2 + 0.25;
+    const size = px(compact ? 9 : 10);
+    return (
+      <text
+        className="campaign-region"
+        x={before ? Number(x) - px(5) : Number(x) + Number(width) + px(5)}
+        y={Number(y) + Number(height) / 2 + size * 0.35}
+        textAnchor={before ? 'end' : 'start'}
+        fill={ink.body}
+        fontSize={size}
+        fontFamily="var(--font-body)"
+      >
+        {REGION_NAMES[row.region] ?? row.region}
+      </text>
+    );
+  };
 
   const reduceMotion = useReducedMotion();
   const timeMargin = sharedTimeAxis
@@ -1008,7 +1119,7 @@ export function CampaignTimeline({ data, darkMode, compact = false, sharedTimeAx
         minWidth={0}
         initialDimension={{ width: 320, height: compact ? 240 : Math.max(300, data.length * (sharedTimeAxis ? 42 : 36)) }}
       >
-        <BarChart data={chartData} layout="vertical" margin={timeMargin}>
+        <BarChart aria-label="Military campaigns by date. Arrow keys move between campaigns." data={chartData} layout="vertical" margin={timeMargin}>
           <XAxis
             type="number"
             tickFormatter={formatYearTick}
@@ -1067,6 +1178,7 @@ export function CampaignTimeline({ data, darkMode, compact = false, sharedTimeAx
             {chartData.map((entry, i) => (
               <Cell key={i} fill={regionColors[entry.region]} fillOpacity={0.9} />
             ))}
+            <LabelList content={regionTick} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>

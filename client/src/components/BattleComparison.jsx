@@ -99,6 +99,9 @@ export default function BattleComparison({ battles, darkMode, selectedId: select
                   <AnimatedCounter value={selected.casualties.american} className="comparison-value casualty" duration={0.8} />
                   <span className="comparison-rate">({calculateRate(selected.casualties.american, selected.forces.american)})</span>
                 </div>
+                {selected.uncounted?.side === 'american' && (
+                  <span className="comparison-rate">excludes {selected.uncounted.label}</span>
+                )}
               </div>
               <div className="comparison-bar">
                 <Motion.div
@@ -127,6 +130,9 @@ export default function BattleComparison({ battles, darkMode, selectedId: select
                   <AnimatedCounter value={selected.casualties.british} className="comparison-value casualty" duration={0.8} />
                   <span className="comparison-rate">({calculateRate(selected.casualties.british, selected.forces.british)})</span>
                 </div>
+                {selected.uncounted?.side === 'british' && (
+                  <span className="comparison-rate">excludes {selected.uncounted.label}</span>
+                )}
               </div>
               <div className="comparison-bar">
                 <Motion.div

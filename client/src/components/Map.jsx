@@ -92,12 +92,13 @@ const sideLabel = (event) => {
   return result || side;
 };
 
-const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => {
+const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0, others = 0) => {
   const { type, side } = event;
   const label = [
     event.title,
     event.date && new Date(event.date).getUTCFullYear(),
     sideLabel(event),
+    others > 0 && `and ${others} more ${others === 1 ? 'event' : 'events'} close by`,
   ].filter(Boolean).join(', ');
 
   // Depth-of-field: markers far from active shrink and fade
@@ -147,6 +148,7 @@ const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => 
           role="button"
           tabindex="0"
           aria-label="${label.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"
+          ${others > 0 ? 'aria-haspopup="dialog"' : ''}
           style="
           width: ${size}px;
           height: ${size}px;
@@ -163,6 +165,7 @@ const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => 
         ">
           <div style="width: ${symbolSize}px; height: ${symbolSize}px;">${getSymbolSvg(type, textColor)}</div>
         </div>
+        ${others > 0 ? `<span class="marker-count" aria-hidden="true">${others + 1}</span>` : ''}
       </div>
     `,
     iconSize: [size, size],
@@ -171,11 +174,11 @@ const createEventIcon = (event, isActive, isFuture = false, proximity = 1.0) => 
 };
 
 // Memoized Event Marker to prevent flickering
-const EventMarker = memo(({ event, isActive, isFuture, proximity, onClick }) => {
+const EventMarker = memo(({ event, isActive, isFuture, proximity, onClick, others = 0 }) => {
   const stableProximity = Math.round(proximity * 100) / 100;
   const icon = useMemo(() => {
-    return createEventIcon(event, isActive, isFuture, stableProximity);
-  }, [event, isActive, isFuture, stableProximity]);
+    return createEventIcon(event, isActive, isFuture, stableProximity, others);
+  }, [event, isActive, isFuture, stableProximity, others]);
 
   return (
     <Marker
@@ -196,9 +199,121 @@ const EventMarker = memo(({ event, isActive, isFuture, proximity, onClick }) => 
     prev.event.id === next.event.id &&
     prev.isActive === next.isActive &&
     prev.isFuture === next.isFuture &&
+    prev.others === next.others &&
     Math.round(prev.proximity * 100) === Math.round(next.proximity * 100) // Stabilize proximity changes
   );
 });
+
+// Touch only. A finger needs about 44px, and at the story's zoom the markers
+// around Boston, New York and Philadelphia sit far closer than that: on a phone
+// eight of the 23 on screen at Monmouth could not be tapped at all. So on a
+// touchscreen, markers nearer than one target width share a marker with a
+// count, and tapping it lists them.
+const TOUCH_TARGET = 44;
+const COARSE_POINTER = '(hover: none) and (pointer: coarse)';
+
+function groupForTouch(map, events, activeEventId, zoom) {
+  const active = events.find((e) => e.id === activeEventId);
+  // The active event leads its group, so the story's marker never disappears
+  // into another one.
+  const ordered = active ? [active, ...events.filter((e) => e !== active)] : events;
+  const groups = [];
+  for (const event of ordered) {
+    const at = map.project([event.lat, event.lng], zoom);
+    const near = groups
+      .map((g) => ({ g, d: g.at.distanceTo(at) }))
+      .filter(({ d }) => d < TOUCH_TARGET)
+      .sort((a, b) => a.d - b.d)[0];
+    if (near) near.g.members.push(event);
+    else groups.push({ at, lead: event, members: [event] });
+  }
+  return groups;
+}
+
+function EventMarkers({ events, activeEventId, isFutureEvent, onEventClick, onOpenGroup }) {
+  const map = useMap();
+  const [coarse, setCoarse] = useState(() => window.matchMedia(COARSE_POINTER).matches);
+  const [zoom, setZoom] = useState(() => map.getZoom());
+
+  useEffect(() => {
+    const query = window.matchMedia(COARSE_POINTER);
+    const onChange = (e) => setCoarse(e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  // zoomend, not zoom: regrouping on every frame of a flight would rebuild the
+  // markers while the camera is moving.
+  useEffect(() => {
+    const onZoom = () => setZoom(map.getZoom());
+    map.on('zoomend', onZoom);
+    return () => { map.off('zoomend', onZoom); };
+  }, [map]);
+
+  const groups = useMemo(
+    () => (coarse
+      ? groupForTouch(map, events, activeEventId, zoom)
+      : events.map((event) => ({ lead: event, members: [event] }))),
+    [coarse, map, events, activeEventId, zoom],
+  );
+
+  return groups.map(({ lead, members }) => (
+    <EventMarker
+      // The members are part of the key: the marker's memo ignores onClick, so
+      // a group whose list changed has to be a new marker.
+      key={members.map((e) => e.id).sort((a, b) => a - b).join('-')}
+      event={lead}
+      isActive={lead.id === activeEventId}
+      isFuture={isFutureEvent(lead)}
+      // Fixed proximity — per-hop distance recalculation rebuilt every
+      // marker's HTML icon and was a major source of hop jank.
+      proximity={lead.id === activeEventId ? 1 : 0.75}
+      others={members.length - 1}
+      onClick={() => (members.length > 1 ? onOpenGroup(members) : onEventClick(lead.id))}
+    />
+  ));
+}
+
+// The events behind one shared marker, in story order.
+function MarkerGroupList({ members, activeEventId, darkMode, onChoose, onClose }) {
+  const panelRef = useRef(null);
+  useEffect(() => { panelRef.current?.querySelector('button')?.focus(); }, []);
+
+  const handleKeyDown = (e) => {
+    // The story listens for these on window; the open list owns them.
+    e.stopPropagation();
+    if (e.key === 'Escape') onClose();
+  };
+
+  return (
+    <div
+      ref={panelRef}
+      className={`marker-group-list ${darkMode ? 'dark' : ''}`}
+      role="dialog"
+      aria-label={`${members.length} events close together`}
+      onKeyDown={handleKeyDown}
+    >
+      <div className="marker-group-head">
+        <span>{members.length} events here</span>
+        <button type="button" onClick={onClose} aria-label="Close list">×</button>
+      </div>
+      <ul>
+        {members.map((event) => (
+          <li key={event.id}>
+            <button
+              type="button"
+              aria-current={event.id === activeEventId ? 'true' : undefined}
+              onClick={() => onChoose(event.id)}
+            >
+              <span className="marker-group-year">{event.year}</span>
+              {event.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 const createColonyLabel = (abbrev, darkMode) => {
   const textColor = darkMode ? 'rgba(220, 200, 180, 0.92)' : 'rgba(55, 38, 22, 0.88)';
@@ -948,11 +1063,15 @@ export default function Map({
   // The mobile bottom sheet covers part of the map; desktop uses a side rail.
   const coveredRatio = isMobile ? MOBILE_SHEET_PEEK_RATIO : 0;
 
-  const visibleEvents = events.filter(event => {
-    if (!hideFutureEvents) return true;
-    if (!activeEventDate) return true;
-    return new Date(event.date) <= activeEventDate;
-  });
+  const visibleEvents = useMemo(() => {
+    const until = events.find((e) => e.id === activeEventId)?.date;
+    if (!hideFutureEvents || !until) return events;
+    return events.filter((event) => new Date(event.date) <= new Date(until));
+  }, [events, activeEventId, hideFutureEvents]);
+
+  // Tied to the event it was opened on, so stepping the story closes it.
+  const [openGroup, setOpenGroup] = useState(null);
+  const groupMembers = openGroup && openGroup.activeEventId === activeEventId ? openGroup.members : null;
 
   const isFutureEvent = (event) => {
     if (!activeEventDate) return false;
@@ -1079,19 +1198,29 @@ export default function Map({
 
         <TrailYearMarkers events={events} activeEventId={activeEventId} darkMode={darkMode} />
 
-        {visibleEvents.map((event) => (
-          <EventMarker
-            key={event.id}
-            event={event}
-            isActive={event.id === activeEventId}
-            isFuture={isFutureEvent(event)}
-            // Fixed proximity — per-hop distance recalculation rebuilt every
-            // marker's HTML icon and was a major source of hop jank.
-            proximity={event.id === activeEventId ? 1 : 0.75}
-            onClick={() => handleEventClick(event.id)}
-          />
-        ))}
+        <EventMarkers
+          events={visibleEvents}
+          activeEventId={activeEventId}
+          isFutureEvent={isFutureEvent}
+          onEventClick={handleEventClick}
+          onOpenGroup={(members) => setOpenGroup({
+            activeEventId,
+            members: [...members].sort((a, b) => a.date.localeCompare(b.date)),
+          })}
+        />
       </MapContainer>
+      {groupMembers && (
+        <MarkerGroupList
+          members={groupMembers}
+          activeEventId={activeEventId}
+          darkMode={darkMode}
+          onChoose={(id) => {
+            setOpenGroup(null);
+            handleEventClick(id);
+          }}
+          onClose={() => setOpenGroup(null)}
+        />
+      )}
     </div>
   );
 }

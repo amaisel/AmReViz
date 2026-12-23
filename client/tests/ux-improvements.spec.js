@@ -237,7 +237,7 @@ test.describe('Touch', () => {
   // Measured on a 390px phone before this: the view toggle was 60x22 and
   // 42x22, the theme toggle 32x32, the speed control 30x22, the preset chips
   // 22px tall, and the map's only zoom buttons 30x30.
-  test('every control a thumb needs is at least 40px', async ({ page }) => {
+  test('every control a thumb needs is at least 44px', async ({ page }) => {
     await page.goto(`${baseUrl}#/explore/5`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.bottom-sheet')).toBeVisible();
     await page.getByRole('button', { name: 'Story controls' }).click();
@@ -262,7 +262,7 @@ test.describe('Touch', () => {
         for (const el of nodes) {
           const r = el.getBoundingClientRect();
           if (r.width === 0 && r.height === 0) continue;
-          if (r.width < 40 || r.height < 40) {
+          if (Math.round(r.width) < 44 || Math.round(r.height) < 44) {
             bad.push({ sel, size: `${Math.round(r.width)}x${Math.round(r.height)}` });
           }
         }
@@ -544,7 +544,7 @@ test.describe('Data view', () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
 
-    const chart = page.getByRole('region', { name: 'Casualties by Major Battle Chart' });
+    const chart = page.getByRole('region', { name: 'Casualties by Battle Chart' });
     // Scroll the chart, not the bar: Recharts re-renders on the resize that
     // scrolling triggers, and a bar resolved beforehand detaches mid-action.
     await chart.scrollIntoViewIfNeeded();
@@ -637,15 +637,16 @@ test.describe('Data view', () => {
     await assertAligned();
   });
 
-  test('the source citations are reachable targets on a phone', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test('the source citations are reachable targets on a phone', async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'War in Numbers' })).toBeVisible();
 
-    const small = await page.locator('.data-method-links a').evaluateAll((els) => els
+    const small = await page.locator('.data-method-links a, .chart-source').evaluateAll((els) => els
       .map((el) => ({ text: el.textContent.trim(), h: Math.round(el.getBoundingClientRect().height) }))
-      .filter((el) => el.h < 32));
+      .filter((el) => el.h < 44));
     expect(small, 'citation links were 19px tall').toEqual([]);
+    await page.close();
   });
 });
 

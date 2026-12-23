@@ -303,7 +303,7 @@ test.describe('AmReViz — full walkthrough', () => {
     const charts = [
       'American Troops Furnished by Year Chart',
       'Colonial Trade Chart',
-      'Casualties by Major Battle Chart',
+      'Casualties by Battle Chart',
       'Military Campaigns Timeline',
     ];
     for (const name of charts) {
