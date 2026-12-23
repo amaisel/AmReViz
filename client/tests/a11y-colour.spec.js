@@ -152,6 +152,22 @@ test.describe('axe on a touchscreen', () => {
       .reduce((n, el) => n + Number(el.querySelector('.marker-count')?.textContent ?? 1), 0));
     expect(total).toBe(events.findIndex((e) => e.slug === 'battle-of-trenton') + 1);
   });
+
+  test('a shared marker still opens after the story moves on', async ({ page }) => {
+    await quietFirstVisit(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${baseUrl}#/explore/battle-of-monmouth`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.event-card-title').first()).toHaveText('Battle of Monmouth');
+    await page.getByRole('button', { name: 'Next event' }).tap();
+    await expect(page.locator('.event-card-title').first()).not.toHaveText('Battle of Monmouth');
+    await page.waitForTimeout(1200);
+    // A group the active event isn't in: its marker is unchanged by the move.
+    const title = await page.locator('.event-card-title').first().textContent();
+    const idle = page.locator(`.custom-marker [aria-haspopup="dialog"]:not([aria-label^="${title}"])`);
+    expect(await idle.count()).toBeGreaterThan(0);
+    await idle.first().dispatchEvent('click');
+    await expect(page.getByRole('dialog', { name: /events close together/ })).toBeVisible();
+  });
 });
 
 test.describe('Charts from the keyboard', () => {

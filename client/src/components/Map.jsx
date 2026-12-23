@@ -261,7 +261,9 @@ function EventMarkers({ events, activeEventId, isFutureEvent, onEventClick, onOp
     <EventMarker
       // The members are part of the key: the marker's memo ignores onClick, so
       // a group whose list changed has to be a new marker.
-      key={members.map((e) => e.id).sort((a, b) => a - b).join('-')}
+      // EventMarker's memo ignores onClick, so a group's key changes with the active event
+      // to give it a fresh handler.
+      key={`${members.length > 1 ? activeEventId : ''}:${members.map((e) => e.id).sort((a, b) => a - b).join('-')}`}
       event={lead}
       isActive={lead.id === activeEventId}
       isFuture={isFutureEvent(lead)}

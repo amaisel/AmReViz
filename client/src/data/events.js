@@ -130,7 +130,7 @@ export const events = [
     "lng": -75.1475,
     "type": "political",
     "side": "american",
-    "description": "Delegates from 12 colonies (Georgia sent none) met at Carpenters' Hall to coordinate a response to the Intolerable Acts. They created the Continental Association to boycott British goods adopted a Declaration of Rights setting out colonial grievances, and sent a separate petition to King George III.",
+    "description": "Delegates from 12 colonies (Georgia sent none) met at Carpenters' Hall to coordinate a response to the Intolerable Acts. They created the Continental Association to boycott British goods, adopted a Declaration of Rights setting out colonial grievances, and sent a separate petition to King George III.",
     "significance": "First unified colonial action; established framework for intercolonial cooperation that would become the foundation of American government.",
     "source": {
       "label": "National Archives — The First Continental Congress Convenes",
@@ -507,7 +507,7 @@ export const events = [
     "description": "Benjamin Franklin sailed from Philadelphia in October aboard the Reprisal, landed at Auray in Brittany in early December, and reached Paris on December 21 to join Silas Deane and Arthur Lee. France was already funnelling covert money and munitions through a front company; the commissioners' task was to convert that quiet help into an open alliance. Franklin settled at Passy and made himself the most recognisable American in Europe.",
     "significance": "The war's other front was diplomatic, and it ran through Paris for seven years. Nothing France later did—the fleet at the Chesapeake, the siege guns at Yorktown, the money that kept Congress solvent—was available until someone won the argument here.",
     "source": {
-      "label": "National Archives, Founders Online — Franklin's Arrival in Paris",
+      "label": "National Archives, Founders Online — William Temple Franklin to Benjamin Franklin, 24 December 1776",
       "url": "https://founders.archives.gov/documents/Franklin/01-23-02-0042"
     }
   },

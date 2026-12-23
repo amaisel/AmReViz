@@ -76,7 +76,7 @@ splits the 47 events into claims (332 in the published run) and asks a model whe
 event’s cited page supports each claim. A verdict of "supported" or "partly"
 needs a word-for-word quote from that page. It runs against a hosted model
 through the `llm` CLI or a local one, and scores itself against cases with
-reference answers. In the published run the cited pages fully supported 149 of
+reference answers. In the second run the cited pages fully supported 149 of
 the 332 claims, partly supported 110 and did not support 73. Since that run I
 have edited some event text and replaced eight of the citations, so those counts
 describe the earlier version. [`RESULTS.md`](tools/claim-check/RESULTS.md) shows what its first run
