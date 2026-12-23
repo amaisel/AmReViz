@@ -93,43 +93,45 @@ export function reconcile(claims, reply, sourceText) {
   return claims.map((claim) => {
     const item = byId.get(claim.id);
     if (!item || !VERDICTS.includes(item.verdict)) {
-      return { ...claim, verdict: 'not_supported', model_verdict: item?.verdict ?? null, conflict: false, evidence: '', evidence_found: false, note: 'The model gave no valid verdict for this claim.', flag: 'no_answer' };
+      return { ...claim, verdict: 'not_supported', model_verdict: item?.verdict ?? null, model_conflict: item?.conflict === true, conflict: false, evidence: '', evidence_found: false, note: 'The model gave no valid verdict for this claim.', flag: 'no_answer' };
     }
     const evidence = typeof item.evidence === 'string' ? item.evidence.trim().slice(0, 400) : '';
-    const found = evidenceInSource(evidence, sourceText);
-    const out = {
+    return applyEvidenceRule({
       ...claim,
-      verdict: item.verdict,
       model_verdict: item.verdict,
-      conflict: item.conflict === true,
+      model_conflict: item.conflict === true,
       evidence,
-      evidence_found: found,
       note: typeof item.note === 'string' ? item.note.trim() : '',
-    };
-    // A "supported" or "partly" verdict is only as good as the passage it points to.
-    if (item.verdict !== 'not_supported' && !found) {
-      out.verdict = 'not_supported';
-      out.flag = 'evidence_not_in_source';
-    }
-    return out;
+    }, sourceText);
   });
 }
 
+function applyEvidenceRule(c, sourceText) {
+  const found = evidenceInSource(c.evidence, sourceText);
+  // Older saved reports stored the model's raw conflict assertion in conflict.
+  const modelConflict = c.model_conflict ?? (c.conflict === true);
+  const out = {
+    ...c, verdict: c.model_verdict, model_conflict: modelConflict,
+    conflict: modelConflict && found, evidence_found: found,
+  };
+  delete out.flag;
+  // A claim of contradiction must identify a passage, even when the model says
+  // not_supported. Silence alone can still justify not_supported without a quote.
+  if (!found && (c.model_verdict !== 'not_supported' || modelConflict)) {
+    out.verdict = 'not_supported';
+    out.flag = 'evidence_not_in_source';
+  }
+  return out;
+}
+
 /**
- * Re-applies the evidence rule to a saved result, using the model's own verdicts and
- * quotes, so a fix to the quote check can be scored without calling a model again.
+ * Re-applies the evidence rule to a saved result, using the model's own verdicts,
+ * conflict assertions and quotes, without calling a model again.
  */
 export function recheckEvidence(claimResults, sourceText) {
   return claimResults.map((c) => {
     if (c.flag === 'no_answer' || !VERDICTS.includes(c.model_verdict)) return c;
-    const found = evidenceInSource(c.evidence, sourceText);
-    const out = { ...c, verdict: c.model_verdict, evidence_found: found };
-    delete out.flag;
-    if (c.model_verdict !== 'not_supported' && !found) {
-      out.verdict = 'not_supported';
-      out.flag = 'evidence_not_in_source';
-    }
-    return out;
+    return applyEvidenceRule(c, sourceText);
   });
 }
 
@@ -142,11 +144,16 @@ export function rollup(claimResults) {
   return 'partly';
 }
 
+// A saved legacy conflict assertion may predate the evidence gate.
+export const verifiedConflict = (c) => c.conflict === true && c.evidence_found === true;
+export const modelConflict = (c) => c.model_conflict ?? (c.conflict === true);
+
 export function tally(claimResults) {
-  const t = { supported: 0, partly: 0, not_supported: 0, conflicts: 0, evidence_not_in_source: 0 };
+  const t = { supported: 0, partly: 0, not_supported: 0, conflicts: 0, model_conflicts: 0, evidence_not_in_source: 0 };
   for (const c of claimResults) {
     t[c.verdict] = (t[c.verdict] ?? 0) + 1;
-    if (c.conflict) t.conflicts++;
+    if (verifiedConflict(c)) t.conflicts++;
+    if (modelConflict(c)) t.model_conflicts++;
     if (c.flag === 'evidence_not_in_source') t.evidence_not_in_source++;
   }
   return t;

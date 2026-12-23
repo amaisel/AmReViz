@@ -103,3 +103,33 @@ test('the hand label template has one row per claim', () => {
   const sheet = parseCsv(readFileSync(new URL('../labels/human.csv', import.meta.url), 'utf8'));
   assert.equal(sheet.length, total);
 });
+
+test('agreement exposes valid-label coverage and end-to-end results including absent answers', () => {
+  const a = agreement([
+    { key: '1', expected: 'supported', got: 'supported' },
+    { key: '2', expected: 'not_supported', got: 'not_supported' },
+    { key: '3', expected: 'partly', got: 'missing' },
+    { key: '4', expected: 'not_supported', got: 'invalid' },
+    { key: '5', expected: 'invalid', got: 'supported' },
+  ]);
+  assert.equal(a.compared, 2);
+  assert.equal(a.eligible, 4);
+  assert.equal(a.invalid_labels, 1);
+  assert.equal(a.coverage, 0.5);
+  assert.equal(a.exact_agreement, 1);
+  assert.equal(a.exact_all_labeled, 0.5);
+  assert.equal(a.binary_all_labeled, 0.5);
+  assert.equal(a.flag_recall, 1);
+  assert.equal(a.flag_recall_all_labeled, 1 / 3);
+  assert.match(formatAgreement('Test', a), /coverage 50%/);
+});
+
+test('no model verdicts produces zero coverage, not perfect agreement', () => {
+  const a = agreement([{ key: '1', expected: 'partly', got: 'missing' }]);
+  assert.equal(a.coverage, 0);
+  assert.equal(a.exact_agreement, null);
+  assert.equal(a.exact_all_labeled, 0);
+  assert.equal(a.flag_recall_all_labeled, 0);
+  assert.equal(agreement([]).coverage, null);
+  assert.equal(agreement([]).exact_all_labeled, null);
+});

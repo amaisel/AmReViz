@@ -161,3 +161,32 @@ test('recheck re-applies the quote rule to saved verdicts without a model', asyn
   assert.equal(c.verdict, 'not_supported');
   assert.equal(d.flag, 'no_answer');
 });
+
+test('an alleged conflict needs evidence found in the page, including not_supported verdicts', () => {
+  const input = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
+  const out = reconcile(input, { claims: [
+    { id: 'a', verdict: 'not_supported', conflict: true, evidence: 'invented words' },
+    { id: 'b', verdict: 'partly', conflict: true, evidence: '' },
+    { id: 'c', verdict: 'not_supported', conflict: true, evidence: 'source passage' },
+    { id: 'd', verdict: 'not_supported', conflict: false, evidence: '' },
+  ] }, 'source passage');
+  assert.deepEqual(out.map(c => c.conflict), [false, false, true, false]);
+  assert.deepEqual(out.map(c => c.model_conflict), [true, true, true, false]);
+  assert.equal(out[0].flag, 'evidence_not_in_source');
+  assert.equal(out[1].flag, 'evidence_not_in_source');
+  assert.equal(out[3].flag, undefined, 'source silence may justify not_supported');
+});
+
+test('rechecking a conflict preserves the raw assertion and can restore it when evidence is found', async () => {
+  const { recheckEvidence } = await import('../src/check.mjs');
+  const legacy = [{ id: 'a', model_verdict: 'not_supported', verdict: 'not_supported',
+    conflict: true, evidence: 'source passage', evidence_found: true }];
+  const [missing] = recheckEvidence(legacy, 'another page');
+  assert.equal(missing.conflict, false);
+  assert.equal(missing.model_conflict, true);
+  assert.equal(missing.flag, 'evidence_not_in_source');
+  const [found] = recheckEvidence([missing], 'source passage');
+  assert.equal(found.conflict, true);
+  assert.equal(found.model_conflict, true);
+  assert.equal(found.flag, undefined);
+});
