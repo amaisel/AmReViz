@@ -75,3 +75,13 @@ export function extractClaims(event) {
 
   return claims;
 }
+
+/**
+ * A regression case's answer describes one page. When the site has since moved
+ * the event to another source, the case names the page it was answered against
+ * in `sourceUrl`, and the event is checked against that page instead.
+ */
+export function pinSource(event, cases) {
+  const url = cases.find((c) => c.sourceUrl)?.sourceUrl;
+  return url ? { ...event, source: { label: 'Page the reference answer was read from', url } } : event;
+}

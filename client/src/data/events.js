@@ -31,8 +31,8 @@ export const events = [
     "description": "Delegates from nine colonies met to coordinate resistance to Parliament's first direct tax on the colonies. Their Declaration of Rights and Grievances accepted loyalty to the Crown but denied Parliament's right to tax colonists who had no representatives there.",
     "significance": "An early experiment in intercolonial action; the resistance network and constitutional arguments developed here resurfaced in 1774.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "American Battlefield Trust — What Was the Stamp Act Congress",
+      "url": "https://www.battlefields.org/learn/articles/what-was-stamp-act-congress"
     }
   },
   {
@@ -80,8 +80,8 @@ export const events = [
     "description": "Colonists, disguised as Mohawk Indians, boarded three British ships and dumped 342 chests of tea into Boston Harbor to protest the Tea Act. This act of defiance galvanized colonial resistance and led Britain to pass the punitive Intolerable Acts.",
     "significance": "Catalyst for revolution; demonstrated colonial willingness to take direct action against British policies.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "National Park Service — Boston Tea Party Timeline",
+      "url": "https://www.nps.gov/articles/000/boston-tea-party-in-real-time.htm"
     }
   },
   {
@@ -130,7 +130,7 @@ export const events = [
     "lng": -75.1475,
     "type": "political",
     "side": "american",
-    "description": "Delegates from 12 colonies (Georgia sent none) met at Carpenters' Hall to coordinate a response to the Intolerable Acts. They created the Continental Association to boycott British goods and drafted a Declaration of Rights outlining colonial grievances to King George III.",
+    "description": "Delegates from 12 colonies (Georgia sent none) met at Carpenters' Hall to coordinate a response to the Intolerable Acts. They created the Continental Association to boycott British goods adopted a Declaration of Rights setting out colonial grievances, and sent a separate petition to King George III.",
     "significance": "First unified colonial action; established framework for intercolonial cooperation that would become the foundation of American government.",
     "source": {
       "label": "National Archives — The First Continental Congress Convenes",
@@ -212,13 +212,13 @@ export const events = [
       "british": 48
     },
     "combatants": {
-      "american": "Green Mountain Boys",
+      "american": "Green Mountain Boys & volunteers",
       "british": "British garrison"
     },
     "outcome": "american",
     "outcomeLabel": "Patriot capture",
     "campaign": "Canadian",
-    "statNote": "No one was killed. The Crown casualty total consists almost entirely of the 48-man garrison captured with the fort.",
+    "statNote": "No one was killed. The Crown casualty total is the 48-man garrison, captured with the fort.",
     "description": "Ethan Allen and Benedict Arnold, co-commanding 83 men — Green Mountain Boys alongside Massachusetts and Connecticut volunteers — surprised the small British garrison at dawn and took the fort without a firefight. Months later Henry Knox hauled its heavy cannon across winter roads to the army outside Boston.",
     "significance": "The war's first offensive American victory supplied the artillery that made the British evacuation of Boston possible.",
     "source": {
@@ -281,8 +281,8 @@ export const events = [
     "description": "Congress had sent the Olive Branch Petition in July, professing loyalty and asking the King to intervene against Parliament. Richard Penn carried it to London, where George III declined to receive it. Instead the King proclaimed the colonies in open and avowed rebellion and directed his officers to suppress it and to report anyone in traitorous correspondence with the rebels.",
     "significance": "The last plausible route back to reconciliation closed here, in London, not in America. Paired with the Prohibitory Act that December, it placed the colonies outside the King's protection—an argument Congress would turn around and use to justify independence.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "National Park Service — The Olive Branch Petition",
+      "url": "https://www.nps.gov/articles/000/the-olive-branch-petition.htm"
     }
   },
   {
@@ -363,8 +363,8 @@ export const events = [
     "description": "Thomas Paine anonymously published his 47-page pamphlet arguing for complete independence from Britain. Written in plain language accessible to common colonists, it went through some 25 editions in 1776 and is often called the best-selling American title of its era. Paine claimed 120,000 copies in three months, but no sales records survive and historians doubt the larger figures.",
     "significance": "Transformed the debate from colonial rights to full independence; galvanized public support for revolution.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "American Battlefield Trust — Thomas Paine's Common Sense",
+      "url": "https://www.battlefields.org/learn/articles/common-sense"
     }
   },
   {
@@ -380,10 +380,10 @@ export const events = [
     "lat": 42.3314,
     "lng": -71.0535,
     "type": "military",
-    "turningPoint": "the army's first strategic victory, and the British quit New England for good",
+    "turningPoint": "the army's first strategic victory, and the British abandoned Boston for good",
     "side": "american",
     "description": "After Washington's forces secretly fortified Dorchester Heights with cannons hauled from Fort Ticonderoga, the British position became untenable. General Howe evacuated some 8,900 troops and 1,100 Loyalists aboard a fleet of well over a hundred ships to Halifax, ending the 11-month Siege of Boston.",
-    "significance": "First major American victory; liberated Boston and drove the British from New England.",
+    "significance": "First major American victory; liberated Boston and removed the British army from Massachusetts for the time being.",
     "source": {
       "label": "National Park Service — The Evacuation of Boston, 1776",
       "url": "https://www.nps.gov/articles/000/evacuation-of-boston-1776.htm"
@@ -459,6 +459,10 @@ export const events = [
       "american": 155,
       "british": 458
     },
+    "uncounted": {
+      "side": "american",
+      "label": "≈2,800 captured"
+    },
     "forces": {
       "american": 3000,
       "british": 8000
@@ -503,8 +507,8 @@ export const events = [
     "description": "Benjamin Franklin sailed from Philadelphia in October aboard the Reprisal, landed at Auray in Brittany in early December, and reached Paris on December 21 to join Silas Deane and Arthur Lee. France was already funnelling covert money and munitions through a front company; the commissioners' task was to convert that quiet help into an open alliance. Franklin settled at Passy and made himself the most recognisable American in Europe.",
     "significance": "The war's other front was diplomatic, and it ran through Paris for seven years. Nothing France later did—the fleet at the Chesapeake, the siege guns at Yorktown, the money that kept Congress solvent—was available until someone won the argument here.",
     "source": {
-      "label": "Office of the Historian — Benjamin Franklin",
-      "url": "https://history.state.gov/departmenthistory/people/franklin-benjamin"
+      "label": "National Archives, Founders Online — Franklin's Arrival in Paris",
+      "url": "https://founders.archives.gov/documents/Franklin/01-23-02-0042"
     }
   },
   {
@@ -617,6 +621,10 @@ export const events = [
       "american": 465,
       "british": 28
     },
+    "uncounted": {
+      "side": "british",
+      "label": "Indigenous losses"
+    },
     "forces": {
       "american": 800,
       "british": 500
@@ -627,7 +635,7 @@ export const events = [
     },
     "outcome": "indecisive",
     "campaign": "Saratoga",
-    "statNote": "Known Crown casualties omit many Indigenous losses. The battle split Haudenosaunee communities and placed relatives on opposing sides.",
+    "statNote": "The Crown figure of 28 omits Indigenous losses, which the American Battlefield Trust puts at 65. The battle split Haudenosaunee communities and placed relatives on opposing sides.",
     "description": "A Loyalist and Haudenosaunee force ambushed militia marching to relieve Fort Stanwix. The close-range struggle devastated both columns and divided the Six Nations: Oneida warriors fought beside Patriots while Mohawk and Seneca warriors largely supported the Crown. The militia never reached the fort, but the Crown's allies also left the field, and their losses helped end the siege.",
     "significance": "One of the war's bloodiest small battles blunted the western arm of Burgoyne's plan and turned an imperial war into a Haudenosaunee civil war.",
     "source": {
@@ -711,6 +719,10 @@ export const events = [
     "casualties": {
       "american": 330,
       "british": 1135
+    },
+    "uncounted": {
+      "side": "british",
+      "label": "≈6,000 captured"
     },
     "forces": {
       "american": 15000,
@@ -1056,8 +1068,8 @@ export const events = [
     "description": "American General Benedict Arnold's plot to surrender West Point to the British was exposed when Major John André was captured with incriminating papers. Arnold fled to the British ship HMS Vulture just hours before Washington arrived. André was hanged as a spy.",
     "significance": "Most infamous betrayal in American history; 'Benedict Arnold' became synonymous with traitor.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "National Archives, Founders Online — The Discovery of Arnold's Treachery",
+      "url": "https://founders.archives.gov/documents/Washington/03-28-02-0192-0001"
     }
   },
   {
@@ -1315,7 +1327,7 @@ export const events = [
     "side": "british",
     "facts": [
       {
-        "label": "Division",
+        "label": "Vote against adjourning",
         "value": "234 to 215"
       },
       {
@@ -1323,11 +1335,11 @@ export const events = [
         "value": "Fell within a month"
       }
     ],
-    "description": "Four months after Yorktown, Britain still held New York, Charleston, and Savannah and still had the larger fleet. What it no longer had was a majority. General Henry Conway's motion against further prosecution of the American war carried by nineteen votes, and Lord North resigned on March 20 after twelve years in office. The Rockingham ministry that replaced him opened peace talks in Paris that spring.",
+    "description": "Four months after Yorktown, Britain still held New York, Charleston, and Savannah. What Lord North no longer had was a majority. General Henry Conway moved against continuing the offensive war in America; the House rejected the Attorney General's bid to adjourn that debate by 234 to 215, then adopted Conway's motion without a division. North resigned on March 20 after twelve years in office. The Rockingham ministry that replaced him opened peace talks in Paris that spring.",
     "significance": "Yorktown did not end the war by itself. Britain's will to fight ended here, when the House of Commons withdrew its consent to pay for an offensive war, which is why the story crosses back to London before it reaches the treaty table.",
     "source": {
-      "label": "Office of the Historian — Treaty of Paris, 1783",
-      "url": "https://history.state.gov/milestones/1776-1783/treaty"
+      "label": "National Archives, Founders Online — Adams Papers on the Commons Vote",
+      "url": "https://founders.archives.gov/documents/Adams/06-12-02-0184"
     }
   },
   {
@@ -1373,11 +1385,11 @@ export const events = [
     "lng": -74.017,
     "type": "military",
     "side": "american",
-    "description": "After seven years of occupation, the last British troops departed Manhattan as Washington and the Continental Army marched in from the north. This final sailing closed an evacuation that had run since spring: over 29,000 Loyalists left New York across 1783, and British inspectors recorded some 3,000 formerly enslaved people departing in freedom. Celebrated as 'Evacuation Day' for over a century.",
-    "significance": "Ended the British occupation of the seaboard. Britain kept its forts on the Great Lakes, such as Detroit and Niagara, until 1796.",
+    "description": "After seven years of occupation, the last British troops departed Manhattan as Washington and the Continental Army marched in from the north. It came near the end of an evacuation that had run since spring: over 29,000 Loyalists left New York across 1783, and British inspectors recorded some 3,000 formerly enslaved people departing in freedom. Celebrated as 'Evacuation Day' for over a century.",
+    "significance": "Ended the seven-year occupation of New York City. British troops stayed at Fort George in Castine, in present-day Maine, into 1784, and Britain kept its forts on the Great Lakes, such as Detroit and Niagara, until 1796.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "Gotham Center — The Meaning of Evacuation Day",
+      "url": "https://www.gothamcenter.org/blog/the-meaning-of-evacuation-day-escapes-most-new-yorkers-today"
     }
   },
   {

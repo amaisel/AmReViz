@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { events as allEvents } from '../../../client/src/data/events.js';
 import { createBackend } from './backends.mjs';
 import { checkEvent, recheckEvidence, rollup, tally } from './check.mjs';
-import { extractClaims } from './claims.mjs';
+import { pinSource, extractClaims } from './claims.mjs';
 import { parseCsv, toCsv } from './csv.mjs';
 import { agreement, formatAgreement, joinLabels, joinRegressions } from './score.mjs';
 import { parseArgs } from './args.mjs';
@@ -161,7 +161,7 @@ async function cmdRegressions(opts) {
     if (!bySlug.has(c.event)) bySlug.set(c.event, []);
     bySlug.get(c.event).push(c);
   }
-  const events = pickEvents([...bySlug.keys()].join(','));
+  const events = pickEvents([...bySlug.keys()].join(',')).map((e) => pinSource(e, bySlug.get(e.slug)));
   const claimsFor = (e) => bySlug.get(e.slug).map((c) => ({ id: c.id, field: c.version, text: c.claim }));
   const { run, out } = await runChecks(events, claimsFor, opts, 'regressions');
   const a = agreement(joinRegressions(run, cases));

@@ -11,8 +11,7 @@ re-checked; numbers older than the last update may have drifted.
 `README.md`, `docs/DATA.md` and `docs/ACCESSIBILITY.md` are written for someone
 arriving from outside. This file is the opposite: an internal record of what was
 measured, what was tried and reverted, and why. Keep the numbers in the public
-docs consistent with the ones here — the test count in particular appears in
-three places.
+docs consistent with the ones here.
 
 ## How to work here
 
@@ -240,15 +239,12 @@ explore route imports it and every explore deep link downloads it. Splitting the
 existing lazy-route boundary, or moving to a lighter chart library, would take
 it off the initial path for anyone who never opens that view.
 
-### 5. Unmerged parallel direction on the `cursor/fix-review-findings-39f3` branch
+### 5. Unmerged parallel direction on the `cursor/fix-review-findings-39f3` branch — closed
 
 Seven commits from 2026-07-20 redesigning the visualisation as editorial
 scrollytelling. It forked from `6ab6c3f` on 2026-07-08 and was never merged;
 `main` took the bottom-sheet route instead and has moved several major commits
-past it. It is the only surviving copy of that work.
-
-Either rebase it deliberately or delete it — leaving it to rot at an ever-growing
-distance from `main` is the one outcome with no upside.
+past it. The branch is no longer on GitHub (checked December 2026).
 
 ### 6. Reversing direction inside ~300ms drops the second step — fixed
 
@@ -336,6 +332,8 @@ specificity and loads after `App.css`; and the enlarged buttons collided with
 the progress chip, which is why the chip is right-aligned on touch. Event
 markers keep their drawn size — the depth-of-field effect is doing real work —
 and get a 44px hit area from a pseudo-element on coarse pointers only.
+(December 2026: these are now 44px on any touchscreen, and markers closer than
+44px share one marker there; see `groupForTouch` in `Map.jsx`.)
 
 **Stepping the story on a phone needed a swipe or nothing.** At peek the card
 cannot scroll, so the Prev/Next pair at its foot sat permanently below the
@@ -739,7 +737,6 @@ sample failed under four workers on the tall tablet, in mid-air.
 - The `metrics` chunk (item 4).
 - Line length below 1600px: about 80 characters at 1440. See item 11 for why
   the fix stops where it does.
-- The `cursor/fix-review-findings-39f3` branch (item 5).
 
 The unused `@reduxjs/toolkit` dependency and the dead `HorizontalTimeline.jsx`
 and `MapLegend` listed here in August have since been removed.

@@ -9,7 +9,8 @@ can say something the site later decided to soften.
 
 1. Splits each event into the claims a reader sees: the date, each fact, the
    force and casualty figures, the outcome, and each sentence of the account,
-   the note on the figures and the significance. 332 claims in all.
+   the note on the figures and the significance. 333 claims in all, 332 when it
+   last ran.
 2. Fetches each cited page once (robots.txt honoured, three seconds between
    requests to a host, cached in `.cache/`, which is not committed).
 3. Sends one event at a time to a model with the parts of the page that bear on
@@ -40,7 +41,7 @@ Needs Node 22 or later (`node --version`). No `npm install`: there are no depend
 
 ```bash
 cd amreviz/tools/claim-check
-node src/cli.mjs fetch                                   # cache the 41 pages, list any that fail
+node src/cli.mjs fetch                                   # cache the 47 pages, list any that fail
 node src/cli.mjs regressions --backend llm --model terra # the known cases, scored
 node src/cli.mjs check --backend llm --model terra       # all 47 events
 node src/cli.mjs check --backend baseline                # the no-model comparison

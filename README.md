@@ -4,8 +4,8 @@
 
 A map-led walk through the American Revolution, from the Stamp Act Congress in
 1765 to Washington’s resignation in 1783. Forty-seven events, each pinned to
-where it happened and linked to the source it came from, plus a data view for
-the numbers behind them.
+where it happened and linked to a public source to read further, plus a data
+view for the numbers behind them.
 
 **[Open it →](https://am-re-viz.vercel.app)**
 
@@ -49,16 +49,16 @@ above, the Battle of Long Island card in a bottom sheet below" width="320">
 ## Why I built this
 
 I wanted to see how much a static site could carry when the history is told
-through place and every event is sourced, in the run-up to the Revolution's
+through place and every event links to a source, in the run-up to the Revolution's
 250th anniversary. The parts that took the most work are the ones a quick demo
-skips: tracing each figure to a public source, saying what it does not cover,
+skips: checking claims against public sources, saying what a figure does not cover,
 and making the map and charts usable from a keyboard or a screen reader.
 
 ## The sourcing
 
 Every one of the 47 events links to a public source — the National Park
-Service, the American Battlefield Trust, the National Archives, and the Office
-of the Historian. The aggregate figures come from
+Service, the American Battlefield Trust, the National Archives, and the Gotham
+Center. The aggregate figures come from
 the Department of Veterans Affairs, the Army Center of Military History, and the
 Census Bureau's historical statistics.
 
@@ -72,11 +72,14 @@ because neither side was one nationality.
 it does and does not cover.
 
 [`tools/claim-check`](tools/claim-check) checks the sourcing mechanically: it
-splits the 47 events into 332 claims in all and asks a model whether each
+splits the 47 events into claims (332 in the published run) and asks a model whether each
 event’s cited page supports each claim. A verdict of "supported" or "partly"
 needs a word-for-word quote from that page. It runs against a hosted model
 through the `llm` CLI or a local one, and scores itself against cases with
-reference answers. [`RESULTS.md`](tools/claim-check/RESULTS.md) shows what its first run
+reference answers. In the published run the cited pages fully supported 149 of
+the 332 claims, partly supported 110 and did not support 73. Since that run I
+have edited some event text and replaced eight of the citations, so those counts
+describe the earlier version. [`RESULTS.md`](tools/claim-check/RESULTS.md) shows what its first run
 found, what was fixed on the site and in the checker, and how a second run
 compares.
 
@@ -92,7 +95,7 @@ checked separately by sampling rendered pixels.
 It is fully keyboard operable, honours `prefers-reduced-motion` down to the
 map's flights between events, announces each step to screen readers, gives
 every chart a data table, and carries no meaning in colour alone: event types
-have distinct symbols, chart series have stroke patterns, and a marker's
+have distinct symbols, chart series have stroke patterns or a hatch, and a marker's
 accessible name includes the event’s side or the battle’s outcome.
 
 **[docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)** records what is committed
