@@ -77,7 +77,7 @@ export const events = [
     "lng": -71.048,
     "type": "political",
     "side": "american",
-    "description": "Colonists, some disguised as Mohawk Indians, boarded three British ships and dumped 342 chests of tea into Boston Harbor to protest the Tea Act. This act of defiance galvanized colonial resistance and led Britain to pass the punitive Intolerable Acts.",
+    "description": "Colonists, some disguised as Mohawk Indians, boarded three tea ships and dumped 342 chests of tea into Boston Harbor to protest the Tea Act. This act of defiance galvanized colonial resistance and led Britain to pass the punitive Intolerable Acts.",
     "significance": "Catalyst for revolution; demonstrated colonial willingness to take direct action against British policies.",
     "source": {
       "label": "American Battlefield Trust — The Boston Tea Party",
@@ -107,7 +107,7 @@ export const events = [
         "value": "June 1"
       }
     ],
-    "description": "Parliament answered the Tea Party with a series of punitive measures: closing Boston's port, reshaping Massachusetts government, expanding quartering rules, protecting royal officials from local trials, and passing the Quebec Act. Colonists grouped them together as the Intolerable Acts.",
+    "description": "Parliament answered the Tea Party with a series of punitive measures: closing Boston's port, reshaping Massachusetts government, expanding quartering rules, and protecting royal officials from local trials. Colonists called them the Intolerable Acts, a label sometimes stretched to include the Quebec Act, which was not a response to the Tea Party.",
     "significance": "Britain's attempt to isolate Massachusetts instead generated sympathy and collective action across the colonies.",
     "source": {
       "label": "Mount Vernon — The Coercive (Intolerable) Acts of 1774",
