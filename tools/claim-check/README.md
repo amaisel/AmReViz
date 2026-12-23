@@ -56,11 +56,20 @@ worth keeping.
 
 ## Scoring
 
-Both scoring commands report missing answers separately and exclude them from
-agreement metrics. This includes unavailable sources and omitted or invalid
-model verdicts. The checker still flags unanswered claims for review. When a
-model supplies a verdict but its quote fails validation, the score uses the
-checker’s downgraded verdict.
+Both scoring commands report coverage over valid reference labels, agreement
+conditional on an answered label, and the fraction of all valid labels correctly
+answered (missing or invalid verdicts earn no credit). This includes unavailable
+sources and omitted or invalid model verdicts. Flag recall is reported both among
+answered labels and among all valid labels that should be flagged. Invalid
+reference labels are counted separately. The checker still flags unanswered claims
+for review. When a model supplies a verdict but its quote fails validation, the
+score uses the checker's downgraded verdict.
+
+An asserted contradiction needs a quote found in the cited page, even for a
+`not_supported` verdict. The raw model assertion remains in `model_conflict`;
+`conflict` requires the quote check to pass. A found quote proves presence,
+not entailment or historical truth. The reports distinguish these two counts
+and require an accepted quote even when reading older saved results.
 
 There is no record of a hand fact-check of these events to score against. The
 July pass that corrected the chronology (pull request #9) was done with Claude

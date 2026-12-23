@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { events as allEvents } from '../../../client/src/data/events.js';
 import { createBackend } from './backends.mjs';
-import { checkEvent, recheckEvidence, rollup, tally } from './check.mjs';
+import { checkEvent, recheckEvidence, rollup, tally, verifiedConflict, modelConflict } from './check.mjs';
 import { pinSource, extractClaims } from './claims.mjs';
 import { parseCsv, toCsv } from './csv.mjs';
 import { agreement, formatAgreement, joinLabels, joinRegressions } from './score.mjs';
@@ -212,7 +212,8 @@ function runNumbers(run) {
     claims: claims.length,
     final: count('verdict'),
     model: count('model_verdict'),
-    conflicts: claims.filter((c) => c.conflict).length,
+    conflicts: claims.filter(verifiedConflict).length,
+    model_conflicts: claims.filter(modelConflict).length,
     quotes_rejected: claims.filter((c) => c.flag === 'evidence_not_in_source').length,
   };
 }
@@ -237,7 +238,12 @@ async function cmdCompare(opts) {
     for (const [k, path] of Object.entries(reg)) {
       const run = await load(path);
       const round = (x, n) => (x == null ? null : Number(x.toFixed(n)));
-      const brief = (a) => ({ compared: a.compared, exact: round(a.exact_agreement, 3), kappa: round(a.kappa, 2), disagreements: a.disagreements.map((d) => d.key) });
+      const brief = (a) => ({
+        eligible: a.eligible, compared: a.compared, coverage: round(a.coverage, 3),
+        exact_all_labeled: round(a.exact_all_labeled, 3),
+        exact: round(a.exact_agreement, 3), kappa: round(a.kappa, 2),
+        disagreements: a.disagreements.map((d) => d.key),
+      });
       out[k].regressions = {
         final: brief(agreement(joinRegressions(run, cases))),
         model: brief(agreement(joinRegressions(asModelVerdicts(run), cases))),
@@ -256,11 +262,11 @@ async function cmdRecheck(opts) {
     if (!ev.claims?.length) continue;
     const source = await fetcher.get(ev.source_url);
     if (!source.ok) throw new Error(`no readable cached copy of ${ev.source_url} (${source.error ?? `HTTP ${source.status}`})`);
-    const before = ev.claims.map((c) => c.verdict).join();
+    const before = ev.claims.map((c) => [c.verdict, c.conflict, c.flag].join(':')).join();
     ev.claims = recheckEvidence(ev.claims, source.text);
     ev.counts = tally(ev.claims);
     ev.verdict = rollup(ev.claims);
-    if (ev.claims.map((c) => c.verdict).join() !== before) changed++;
+    if (ev.claims.map((c) => [c.verdict, c.conflict, c.flag].join(':')).join() !== before) changed++;
   }
   run.rechecked_at = new Date().toISOString();
   run.summary = summarize(run);
@@ -284,7 +290,7 @@ async function cmdReport(opts) {
     '|---|---|---|---|---|---|',
   ];
   for (const ev of run.events) {
-    const t = ev.counts ?? {};
+    const t = ev.claims.length ? tally(ev.claims) : {};
     lines.push(`| ${ev.title} | ${ev.verdict.replace('_', ' ')} | ${t.supported ?? ''} | ${t.partly ?? ''} | ${t.not_supported ?? ''} | ${t.conflicts ?? ''} |`);
   }
   const flagged = run.events.flatMap((ev) => ev.claims.filter((c) => c.verdict !== 'supported').map((c) => ({ ev, c })));
@@ -292,9 +298,11 @@ async function cmdReport(opts) {
     lines.push('', '## Claims the source does not fully support', '');
     for (const { ev, c } of flagged) {
       // Print a quote only when it was found on the page; otherwise it may be the model's own words.
-      const quote = c.evidence && c.evidence_found !== false ? ` Source: "${c.evidence}"` : '';
-      const why = c.flag === 'evidence_not_in_source' ? ' (the quoted evidence was not found on the page)' : '';
-      lines.push(`- **${ev.title}** [${c.id}] ${c.verdict.replace('_', ' ')}${c.conflict ? ', conflicts' : ''}${why}: ${c.text}  ${c.note}${quote}`);
+      const quote = c.evidence && c.evidence_found === true ? ` Source: "${c.evidence}"` : '';
+      const why = modelConflict(c) && !verifiedConflict(c)
+        ? ' (model alleged a contradiction; quote not verified)'
+        : c.flag === 'evidence_not_in_source' ? ' (the quoted evidence was not found on the page)' : '';
+      lines.push(`- **${ev.title}** [${c.id}] ${c.verdict.replace('_', ' ')}${verifiedConflict(c) ? ', conflicts' : ''}${why}: ${c.text}  ${c.note}${quote}`);
     }
   }
   console.log(lines.join('\n'));
