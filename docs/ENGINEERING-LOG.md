@@ -645,10 +645,11 @@ same way reaching outside a type filter does.
 more useful half of this item. Read as "which events destroyed an army or took
 ground", the test drifts to the end of the war, where the chain to Yorktown is
 easiest to trace; it dropped the years when the question was whether there
-would be an army at all. The NPS calls Dorchester Heights the Continental
-Army's first strategic and political victory and one of the war's pivotal
-events, and Valley Forge a turning point because the army that marched out of
-it stood against British regulars at Monmouth nine days later. Both are in, and
+would be an army at all. The NPS calls the victory at Dorchester Heights "one
+of the most pivotal events of the Revolutionary War", and says of Valley Forge
+that "many regard Valley Forge as the birthplace of the American army", and that
+at Monmouth, nine days after leaving it, the men "forced the British from the
+field". Both are in, and
 `docs/DATA.md` records why they were missed.
 
 "Major Battles" had the same shape of problem in miniature — every event of

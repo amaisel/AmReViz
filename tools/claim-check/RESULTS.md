@@ -15,7 +15,7 @@ node src/cli.mjs compare \
   --before-reg runs/2026-12-13-terra/regressions.json --after-reg runs/2026-12-13-terra-after-rechecked/regressions.json
 ```
 
-The site has changed since: some event text was corrected and eight events now cite
+The site has changed since: some event text was corrected and 12 events now cite
 other pages. The checker has not run again, so these results describe the earlier
 text and citations.
 

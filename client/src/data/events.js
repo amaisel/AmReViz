@@ -31,8 +31,8 @@ export const events = [
     "description": "Delegates from nine colonies met to coordinate resistance to Parliament's first direct tax on the colonies. Their Declaration of Rights and Grievances accepted loyalty to the Crown but denied Parliament's right to tax colonists who had no representatives there.",
     "significance": "An early experiment in intercolonial action; the resistance network and constitutional arguments developed here resurfaced in 1774.",
     "source": {
-      "label": "American Battlefield Trust — What Was the Stamp Act Congress",
-      "url": "https://www.battlefields.org/learn/articles/what-was-stamp-act-congress"
+      "label": "Wikipedia — Stamp Act Congress",
+      "url": "https://en.wikipedia.org/wiki/Stamp_Act_Congress"
     }
   },
   {
@@ -59,8 +59,8 @@ export const events = [
     "description": "After years of friction over taxes and the presence of British troops, soldiers fired into a hostile crowd on King Street, killing five colonists, including Crispus Attucks. Patriot printers turned the clash into a powerful symbol of military occupation; John Adams later defended the soldiers in court.",
     "significance": "Propaganda and public memory transformed a street confrontation into a shared colonial grievance.",
     "source": {
-      "label": "National Park Service — Boston Massacre Site",
-      "url": "https://www.nps.gov/places/boston-massacre-site.htm"
+      "label": "American Battlefield Trust — The Boston Massacre",
+      "url": "https://www.battlefields.org/learn/articles/boston-massacre"
     }
   },
   {
@@ -77,11 +77,11 @@ export const events = [
     "lng": -71.048,
     "type": "political",
     "side": "american",
-    "description": "Colonists, disguised as Mohawk Indians, boarded three British ships and dumped 342 chests of tea into Boston Harbor to protest the Tea Act. This act of defiance galvanized colonial resistance and led Britain to pass the punitive Intolerable Acts.",
+    "description": "Colonists, some disguised as Mohawk Indians, boarded three British ships and dumped 342 chests of tea into Boston Harbor to protest the Tea Act. This act of defiance galvanized colonial resistance and led Britain to pass the punitive Intolerable Acts.",
     "significance": "Catalyst for revolution; demonstrated colonial willingness to take direct action against British policies.",
     "source": {
-      "label": "National Park Service — Boston Tea Party Timeline",
-      "url": "https://www.nps.gov/articles/000/boston-tea-party-in-real-time.htm"
+      "label": "American Battlefield Trust — The Boston Tea Party",
+      "url": "https://www.battlefields.org/learn/articles/boston-tea-party"
     }
   },
   {
@@ -100,7 +100,7 @@ export const events = [
     "facts": [
       {
         "label": "Measures labeled “Intolerable”",
-        "value": "5"
+        "value": "4, or 5 with the Quebec Act"
       },
       {
         "label": "Boston port closed",
@@ -110,8 +110,8 @@ export const events = [
     "description": "Parliament answered the Tea Party with a series of punitive measures: closing Boston's port, reshaping Massachusetts government, expanding quartering rules, protecting royal officials from local trials, and passing the Quebec Act. Colonists grouped them together as the Intolerable Acts.",
     "significance": "Britain's attempt to isolate Massachusetts instead generated sympathy and collective action across the colonies.",
     "source": {
-      "label": "National Park Service — Timeline of the Revolution",
-      "url": "https://www.nps.gov/subjects/americanrevolution/timeline.htm"
+      "label": "Mount Vernon — The Coercive (Intolerable) Acts of 1774",
+      "url": "https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/the-coercive-intolerable-acts-of-1774"
     }
   },
   {
@@ -188,8 +188,8 @@ export const events = [
     "description": "Delegates reconvened in Philadelphia just weeks after Lexington and Concord. On June 14, they voted to create the Continental Army, and on June 15, unanimously elected George Washington as Commander-in-Chief. Peyton Randolph presided at first; John Hancock succeeded him on May 24, 1775.",
     "significance": "Created the Continental Army and unified military command; established the governing body that would declare independence.",
     "source": {
-      "label": "National Park Service — American Revolution Overview",
-      "url": "https://www.nps.gov/inde/learn/historyculture/resources-americanrevolutionoverview.htm"
+      "label": "Wikipedia — Second Continental Congress",
+      "url": "https://en.wikipedia.org/wiki/Second_Continental_Congress"
     }
   },
   {
@@ -219,7 +219,7 @@ export const events = [
     "outcomeLabel": "Patriot capture",
     "campaign": "Canadian",
     "statNote": "No one was killed. The Crown casualty total is the 48-man garrison, captured with the fort.",
-    "description": "Ethan Allen and Benedict Arnold, co-commanding 83 men — Green Mountain Boys alongside Massachusetts and Connecticut volunteers — surprised the small British garrison at dawn and took the fort without a firefight. Months later Henry Knox hauled its heavy cannon across winter roads to the army outside Boston.",
+    "description": "Ethan Allen and Benedict Arnold, sharing command, crossed the lake with 83 Green Mountain Boys, as many as the boats could carry, then surprised the small British garrison at dawn and took the fort without a firefight. Months later Henry Knox hauled its heavy cannon across winter roads to the army outside Boston.",
     "significance": "The war's first offensive American victory supplied the artillery that made the British evacuation of Boston possible.",
     "source": {
       "label": "American Battlefield Trust — Fort Ticonderoga (1775)",
@@ -275,14 +275,14 @@ export const events = [
       },
       {
         "label": "Olive Branch Petition",
-        "value": "Refused a reading"
+        "value": "Not received"
       }
     ],
-    "description": "Congress had sent the Olive Branch Petition in July, professing loyalty and asking the King to intervene against Parliament. Richard Penn carried it to London, where George III declined to receive it. Instead the King proclaimed the colonies in open and avowed rebellion and directed his officers to suppress it and to report anyone in traitorous correspondence with the rebels.",
+    "description": "Congress had sent the Olive Branch Petition in July, professing loyalty and asking the King to intervene against Parliament. The King's proclamation was drafted before his colonial secretary, Lord Dartmouth, had been given a copy. Issued on August 23, it declared the colonies in open and avowed rebellion, directed officials to suppress it and encouraged subjects to report anyone in traitorous correspondence with the rebels. George III then refused to receive the petition.",
     "significance": "The last plausible route back to reconciliation closed here, in London, not in America. Paired with the Prohibitory Act that December, it placed the colonies outside the King's protection—an argument Congress would turn around and use to justify independence.",
     "source": {
-      "label": "National Park Service — The Olive Branch Petition",
-      "url": "https://www.nps.gov/articles/000/the-olive-branch-petition.htm"
+      "label": "Wikipedia — Proclamation of Rebellion",
+      "url": "https://en.wikipedia.org/wiki/Proclamation_of_Rebellion"
     }
   },
   {
@@ -360,11 +360,11 @@ export const events = [
     "lng": -75.1652,
     "type": "political",
     "side": "american",
-    "description": "Thomas Paine anonymously published his 47-page pamphlet arguing for complete independence from Britain. Written in plain language accessible to common colonists, it went through some 25 editions in 1776 and is often called the best-selling American title of its era. Paine claimed 120,000 copies in three months, but no sales records survive and historians doubt the larger figures.",
+    "description": "Thomas Paine anonymously published his 47-page pamphlet arguing for complete independence from Britain. Written in plain language accessible to common colonists, it went through some 25 editions in 1776 and is often called the best-selling American title of its era. Paine claimed 120,000 copies in three months, but some historians doubt the larger figures and put the upper limit at 75,000.",
     "significance": "Transformed the debate from colonial rights to full independence; galvanized public support for revolution.",
     "source": {
-      "label": "American Battlefield Trust — Thomas Paine's Common Sense",
-      "url": "https://www.battlefields.org/learn/articles/common-sense"
+      "label": "Wikipedia — Common Sense",
+      "url": "https://en.wikipedia.org/wiki/Common_Sense"
     }
   },
   {
@@ -437,7 +437,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "New York & New Jersey",
-    "description": "One of the largest battles of the Revolutionary War, with some 30,000 troops engaged. British forces outflanked Washington's army, inflicting some 2,000 casualties, including over 1,000 captured. The Maryland 400 made a heroic stand at Gowanus Creek. Washington masterfully evacuated his entire army across the East River under cover of fog.",
+    "description": "One of the largest battles of the Revolutionary War, with some 30,000 troops engaged. British forces outflanked Washington's army, inflicting some 2,000 casualties, including over 1,000 captured. The Maryland 400 made a heroic stand at Gowanus Creek. Washington masterfully evacuated his entire army across the East River under cover of darkness.",
     "significance": "The defeat opened the way for Britain to occupy New York City for seven years. The retreat preserved Washington's army.",
     "source": {
       "label": "American Battlefield Trust — Brooklyn",
@@ -486,7 +486,7 @@ export const events = [
   {
     "id": 127,
     "slug": "franklin-arrives-in-france",
-    "date": "1776-12-21",
+    "date": "1776-12",
     "year": 1776,
     "title": "Franklin Arrives in France",
     "location": "Passy, near Paris, France",
@@ -504,11 +504,11 @@ export const events = [
         "value": "Franklin, Deane, Lee"
       }
     ],
-    "description": "Benjamin Franklin sailed from Philadelphia in October aboard the Reprisal, landed at Auray in Brittany in early December, and reached Paris on December 21 to join Silas Deane and Arthur Lee. France was already funnelling covert money and munitions through a front company; the commissioners' task was to convert that quiet help into an open alliance. Franklin settled at Passy and made himself the most recognisable American in Europe.",
+    "description": "Benjamin Franklin sailed from Philadelphia on October 26 aboard the Reprisal and, after a month-long voyage, reached Paris in December to join Silas Deane and Arthur Lee. France was already funnelling covert money and munitions through a front company; the commissioners' task was to convert that quiet help into an open alliance. Franklin settled at Passy and made himself the most recognisable American in Europe.",
     "significance": "The war's other front was diplomatic, and it ran through Paris for seven years. Nothing France later did—the fleet at the Chesapeake, the siege guns at Yorktown, the money that kept Congress solvent—was available until someone won the argument here.",
     "source": {
-      "label": "National Archives, Founders Online — William Temple Franklin to Benjamin Franklin, 24 December 1776",
-      "url": "https://founders.archives.gov/documents/Franklin/01-23-02-0042"
+      "label": "American Battlefield Trust — The Tipping Point",
+      "url": "https://www.battlefields.org/learn/articles/how-france-helped-win-american-revolution"
     }
   },
   {
@@ -635,7 +635,7 @@ export const events = [
     },
     "outcome": "indecisive",
     "campaign": "Saratoga",
-    "statNote": "The Crown figure of 28 omits Indigenous losses, which the American Battlefield Trust puts at 65. The battle split Haudenosaunee communities and placed relatives on opposing sides.",
+    "statNote": "The Crown figure of 28 omits Indigenous losses, which the National Park Service puts at around 60 killed or wounded. The battle split Haudenosaunee communities and placed relatives on opposing sides.",
     "description": "A Loyalist and Haudenosaunee force ambushed militia marching to relieve Fort Stanwix. The close-range struggle devastated both columns and divided the Six Nations: Oneida warriors fought beside Patriots while Mohawk and Seneca warriors largely supported the Crown. The militia never reached the fort, but the Crown's allies also left the field, and their losses helped end the siege.",
     "significance": "One of the war's bloodiest small battles blunted the western arm of Burgoyne's plan and turned an imperial war into a Haudenosaunee civil war.",
     "source": {
@@ -664,7 +664,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "Philadelphia",
-    "description": "Howe pinned Washington at Chadds Ford while Cornwallis made a long flanking march across the Brandywine. The Americans escaped in good order but could not prevent the British from occupying Philadelphia two weeks later.",
+    "description": "Knyphausen held Washington's attention at Chadds Ford while Howe took the bulk of the army across the Brandywine upstream and struck the American right flank. The Americans escaped in good order but could not prevent the British from occupying Philadelphia two weeks later.",
     "significance": "The largest battle of the Philadelphia campaign cost the revolutionary government its capital, though Congress and the army survived.",
     "source": {
       "label": "American Battlefield Trust — Brandywine",
@@ -692,7 +692,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "Philadelphia",
-    "description": "Washington attempted a complex four-column dawn attack on the British camp outside occupied Philadelphia. Thick fog, confused roads, friendly fire, and resistance at the stone Chew House broke the assault after promising early gains.",
+    "description": "Washington attempted a complex dawn attack from several directions on the British camp outside occupied Philadelphia. Thick fog, confused roads, friendly fire, and resistance at the stone Chew House broke the assault after promising early gains.",
     "significance": "The defeat still impressed European observers: the Continental Army had attacked a major British force only weeks after Brandywine.",
     "source": {
       "label": "American Battlefield Trust — Germantown",
@@ -788,7 +788,7 @@ export const events = [
     "type": "military",
     "turningPoint": "the army that marched out was retrained, and held the line at Monmouth nine days later",
     "side": "american",
-    "description": "The Continental Army endured a brutal winter at Valley Forge. Nearly 2,000 men died — most of disease rather than cold or hunger, and two-thirds of them during the warmer months of spring — yet the army emerged stronger. Baron von Steuben introduced a common drill that helped recruits and veterans manoeuvre together.",
+    "description": "The Continental Army endured extremely difficult conditions at Valley Forge, short of provisions, clothing and shoes. Nearly 2,000 men died — most of disease rather than cold or hunger, and two-thirds of them during the warmer months of spring — yet the army emerged stronger. Baron von Steuben introduced a common drill that helped recruits and veterans manoeuvre together.",
     "significance": "Crucible that forged the Continental Army into an effective fighting force; symbol of American perseverance.",
     "source": {
       "label": "National Park Service — Valley Forge History",
@@ -817,11 +817,11 @@ export const events = [
         "value": "Forbidden to both"
       }
     ],
-    "description": "Saratoga did what fourteen months of persuasion could not: it convinced Vergennes the Americans could win. Franklin, Deane, and Lee signed two treaties with Conrad Alexandre Gérard—one of amity and commerce, one of alliance. France recognised the United States, renounced any claim to territory east of the Mississippi, and both parties bound themselves not to make a separate peace.",
+    "description": "Saratoga did what a year of persuasion could not: it convinced Vergennes the Americans could win. Franklin, Deane, and Lee signed two treaties with France—one of amity and commerce, one of alliance. France recognised the United States, both parties bound themselves not to make a separate peace, and a secret clause left room for Spain to join.",
     "significance": "A colonial rebellion became a European war. Britain now had to defend the Caribbean, Gibraltar, and the Channel, and could no longer concentrate against the Continental Army.",
     "source": {
-      "label": "National Archives — Treaty of Alliance with France (1778)",
-      "url": "https://www.archives.gov/milestone-documents/treaty-of-alliance-with-france"
+      "label": "Office of the Historian — French Alliance, French Assistance, and European Diplomacy",
+      "url": "https://history.state.gov/milestones/1776-1783/french-alliance"
     }
   },
   {
@@ -876,7 +876,7 @@ export const events = [
     },
     "outcome": "indecisive",
     "campaign": "Philadelphia",
-    "description": "In extreme heat, the Continental Army engaged retreating British forces in one of the longest single-day battles of the war. Washington rallied his troops after General Charles Lee ordered a retreat. Legend holds that 'Molly Pitcher' manned a cannon after her husband fell.",
+    "description": "In extreme heat, the Continental Army engaged retreating British forces. General Charles Lee failed to press his opening attack and his troops fell back in panic; Washington removed him from command and steadied the line. Legend holds that 'Molly Pitcher' manned a cannon after her husband fell.",
     "significance": "The army put its Valley Forge training to the test and held its ground. The British continued their retreat to New York.",
     "outcomeLabel": "Inconclusive",
     "source": {
@@ -910,7 +910,7 @@ export const events = [
     "outcome": "indecisive",
     "outcomeLabel": "Inconclusive",
     "campaign": "Northern",
-    "description": "America's first planned joint operation with France unraveled when the French fleet left to face the Royal Navy and then repair storm damage. John Sullivan's army withdrew from Newport but held off British and Hessian attacks; the 1st Rhode Island Regiment, Black and Native American soldiers under white officers, fought prominently.",
+    "description": "America's first planned joint operation with France unraveled when the French fleet left to face the Royal Navy and then repair storm damage. John Sullivan's army withdrew from Newport but held off British and Hessian attacks; the 1st Rhode Island Regiment, a segregated unit of Black, Native American and white soldiers, was engaged throughout.",
     "significance": "The inconclusive battle exposed the difficulty of coalition warfare and highlighted the service of Black and Native soldiers in the Continental ranks.",
     "source": {
       "label": "American Battlefield Trust — Rhode Island",
@@ -941,7 +941,7 @@ export const events = [
       }
     ],
     "description": "After destructive Loyalist and Indigenous raids on frontier settlements, Washington ordered John Sullivan and James Clinton to break the military power of the Six Nations. Following victory at Newtown, Continental troops burned more than forty Haudenosaunee towns and destroyed crops and orchards.",
-    "significance": "The campaign reduced raids but created thousands of refugees and dealt a devastating, long-lasting blow to Haudenosaunee communities.",
+    "significance": "The campaign blunted raids only briefly; larger ones followed from 1780. It created thousands of refugees and dealt a devastating, long-lasting blow to Haudenosaunee communities.",
     "source": {
       "label": "National Park Service — Clinton–Sullivan Campaign",
       "url": "https://www.nps.gov/articles/000/the-clinton-sullivan-campaign-of-1779.htm"
@@ -1008,7 +1008,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "Southern",
-    "statNote": "The American total is dominated by more than 5,000 troops captured at surrender.",
+    "statNote": "The American total is dominated by the roughly 5,000 troops captured at surrender.",
     "description": "Henry Clinton approached by land while the Royal Navy entered the harbor, trapping Benjamin Lincoln's army and Charleston's civilians. After weeks of bombardment and tightening siege lines, Lincoln surrendered the city and more than 5,000 troops.",
     "significance": "The largest American surrender of the war shattered organized resistance in the Deep South and opened Britain's most ambitious Southern offensive.",
     "source": {
@@ -1041,7 +1041,7 @@ export const events = [
     },
     "outcome": "british",
     "campaign": "Southern",
-    "statNote": "The American figure is an estimate: roughly 800 to 900 killed or wounded and about 1,000 taken prisoner, figures that rest largely on Cornwallis's report.",
+    "statNote": "The American figure is an estimate. Mount Vernon's encyclopedia says Cornwallis claimed 800 to 900 killed or wounded and 1,000 captured.",
     "description": "Horatio Gates placed inexperienced militia opposite Cornwallis's veteran regulars. A British bayonet advance sent the militia fleeing, leaving Maryland and Delaware Continentals to be overwhelmed; Baron de Kalb was mortally wounded.",
     "significance": "A catastrophic American defeat cleared organized resistance from South Carolina and led Congress to give the Southern command to Nathanael Greene.",
     "source": {
@@ -1232,7 +1232,7 @@ export const events = [
         "value": "209 French / 336 British"
       }
     ],
-    "statNote": "De Grasse had 28 ships of the line in the bay but got only 24 out to fight, many of his officers being ashore. De Barras's eight ships reached the bay about five days after the battle, giving the French 36 ships of the line there.",
+    "statNote": "De Grasse had 28 ships of the line in the bay but got only 24 out to fight, many of his officers being ashore. De Barras's eight ships reached the bay while the two fleets were still at sea, giving the French 36 ships of the line there.",
     "description": "Admiral de Grasse's fleet fought the Royal Navy off the Virginia Capes and retained control of Chesapeake Bay. The British withdrew to New York for repairs while French ships sealed Cornwallis inside Yorktown and delivered troops, money, artillery, and supplies.",
     "significance": "This naval action made the Yorktown siege possible by preventing British reinforcement or evacuation.",
     "source": {
@@ -1267,7 +1267,7 @@ export const events = [
     "outcomeLabel": "British tactical victory",
     "campaign": "Southern",
     "description": "Greene's army drove British troops through their camp before discipline broke amid abandoned supplies. The British rallied in a brick house and held the field, but their losses were so severe that they soon withdrew toward Charleston.",
-    "significance": "The last major battle in the Carolinas left Britain confined to coastal enclaves even though Greene had not won a clear battlefield victory.",
+    "significance": "One of the last battles in South Carolina, it left Britain confined to coastal enclaves even though Greene had not won a clear battlefield victory.",
     "source": {
       "label": "American Battlefield Trust — Eutaw Springs",
       "url": "https://www.battlefields.org/learn/revolutionary-war/battles/eutaw-springs"

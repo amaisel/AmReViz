@@ -103,7 +103,7 @@ export default function DataView({ darkMode, onNavigateToEvent }) {
             Colonial trade ↗
           </a>
           <a
-            href="https://www.battlefields.org/learn/revolutionary-war/battles"
+            href="https://www.battlefields.org/learn/battles?historical_period=72"
             target="_blank"
             rel="noreferrer"
           >

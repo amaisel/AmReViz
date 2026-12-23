@@ -1,5 +1,5 @@
 {
-  "about": "Claims the site used to make and later corrected, plus some current wording, each paired with what the cited page says about it. The 'before' text comes from git history (the commit is in changedIn). Each 'expected' verdict and 'sourceSays' quote come from reading the live cited page on 2026-12-13 through a web reader during this tool's development: they are reference labels written with a model's help, not a hand fact-check, and should be confirmed by a person before anyone quotes a score. 'expected' is about what the cited page supports, not about what is true: a claim can be wrong and still be what its source says.",
+  "about": "Claims the site used to make and later corrected, plus some wording that was current when the case was written, each paired with what the cited page says about it. The 'before' text comes from git history (the commit is in changedIn). Each 'expected' verdict and 'sourceSays' quote come from reading the live cited page on 2026-12-13 through a web reader during this tool's development: they are reference labels written with a model's help, not a hand fact-check, and should be confirmed by a person before anyone quotes a score. 'expected' is about what the cited page supports, not about what is true: a claim can be wrong and still be what its source says.",
   "cases": [
     {
       "id": "boston-evacuation-before",
@@ -83,6 +83,7 @@
     {
       "id": "treaty-count-current",
       "event": "treaty-of-alliance-signed-with-france",
+      "sourceUrl": "https://www.archives.gov/milestone-documents/treaty-of-alliance-with-france",
       "version": "current",
       "claim": "Treaties signed: 2",
       "expected": "partly",
@@ -127,6 +128,7 @@
     {
       "id": "hancock-president-before",
       "event": "second-continental-congress-convenes",
+      "sourceUrl": "https://www.nps.gov/inde/learn/historyculture/resources-americanrevolutionoverview.htm",
       "version": "before",
       "changedIn": "0a4aebf",
       "claim": "John Hancock served as president of this Congress.",

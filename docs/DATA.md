@@ -4,7 +4,7 @@ Every event and chart links to a public source, and most of the figures are
 estimates. A linked page doesn't always contain every detail on its card: in the
 [claim checker](../tools/claim-check/RESULTS.md)'s published run, the cited pages
 fully supported 149 of 332 claims, partly supported 110 and did not support 73.
-Some event text and eight citations have changed since that run. This page records where each one comes from and what it covers,
+Some event text and 12 citations have changed since that run. This page records where each one comes from and what it covers,
 because the most common way to misuse a number here is to add it to another one
 that was counted differently.
 
@@ -87,12 +87,12 @@ omission is worth recording because it shows what the test does when applied
 carelessly. Boston and Valley Forge both fail a reading of "the balance of
 forces changed" that only counts armies destroyed and territory taken, and both
 pass the one the sources actually support: the [National Park
-Service](https://www.nps.gov/articles/000/dorchester-heights-history.htm) calls
-Dorchester Heights "the first major strategic and political victory" for the
-Continental Army and "one of the most pivotal events of the Revolutionary War",
-and describes [Valley Forge](https://www.nps.gov/vafo/learn/historyculture/valley-forge-history-and-significance.htm)
-as one of the war's turning points because the army that marched out of it
-could stand against British regulars at Monmouth nine days later. A set chosen
+Service](https://www.nps.gov/articles/000/fortifying-dorchester-heights.htm) calls
+the victory at Dorchester Heights "one of the most pivotal events of the
+Revolutionary War", and says of [Valley Forge](https://www.nps.gov/vafo/learn/historyculture/valley-forge-history-and-significance.htm)
+that "many regard Valley Forge as the birthplace of the American army", and that
+at Monmouth, nine days after leaving it, the men "forced the British from the
+field". A set chosen
 for strategic causation alone drifts toward the end of the war, where the chain
 to Yorktown is easiest to trace, and quietly drops the years when there was a
 question of whether an army would survive to fight at all.
@@ -124,9 +124,12 @@ on load.
 
 | Source | Events |
 |---|---|
-| [American Battlefield Trust](https://www.battlefields.org/learn/revolutionary-war/battles) | 26 |
-| [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) | 11 |
-| [National Archives](https://www.archives.gov/), including [Founders Online](https://founders.archives.gov/) | 9 |
+| [American Battlefield Trust](https://www.battlefields.org/learn/battles?historical_period=72) | 27 |
+| [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) | 6 |
+| [National Archives](https://www.archives.gov/), including [Founders Online](https://founders.archives.gov/) | 7 |
+| [Wikipedia](https://en.wikipedia.org/), where no institutional page that could be opened supported the card | 4 |
+| [Office of the Historian, Department of State](https://history.state.gov/) | 1 |
+| [Mount Vernon](https://www.mountvernon.org/) | 1 |
 | [Gotham Center for New York City History](https://www.gothamcenter.org/) | 1 |
 
 ## The war-wide figures
@@ -157,7 +160,7 @@ selection, they are counted on a different basis, and they include both sides.
 |---|---|
 | Annual American manpower | [U.S. Army Center of Military History — *History of Military Mobilization*](https://history.army.mil/portals/143/Images/Publications/catalog/104-10.pdf) |
 | Colonial trade with England | [U.S. Census Bureau — *Historical Statistics, Colonial Times to 1957*](https://www2.census.gov/library/publications/1960/compendia/hist_stats_colonial-1957/hist_stats_colonial-1957-chZ.pdf) |
-| Battle estimates | [American Battlefield Trust](https://www.battlefields.org/learn/revolutionary-war/battles) |
+| Battle estimates | [American Battlefield Trust](https://www.battlefields.org/learn/battles?historical_period=72) |
 | Chronology | [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) |
 
 **Annual troop totals are higher than the army present at any one time.** Short
@@ -187,7 +190,7 @@ surrendered on 17 October. The American total at Fort Washington counts only the
 killed and wounded, not the roughly 2,800 captured with the fort. Nobody was killed at
 all in the capture of Fort Ticonderoga — the Crown "casualties" are its 48-man
 garrison, taken prisoner. The Crown total of 28 at Oriskany leaves out
-Indigenous losses, which the Trust's own article puts at 65. The casualties chart,
+Indigenous losses, which the [National Park Service](https://www.nps.gov/articles/000/the-battle-at-oriska.htm) puts at around 60 killed or wounded. The casualties chart,
 its table and the battle comparison mark what is left out of these three totals. At Kings Mountain, with one exception, Americans fought
 Americans.
 

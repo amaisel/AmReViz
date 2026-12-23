@@ -9,7 +9,7 @@ can say something the site later decided to soften.
 
 1. Splits each event into the claims a reader sees: the date, each fact, the
    force and casualty figures, the outcome, and each sentence of the account,
-   the note on the figures and the significance. 333 claims in all, 332 when it
+   the note on the figures and the significance. 336 claims in all, 332 when it
    last ran.
 2. Fetches each cited page once (robots.txt honoured, three seconds between
    requests to a host, cached in `.cache/`, which is not committed).
@@ -69,7 +69,7 @@ Two things stand in until hand labels exist:
 
 - **`cases/regressions.json`**: 17 claims with a reference answer. Eleven are
   the site's old wording from git history, each corrected in a named commit; six
-  are current wording. The answers record what the cited page said on 2026-12-13,
+  were current when the cases were written. The answers record what the cited page said on 2026-12-13,
   with the passage quoted. They were read through a web reader while building
   this, so treat them as provisional until a person confirms them.
   `node src/cli.mjs regressions` runs them and prints agreement, and
