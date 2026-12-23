@@ -1023,3 +1023,49 @@
     bottom: var(--desktop-focus-controls-height);
   }
 }
+
+/* ===== TOUCH TARGETS =====
+   44px on any touchscreen, whatever the viewport width. Last, because the
+   width rules above set some of these smaller. */
+@media (hover: none) and (pointer: coarse) {
+  .view-toggle button,
+  .mode-toggle,
+  .explore-btn,
+  .scrollytelling-view:not(.view-mode-cards) .desktop-controls .explore-btn,
+  .explore-controls .explore-btn,
+  .speed-indicator,
+  .checkbox-label,
+  .hint-dismiss,
+  .filter-preset-chip,
+  .filter-btn,
+  .chart-source,
+  .comparison-source,
+  .event-card-source,
+  .data-method-links a,
+  .comparison-open-story,
+  .welcome-atlas-theme,
+  .welcome-atlas-help,
+  .welcome-atlas-action,
+  .welcome-atlas-action.secondary {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .map-container .leaflet-touch .leaflet-control-zoom a,
+  .map-container .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
+
+  /* The credit is a caption over the picture and keeps its size; like the map
+     markers it gets a larger hit area. */
+  .event-card-image-credit::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 44px;
+  }
+}

@@ -87,6 +87,8 @@ export const battleData = events
     outcome: event.outcome,
     campaign: event.campaign,
     combatants: event.combatants,
+    // Losses a casualty figure leaves out, so the chart can say so on the bar.
+    uncounted: event.uncounted,
     statNote: event.statNote,
     source: event.source
   }));

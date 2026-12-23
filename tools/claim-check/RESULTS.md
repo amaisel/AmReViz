@@ -15,6 +15,10 @@ node src/cli.mjs compare \
   --before-reg runs/2026-12-13-terra/regressions.json --after-reg runs/2026-12-13-terra-after-rechecked/regressions.json
 ```
 
+The site has changed since: some event text was corrected and eight events now cite
+other pages. The checker has not run again, so these results describe the earlier
+text and citations.
+
 Pointing `--after` at `runs/2026-12-13-terra-after/` gives the rerun's numbers
 before the recheck.
 
@@ -66,10 +70,10 @@ few cases is just as loose, and the cases come in related before and
 current pairs, so the real uncertainty is wider still. The reference verdicts were also
 written with a model's help, not hand-checked (see `cases/regressions.json`).
 If agreement stays near 80%, measuring it to within about 10 points would
-take roughly 60 hand-labelled claims picked at random across all 47 events
+take roughly 50 hand-labelled claims picked at random across all 47 events
 (claims on one event share a page, so labelling whole events needs more).
-Within 5 points needs most of the 332, so it is simpler to label them all.
-`labels/human.csv` lists every claim for that, still unlabelled.
+Within 5 points needs about 140 of the 332. `labels/human.csv` lists every
+current claim for that, still unlabelled.
 
 In the first run, one of the 46 readable pages was really a "page not found"
 page returned as a normal page. The checker now counts such pages as
@@ -88,7 +92,7 @@ The matcher now treats any run of three or more dots as one gap, with tests
 from the rerun's own quotes. `node src/cli.mjs recheck` re-applied the fixed
 check to the saved answers on agent-vm, against the same 41 cached pages the
 rerun used (none had changed since, per the agent-vm session). 35 quotes now pass
-and 4 still fail, so those 4 claims stay downgraded. At least one of the 4 has
+and 4 still fail, so those 4 claims stay downgraded. All 4 have
 the "...." pattern too, so the fix is not what stops them: some other piece of
 each quote is not word for word on the page. Checking which needs the cached
 pages, and it hasn't been done. The model's verdicts and quotes are unchanged

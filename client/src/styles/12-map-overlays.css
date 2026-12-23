@@ -169,3 +169,105 @@
 .dark .legend-divider {
   background: rgba(255, 255, 255, 0.08);
 }
+
+/* ===== SHARED MARKERS (touch) ===== */
+.marker-count {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #2B1D00;
+  color: #fffef5;
+  font: 700 11px/18px var(--font-body);
+  text-align: center;
+  pointer-events: none;
+}
+
+.marker-group-list {
+  position: absolute;
+  /* Below the status chip, which sits over the map's top edge. */
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 700;
+  width: min(340px, calc(100% - 16px));
+  /* On a phone the sheet covers the lower part of the map; the list keeps to
+     the strip above it and scrolls. */
+  max-height: calc(100% - 72px);
+  overflow-y: auto;
+  background: #FCFBFA;
+  color: #1A1A1A;
+  border: 1px solid rgba(90, 68, 42, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .marker-group-list {
+    max-height: calc(100% - min(55vh, 480px) - 72px);
+  }
+}
+
+.marker-group-list.dark {
+  background: #14191F;
+  color: #E6EDF5;
+  border-color: rgba(197, 160, 47, 0.35);
+}
+
+.marker-group-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 14px;
+  background: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.marker-group-list ul {
+  list-style: none;
+}
+
+.marker-group-list button {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.marker-group-list li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 14px;
+  text-align: left;
+  border-top: 1px solid rgba(127, 110, 80, 0.25);
+}
+
+.marker-group-list li button[aria-current] {
+  font-weight: 700;
+}
+
+.marker-group-list button:focus-visible {
+  outline-offset: -3px;
+}
+
+.marker-group-year {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+/* The first-visit hint sits over the same part of the map as the list. */
+.scrollytelling-view:has(.marker-group-list) .explore-onboarding-hint {
+  display: none;
+}

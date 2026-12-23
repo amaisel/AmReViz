@@ -11,7 +11,10 @@ gaps](#known-gaps), please open an issue — it is a bug, not a limitation.
 
 ### Keyboard
 
-Everything is reachable and operable from the keyboard. A skip link is the first
+Every action can be done from the keyboard. On the troops chart, `←` `→` move
+between years and `Enter` or `Space` opens the year in the story. The casualty
+rows answer to a pointer only; the battle menu below the chart, or the story's
+search box, does the same job. A skip link is the first
 tab stop on the story and data views. The keyboard-shortcut dialog traps focus
 while open and returns it to whatever opened it.
 
@@ -46,8 +49,9 @@ carry meaning meet 3:1 per WCAG 1.4.11.
 
 This is verified two ways, because one is not enough. axe runs over every view
 in both themes at both widths, 28 page states with every impact level counted,
-plus 9 scans where serious and critical violations fail the test. The 28
-full scans and the 5 in `ux-audit.spec.js` turn on axe's `target-size` rule,
+plus 9 scans where serious and critical violations fail the test. Five more scans
+emulate a touchscreen, and a target-size check there steps through all 47 events.
+The 28 full scans, the touch scans and the 5 in `ux-audit.spec.js` turn on axe's `target-size` rule,
 which axe ships switched off. The 4 per-type scans use the defaults.
 Separately, a sweep measures text contrast, including the labels the charting
 library draws. It skips disabled controls and text over gradients or images
@@ -56,8 +60,8 @@ run against a codebase axe called clean, it found 13 failures, the worst of them
 a chart legend at 1.15:1.
 
 **No meaning is carried by colour alone.** Event types have distinct symbols as
-well as hues. Chart series have stroke patterns and a hatch fill as well as
-colours. A map marker's side is in its accessible name. This matters here
+well as hues. Chart lines have stroke patterns, the Crown's casualty bars are
+hatched, and each campaign bar has its region printed beside it. A map marker's side is in its accessible name. This matters here
 specifically: simulating deuteranopia puts the `battle` red and `military` green
 about 37 apart in RGB — for a reader with that vision they are the same colour.
 
@@ -77,10 +81,12 @@ reduced duration; the ones that are decoration are dropped.
 
 ### Touch and pointer
 
-Interactive targets are at least 44×44 CSS pixels on touch, exceeding the 24×24
-of WCAG 2.2 Target Size (Minimum). Map markers keep their drawn size — the
-chart's sense of depth depends on it — and get an invisible 44px hit area on
-coarse pointers instead.
+On a touchscreen, buttons and source links measure at least 44×44 CSS pixels,
+exceeding the 24×24 of WCAG 2.2 Target Size (Minimum). Map markers and the image
+credit keep their drawn size and get an invisible 44px hit area instead. Markers
+closer together than that share one marker with a count, and tapping it lists the
+events. A marker half under the header or the bottom sheet needs the map dragged
+first; Prev, Next and search reach the same event.
 
 ### Structure
 

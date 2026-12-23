@@ -8,6 +8,8 @@ import {
   quietFirstVisit,
 } from './helpers.js';
 import AxeBuilder from '@axe-core/playwright';
+import { campaignData } from '../src/data/metrics.js';
+import { events } from '../src/data/events.js';
 
 // ---------------------------------------------------------------------------
 
@@ -73,6 +75,131 @@ test.describe('axe across every view and theme', () => {
       }
     }
   }
+});
+
+// A narrow window is not a phone: the touch rules, and the markers' grouping,
+// only apply to a coarse pointer. The scans above never see them.
+test.describe('axe on a touchscreen', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  const scan = (page) => new AxeBuilder({ page })
+    .options({ rules: { 'target-size': { enabled: true } } });
+  // A marker cut off by the header or the sheet is off the visible map, and
+  // dragging the map brings it back. Only what overlaps on the map counts.
+  const real = (violations) => violations.flatMap(({ id, nodes }) => nodes
+    .filter((node) => !(id === 'target-size'
+      && node.target.join(' ').includes('.custom-marker')
+      && node.any.flatMap((check) => check.relatedNodes)
+        .every((other) => !other.target.join(' ').includes('.custom-marker'))))
+    .map((node) => `${id} on ${node.target.join(' ')}`));
+
+  for (const [name, hash] of [
+    ['welcome', ''],
+    ['data', '#/data'],
+    ['explore', '#/explore/valley-forge-winter-encampment'],
+    ['interlude', '#/explore/siege-of-yorktown'],
+    ['marker list', '#/explore/battle-of-monmouth'],
+  ]) {
+    test(name, async ({ page }) => {
+      await quietFirstVisit(page);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(`${baseUrl}${hash}`, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.app')).toBeVisible();
+      if (hash.startsWith('#/explore')) await expect(page.locator('.event-card-title').first()).toBeVisible();
+      if (name === 'interlude') {
+        await page.getByRole('button', { name: 'Next event' }).tap();
+        await expect(page.locator('.data-interlude-card')).toBeVisible();
+      }
+      if (name === 'marker list') {
+        await page.locator('.custom-marker [aria-haspopup="dialog"][aria-label^="Battle of Monmouth"]').tap();
+        await expect(page.getByRole('dialog', { name: /events close together/ })).toBeVisible();
+      }
+      await page.waitForTimeout(1200);
+      expect(real((await scan(page).analyze()).violations)).toEqual([]);
+    });
+  }
+
+  test('no two markers crowd each other at any event', async ({ page }) => {
+    test.setTimeout(180_000);
+    await quietFirstVisit(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const event of events) {
+      await page.goto(`${baseUrl}#/explore/${event.slug}`, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.event-card-title').first()).toHaveText(event.title);
+      await page.waitForTimeout(300);
+      const { violations } = await scan(page).include('.map-container')
+        .options({ runOnly: ['target-size'], rules: { 'target-size': { enabled: true } } }).analyze();
+      expect(real(violations), event.slug).toEqual([]);
+    }
+  });
+
+  test('every event at a shared marker can be opened from its list', async ({ page }) => {
+    await quietFirstVisit(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${baseUrl}#/explore/battle-of-monmouth`, { waitUntil: 'domcontentloaded' });
+    const shared = page.locator('.custom-marker [aria-haspopup="dialog"][aria-label^="Battle of Monmouth"]');
+    await shared.tap();
+    const list = page.getByRole('dialog', { name: /events close together/ });
+    await page.keyboard.press('Escape');
+    await expect(list).toHaveCount(0);
+    await shared.tap();
+    await list.getByRole('button', { name: 'Battle of Trenton' }).tap();
+    await expect(page.locator('.event-card-title').first()).toHaveText('Battle of Trenton');
+    await expect(list).toHaveCount(0);
+
+    // The map draws the story so far: each of those events once, alone or counted.
+    const total = await page.locator('.custom-marker').evaluateAll((els) => els
+      .reduce((n, el) => n + Number(el.querySelector('.marker-count')?.textContent ?? 1), 0));
+    expect(total).toBe(events.findIndex((e) => e.slug === 'battle-of-trenton') + 1);
+  });
+
+  test('a shared marker still opens after the story moves on', async ({ page }) => {
+    await quietFirstVisit(page);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${baseUrl}#/explore/battle-of-monmouth`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.event-card-title').first()).toHaveText('Battle of Monmouth');
+    await page.getByRole('button', { name: 'Next event' }).tap();
+    await expect(page.locator('.event-card-title').first()).not.toHaveText('Battle of Monmouth');
+    await page.waitForTimeout(1200);
+    // A group the active event isn't in: its marker is unchanged by the move.
+    const title = await page.locator('.event-card-title').first().textContent();
+    const idle = page.locator(`.custom-marker [aria-haspopup="dialog"]:not([aria-label^="${title}"])`);
+    expect(await idle.count()).toBeGreaterThan(0);
+    await idle.first().dispatchEvent('click');
+    await expect(page.getByRole('dialog', { name: /events close together/ })).toBeVisible();
+  });
+});
+
+test.describe('Charts from the keyboard', () => {
+  for (const key of ['Enter', 'Space']) {
+    test(`${key} opens the focused year in the story`, async ({ page }) => {
+      await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
+      const chart = page.getByRole('application', { name: /troops furnished by year/i });
+      await expect(chart).toBeVisible();
+      await page.waitForTimeout(1800);
+      // Reached by Tab, as a keyboard reader reaches it, so the ring is judged too.
+      for (let i = 0; i < 30 && !(await chart.evaluate((el) => el === document.activeElement)); i += 1) {
+        await page.keyboard.press('Tab');
+      }
+      await expect(chart).toBeFocused();
+      expect(await chart.evaluate((el) => getComputedStyle(el).outlineStyle), 'no focus ring').toBe('solid');
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowRight');
+      await expect(page.locator('.recharts-tooltip-wrapper').first()).toContainText('1777');
+      await page.keyboard.press(key);
+      await expect(page).toHaveURL(/#\/explore\/battle-of-princeton$/);
+    });
+  }
+
+  test('totals that leave out captured or Indigenous losses say so', async ({ page }) => {
+    await page.goto(`${baseUrl}#/data`, { waitUntil: 'domcontentloaded' });
+    const chart = page.getByRole('region', { name: 'Casualties by Battle Chart' });
+    await chart.scrollIntoViewIfNeeded();
+    await expect(chart.locator('.casualty-excluded')).toHaveCount(3);
+    const labels = await chart.locator('.casualty-excluded').allTextContents();
+    expect(labels.sort()).toEqual(['excl. Indigenous losses', 'excl. ≈2,800 captured', 'excl. ≈6,000 captured']);
+    await expect(chart.getByRole('table')).toContainText('155 (excludes ≈2,800 captured)');
+  });
 });
 
 test.describe('Text contrast, measured rather than assumed', () => {
@@ -247,20 +374,25 @@ test.describe('Charts', () => {
       .evaluateAll((els) => els.map((el) => el.getAttribute('stroke-dasharray')));
     expect(lineDashes.filter(Boolean).length, 'no dashed line series').toBeGreaterThan(0);
 
-    // Casualties are two solid fills (navy / Crown red). Scoped and scrolled:
+    // The Crown's casualty bars are hatched, the American ones solid. Scoped and scrolled:
     // `.recharts-bar-rectangle` also matches the campaign timeline at the top
     // of the page, and the casualties chart does not render until it is near
     // the viewport — so an unscoped query returns the wrong chart's bars.
-    const casualties = page.getByRole('region', { name: 'Casualties by Major Battle Chart' });
+    const casualties = page.getByRole('region', { name: 'Casualties by Battle Chart' });
     await casualties.scrollIntoViewIfNeeded();
     await expect(casualties.locator('.recharts-bar-rectangle').first()).toBeVisible();
     const barFills = await casualties.locator('.recharts-bar-rectangle path')
       .evaluateAll((els) => [...new Set(els.map((el) => el.getAttribute('fill')))]);
-    expect(barFills.length, 'casualties chart needs two solid series').toBeGreaterThanOrEqual(2);
-    expect(
-      barFills.every((f) => f && !String(f).startsWith('url(')),
-      'Crown series still uses a pattern',
-    ).toBe(true);
+    const hatched = barFills.filter((f) => String(f).startsWith('url('));
+    expect(hatched.length, 'the Crown bars are not hatched').toBe(1);
+    expect(barFills.length - hatched.length, 'no solid series beside the hatch').toBe(1);
+    // The fill has to resolve: a missing pattern paints nothing.
+    expect(await page.locator(`pattern${hatched[0].slice(4, -1)}`).count()).toBe(1);
+
+    // Each campaign bar says its region in words.
+    const campaigns = page.getByRole('region', { name: 'Military Campaigns Timeline' });
+    await campaigns.scrollIntoViewIfNeeded();
+    await expect(campaigns.locator('.campaign-region')).toHaveCount(campaignData.length);
   });
 
   // An SVG in a labelled region announces that a chart exists and then offers
@@ -296,7 +428,7 @@ test.describe('Charts', () => {
     }
 
     // Spot-check one number against the chart it describes.
-    await expect(page.getByRole('table', { name: /casualties by major battle/i }))
+    await expect(page.getByRole('table', { name: /casualties by battle/i }))
       .toContainText('Bunker Hill');
   });
 });

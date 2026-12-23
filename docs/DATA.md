@@ -1,7 +1,10 @@
 # The data, and what it does not say
 
-Every figure in this project comes from a cited public source, and most of them
-are estimates. This page records where each one comes from and what it covers,
+Every event and chart links to a public source, and most of the figures are
+estimates. A linked page doesn't always contain every detail on its card: in the
+[claim checker](../tools/claim-check/RESULTS.md)'s published run, the cited pages
+fully supported 149 of 332 claims, partly supported 110 and did not support 73.
+Some event text and eight citations have changed since that run. This page records where each one comes from and what it covers,
 because the most common way to misuse a number here is to add it to another one
 that was counted differently.
 
@@ -9,7 +12,7 @@ that was counted differently.
 
 47 events, 1765–1783. Each carries a title, a date (or date range), a location
 with coordinates, a type, a short account, a note on why it mattered, and a link
-to its source.
+to a source.
 
 | Type | Count | What it covers |
 |---|---|---|
@@ -61,7 +64,7 @@ By that test the set is 12 events, each carrying its reason in the data as
 | Year | Event | Why it turns |
 |---|---|---|
 | 1775 | Battles of Lexington and Concord | The dispute becomes a war |
-| 1776 | British Evacuation of Boston | The army's first strategic victory, and the British quit New England for good |
+| 1776 | British Evacuation of Boston | The army's first strategic victory, and the British abandoned Boston for good |
 | 1776 | Declaration of Independence | The aim changes from redress to independence |
 | 1776 | Battle of Trenton | Stops the rout after New York and keeps the army in being |
 | 1777 | British Surrender at Saratoga | A whole British army surrendered; it brought France in |
@@ -97,8 +100,8 @@ question of whether an army would survive to fight at all.
 Cowpens was in the set and was taken out. Its case was causal rather than
 intrinsic — it cost Cornwallis his light troops and started the march that
 ended at Yorktown — and Kings Mountain, three months earlier, already carries
-the southern turn with Clinton's own account of it as "the first link in a
-chain of evils". Two entries for one turn flattered the southern campaign
+the southern turn with Clinton's own account of it as "the first Link
+of a Chain of Evils". Two entries for one turn flattered the southern campaign
 against the rest of the war.
 
 Reaching an event outside the set — by search, by a link, or from the data
@@ -121,10 +124,10 @@ on load.
 
 | Source | Events |
 |---|---|
-| [American Battlefield Trust](https://www.battlefields.org/learn/revolutionary-war/battles) | 24 |
-| [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) | 15 |
-| [National Archives](https://www.archives.gov/) | 6 |
-| [Office of the Historian, Department of State](https://history.state.gov/) | 2 |
+| [American Battlefield Trust](https://www.battlefields.org/learn/revolutionary-war/battles) | 26 |
+| [National Park Service](https://www.nps.gov/subjects/americanrevolution/timeline.htm) | 11 |
+| [National Archives](https://www.archives.gov/), including [Founders Online](https://founders.archives.gov/) | 9 |
+| [Gotham Center for New York City History](https://www.gothamcenter.org/) | 1 |
 
 ## The war-wide figures
 
@@ -180,10 +183,12 @@ they are the ones where the raw figure misleads most. More than 5,000 of the
 American total at Charleston were troops captured at the surrender. The Crown
 total at Yorktown includes the army that surrendered on 19 October; at
 Saratoga it counts only the two battles, not the roughly 6,000 men who
-surrendered on 17 October. Nobody was killed at
+surrendered on 17 October. The American total at Fort Washington counts only the
+killed and wounded, not the roughly 2,800 captured with the fort. Nobody was killed at
 all in the capture of Fort Ticonderoga — the Crown "casualties" are its 48-man
-garrison, taken prisoner. Known Crown casualties at Oriskany omit many
-Indigenous losses. At Kings Mountain, with one exception, Americans fought
+garrison, taken prisoner. The Crown total of 28 at Oriskany leaves out
+Indigenous losses, which the Trust's own article puts at 65. The casualties chart,
+its table and the battle comparison mark what is left out of these three totals. At Kings Mountain, with one exception, Americans fought
 Americans.
 
 **"American / allied" and "Crown / allied" are comparison columns, not claims

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { events } from '../../../client/src/data/events.js';
-import { extractClaims, splitSentences, formatDate } from '../src/claims.mjs';
+import { pinSource, extractClaims, splitSentences, formatDate } from '../src/claims.mjs';
 
 test('every one of the 47 events yields a date claim and uniquely numbered claims', () => {
   assert.equal(events.length, 47);
@@ -35,4 +35,10 @@ test('date claims read as a reader would say them', () => {
   assert.equal(formatDate('1781-05-10'), 'May 10, 1781');
   const pensacola = events.find((e) => e.slug === 'spanish-gulf-campaign-culminates-at-pensacola');
   assert.match(extractClaims(pensacola)[0].text, /to May 10, 1781\.$/);
+});
+
+test('a regression case is checked against the page its answer was read from', () => {
+  const event = { slug: 'x', source: { label: 'New page', url: 'https://new.example/' } };
+  assert.equal(pinSource(event, [{ id: 'a' }]), event);
+  assert.equal(pinSource(event, [{ id: 'a', sourceUrl: 'https://old.example/' }]).source.url, 'https://old.example/');
 });

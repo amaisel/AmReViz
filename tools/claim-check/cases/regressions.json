@@ -136,6 +136,7 @@
     {
       "id": "common-sense-sales-before",
       "event": "publication-of-common-sense",
+      "sourceUrl": "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
       "version": "before",
       "changedIn": "0a4aebf",
       "claim": "It sold an estimated 100,000 copies within months and as many as 500,000 over the course of the war.",
@@ -145,6 +146,7 @@
     {
       "id": "new-york-departures-before",
       "event": "british-evacuation-of-new-york",
+      "sourceUrl": "https://www.nps.gov/subjects/americanrevolution/timeline.htm",
       "version": "before",
       "changedIn": "24e6695",
       "claim": "Over 29,000 Loyalists and 3,000 formerly enslaved people left with the British fleet.",

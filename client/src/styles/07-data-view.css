@@ -244,12 +244,17 @@
 
 /* A bar click focuses Recharts' z-index <g tabindex="-1">. Chromium then
    draws its UA :focus ring around that group's plot-sized box. The app
-   only styles :focus-visible, so the ring survived every earlier pass. */
-.chart-container .recharts-surface:focus,
+   only styles :focus-visible, so the ring survived every earlier pass.
+   The chart itself is a tab stop, so it keeps the ring for the keyboard. */
+.chart-container .recharts-surface:focus:not(:focus-visible),
 .chart-container .recharts-surface *:focus,
-.chart-container .recharts-surface:focus-visible,
 .chart-container .recharts-surface *:focus-visible {
   outline: none;
+}
+
+.chart-container .recharts-surface:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .chart-scroll-frame {
