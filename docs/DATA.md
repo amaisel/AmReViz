@@ -10,6 +10,8 @@ that was counted differently.
 
 ## The events
 
+For the Proclamation of Rebellion, the [proclamation itself](https://www.presidency.ucsb.edu/documents/proclamation-for-suppressing-rebellion-and-sedition) is dated August 23, 1775. The [National Park Service](https://www.nps.gov/articles/000/the-olive-branch-petition.htm) dates the presentation of the Olive Branch Petition to Lord Dartmouth to September 1 and records that no answer would be given. That sequence matters because the proclamation came first.
+
 47 events, 1765–1783. Each carries a title, a date (or date range), a location
 with coordinates, a type, a short account, a note on why it mattered, and a link
 to a source.
