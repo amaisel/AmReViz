@@ -817,11 +817,11 @@ export const events = [
         "value": "Forbidden to both"
       }
     ],
-    "description": "Saratoga did what a year of persuasion could not: it convinced Vergennes the Americans could win. Franklin, Deane, and Lee signed two treaties with France—one of amity and commerce, one of alliance. France recognised the United States, both parties bound themselves not to make a separate peace, and a secret clause left room for Spain to join.",
+    "description": "Saratoga did what a year of persuasion could not: it convinced Vergennes the Americans could win. Franklin, Deane, and Lee signed two treaties with France—one of amity and commerce, one of alliance. France recognised the United States, both parties bound themselves not to make a separate peace, and a separate secret article allowed Spain to join both treaties.",
     "significance": "A colonial rebellion became a European war. Britain now had to defend the Caribbean, Gibraltar, and the Channel, and could no longer concentrate against the Continental Army.",
     "source": {
-      "label": "Office of the Historian — French Alliance, French Assistance, and European Diplomacy",
-      "url": "https://history.state.gov/milestones/1776-1783/french-alliance"
+      "label": "United States Statutes at Large — Separate and Secret Article",
+      "url": "https://www.govinfo.gov/content/pkg/STATUTE-17/pdf/STATUTE-17-Pg795.pdf"
     }
   },
   {
