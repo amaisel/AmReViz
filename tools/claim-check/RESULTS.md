@@ -56,6 +56,22 @@ both runs.
 | Quotes rejected by the quote check | 1 | 4 | 39 |
 | Reference cases, final verdicts: exact agreement, kappa | 80%, 0.67 (15 cases) | 82%, 0.69 (17 cases) | 65%, 0.45 |
 
+### Coverage and contradiction evidence
+
+Using the same 17 reference cases, the first run answered 15 (88% coverage):
+12 correct out of 17 (71% of all labels), or 12 of 15 (80% answered-only
+agreement). The rechecked rerun answered all 17 and matched 14 (82%).
+The two absent cases were added later, so the coverage difference is not
+evidence of improved model reliability.
+
+The as-saved rerun made six model contradiction assertions, but only five
+had a quote accepted by that run's evidence check. The Kings Mountain figure
+was the rejected one. In the rechecked rerun all six have an accepted quote.
+The first run's eight also have accepted quotes. The new report distinguishes
+model assertions from quote-verified contradictions, without altering the
+historical files. Quote presence still does not establish entailment; the
+source caches would be needed for a new independent quote check.
+
 Every reference-case figure scores against today's cases. The first run's own saved
 score was 73%, kappa 0.58, because one reference answer (the Chesapeake timing)
 was corrected after it. Two cases were added since; on the 15 both runs share,

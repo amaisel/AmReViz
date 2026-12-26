@@ -275,10 +275,10 @@ export const events = [
       },
       {
         "label": "Olive Branch Petition",
-        "value": "Not received"
+        "value": "No royal reply"
       }
     ],
-    "description": "Congress had sent the Olive Branch Petition in July, professing loyalty and asking the King to intervene against Parliament. The King's proclamation was drafted before his colonial secretary, Lord Dartmouth, had been given a copy. Issued on August 23, it declared the colonies in open and avowed rebellion, directed officials to suppress it and encouraged subjects to report anyone in traitorous correspondence with the rebels. George III then refused to receive the petition.",
+    "description": "Congress adopted the Olive Branch Petition on July 5, asking George III to help restore peace. On August 23, the King declared the colonies in open rebellion. Richard Penn and Arthur Lee presented the petition to Lord Dartmouth nine days later, on September 1, and later learned there would be no royal reply.",
     "significance": "The last plausible route back to reconciliation closed here, in London, not in America. Paired with the Prohibitory Act that December, it placed the colonies outside the King's protection—an argument Congress would turn around and use to justify independence.",
     "source": {
       "label": "Wikipedia — Proclamation of Rebellion",

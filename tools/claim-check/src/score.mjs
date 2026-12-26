@@ -19,7 +19,8 @@ export function cohenKappa(pairs, classes = VERDICTS) {
  * @param {{key:string, expected:string, got:string}[]} rows expected = reference label, got = checker verdict
  */
 export function agreement(rows) {
-  const usable = rows.filter((r) => VERDICTS.includes(r.expected) && VERDICTS.includes(r.got));
+  const eligible = rows.filter((r) => VERDICTS.includes(r.expected));
+  const usable = eligible.filter((r) => VERDICTS.includes(r.got));
   const n = usable.length;
   const confusion = Object.fromEntries(VERDICTS.map((e) => [e, Object.fromEntries(VERDICTS.map((g) => [g, 0]))]));
   for (const r of usable) confusion[r.expected][r.got]++;
@@ -28,10 +29,17 @@ export function agreement(rows) {
   const shouldFlag = usable.filter((r) => flagged(r.expected));
   const didFlag = usable.filter((r) => flagged(r.got));
   const bothFlag = usable.filter((r) => flagged(r.expected) && flagged(r.got));
+  const allShouldFlag = eligible.filter((r) => flagged(r.expected));
   return {
+    eligible: eligible.length,
+    invalid_labels: rows.length - eligible.length,
+    coverage: eligible.length ? n / eligible.length : null,
+    exact_all_labeled: eligible.length ? exact / eligible.length : null,
+    binary_all_labeled: eligible.length ? binary / eligible.length : null,
+    flag_recall_all_labeled: allShouldFlag.length ? bothFlag.length / allShouldFlag.length : null,
     compared: n,
     skipped: rows.length - n,
-    missing: rows.filter((r) => r.got === 'missing').length,
+    missing: eligible.filter((r) => r.got === 'missing').length,
     exact_agreement: n ? exact / n : null,
     binary_agreement: n ? binary / n : null,
     kappa: cohenKappa(usable.map((r) => [r.expected, r.got])),
@@ -78,9 +86,10 @@ const pct = (x) => (x == null ? 'n/a' : `${(x * 100).toFixed(0)}%`);
 export function formatAgreement(title, a) {
   const lines = [
     `${title}`,
-    `  compared ${a.compared}${a.skipped ? ` (skipped ${a.skipped}, ${a.missing} missing)` : ''}`,
-    `  exact agreement ${pct(a.exact_agreement)}, supported-vs-flagged agreement ${pct(a.binary_agreement)}, kappa ${a.kappa == null ? 'n/a' : a.kappa.toFixed(2)}`,
+    `  compared ${a.compared} of ${a.eligible} valid labels, coverage ${pct(a.coverage)}${a.skipped ? ` (skipped ${a.skipped}, ${a.missing} missing)` : ''}`,
+    `  answered-only exact agreement ${pct(a.exact_agreement)}, supported-vs-flagged agreement ${pct(a.binary_agreement)}, kappa ${a.kappa == null ? 'n/a' : a.kappa.toFixed(2)}`,
     `  flags: caught ${pct(a.flag_recall)} of the claims the labels flag; ${pct(a.flag_precision)} of the checker's flags agree with a label`,
+    `  all valid labels: exact match ${pct(a.exact_all_labeled)}, supported-vs-flagged match ${pct(a.binary_all_labeled)}, flag recall ${pct(a.flag_recall_all_labeled)} (absent answers earn no credit)`,
     '  confusion (rows = label, columns = checker):',
     `    ${''.padEnd(14)}${VERDICTS.map((v) => v.padStart(14)).join('')}`,
     ...VERDICTS.map((e) => `    ${e.padEnd(14)}${VERDICTS.map((g) => String(a.confusion[e][g]).padStart(14)).join('')}`),
