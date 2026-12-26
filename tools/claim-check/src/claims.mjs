@@ -11,7 +11,7 @@ const MONTHS = [
 
 export function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
+  return d ? `${MONTHS[m - 1]} ${d}, ${y}` : `${MONTHS[m - 1]} ${y}`;
 }
 
 // Abbreviations and initials that end in a period but do not end a sentence.
@@ -57,7 +57,7 @@ export function extractClaims(event) {
   if (event.endDate && event.endDate !== event.date) {
     add('date', `${event.title} ran from ${formatDate(event.date)} to ${formatDate(event.endDate)}.`);
   } else {
-    add('date', `${event.title} took place on ${formatDate(event.date)}.`);
+    add('date', `${event.title} took place ${event.date.length === 7 ? 'in' : 'on'} ${formatDate(event.date)}.`);
   }
 
   for (const fact of event.facts ?? []) add('fact', `${fact.label}: ${fact.value}`);

@@ -57,8 +57,8 @@ and making the map and charts usable from a keyboard or a screen reader.
 ## The sourcing
 
 Every one of the 47 events links to a public source — the National Park
-Service, the American Battlefield Trust, the National Archives, and the Gotham
-Center. The aggregate figures come from
+Service, the American Battlefield Trust, the National Archives, the Office of
+the Historian, Mount Vernon, the Gotham Center, or, for four events, Wikipedia. The aggregate figures come from
 the Department of Veterans Affairs, the Army Center of Military History, and the
 Census Bureau's historical statistics.
 
@@ -78,7 +78,7 @@ needs a word-for-word quote from that page. It runs against a hosted model
 through the `llm` CLI or a local one, and scores itself against cases with
 reference answers. In the second run the cited pages fully supported 149 of
 the 332 claims, partly supported 110 and did not support 73. Since that run I
-have edited some event text and replaced eight of the citations, so those counts
+have edited some event text and replaced 12 of the citations, so those counts
 describe the earlier version. [`RESULTS.md`](tools/claim-check/RESULTS.md) shows what its first run
 found, what was fixed on the site and in the checker, and how a second run
 compares.

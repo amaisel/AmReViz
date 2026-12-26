@@ -33,6 +33,7 @@ test('figures use the event\'s own names for the two sides', () => {
 
 test('date claims read as a reader would say them', () => {
   assert.equal(formatDate('1781-05-10'), 'May 10, 1781');
+  assert.equal(formatDate('1776-12'), 'December 1776');
   const pensacola = events.find((e) => e.slug === 'spanish-gulf-campaign-culminates-at-pensacola');
   assert.match(extractClaims(pensacola)[0].text, /to May 10, 1781\.$/);
 });

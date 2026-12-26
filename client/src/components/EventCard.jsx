@@ -6,8 +6,10 @@ import useReducedMotion from '../hooks/useReducedMotion';
 const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];
 
+// A date without a day ("1776-12") is shown to the month.
 const formatDate = (dateString) => {
   const date = new Date(dateString);
+  if (dateString.length === 7) return `${monthNames[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
   return `${monthNames[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 };
 
