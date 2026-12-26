@@ -275,10 +275,10 @@ export const events = [
       },
       {
         "label": "Olive Branch Petition",
-        "value": "Refused a reading"
+        "value": "No royal reply"
       }
     ],
-    "description": "Congress had sent the Olive Branch Petition in July, professing loyalty and asking the King to intervene against Parliament. Richard Penn carried it to London, where George III declined to receive it. Instead the King proclaimed the colonies in open and avowed rebellion and directed his officers to suppress it and to report anyone in traitorous correspondence with the rebels.",
+    "description": "Congress adopted the Olive Branch Petition on July 5, asking George III to help restore peace. On August 23, the King declared the colonies in open rebellion. Richard Penn and Arthur Lee presented the petition to Lord Dartmouth nine days later, on September 1, and later learned there would be no royal reply.",
     "significance": "The last plausible route back to reconciliation closed here, in London, not in America. Paired with the Prohibitory Act that December, it placed the colonies outside the King's protection—an argument Congress would turn around and use to justify independence.",
     "source": {
       "label": "National Park Service — The Olive Branch Petition",
